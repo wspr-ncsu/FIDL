@@ -1,0 +1,17 @@
+// Feature test: Well-known types - Timestamp and Duration
+// Tests compiler support for google.protobuf.Timestamp and Duration,
+// the standard wall-clock and elapsed-time representations in protobuf.
+syntax = "proto3";
+
+package feature_wkt_timestamp;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+message TimestampMessage {
+  google.protobuf.Timestamp created_at  = 1;
+  google.protobuf.Timestamp updated_at  = 2;
+  google.protobuf.Duration  ttl         = 3;
+  google.protobuf.Duration  retry_delay = 4;
+  string                    label       = 5;
+}

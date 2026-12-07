@@ -1,0 +1,31 @@
+// Rich proto3 test schema with enums, oneofs, nested messages, maps, and
+// repeated packed/unpacked fields. Used by the schema-aware mutator tests.
+syntax = "proto3";
+
+package rich;
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  COLOR_RED = 1;
+  COLOR_GREEN = 2;
+  COLOR_BLUE = 3;
+}
+
+message Inner {
+  int32 value = 1;
+  string label = 2;
+}
+
+message RichMessage {
+  int32 id = 1;
+  string name = 2;
+  Color color = 3;
+  repeated int32 scores = 4;
+  map<string, int32> counts = 5;
+  Inner inner = 6;
+  oneof payload {
+    string text_payload = 7;
+    int64 numeric_payload = 8;
+    bool flag_payload = 9;
+  }
+}

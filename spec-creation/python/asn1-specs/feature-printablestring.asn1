@@ -1,0 +1,10 @@
+PrintableStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PrintableString TYPE TESTING
+-- Tests printable string functionality
+-- ========================================
+
+TestPrintableString ::= PrintableString
+
+END

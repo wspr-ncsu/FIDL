@@ -1,0 +1,14 @@
+// Feature test: Well-known type - Empty
+// Tests compiler support for google.protobuf.Empty, which is used as a
+// no-op placeholder in RPC signatures and optional fields.
+syntax = "proto3";
+
+package feature_wkt_empty;
+
+import "google/protobuf/empty.proto";
+
+message EmptyUser {
+  google.protobuf.Empty ack         = 1;
+  string                name        = 2;
+  repeated google.protobuf.Empty signals = 3;
+}

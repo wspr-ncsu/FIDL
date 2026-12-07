@@ -1,0 +1,10 @@
+[package]
+name = "protobuf_types"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+prost = "0.13"
+prost-types = "0.13"
+prost-reflect = "0.14"
+log = "0.4"

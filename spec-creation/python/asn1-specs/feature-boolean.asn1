@@ -1,0 +1,10 @@
+BooleanTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BOOLEAN TYPE TESTING
+-- Tests basic boolean functionality
+-- ========================================
+
+TestBoolean ::= BOOLEAN
+
+END

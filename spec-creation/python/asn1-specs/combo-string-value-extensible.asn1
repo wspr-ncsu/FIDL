@@ -1,0 +1,11 @@
+StringValueExtensibleComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PERMITTED ALPHABET WITH EXTENSION MARKER COMBINATION
+-- Tests an extensible FROM constraint; extensibility is otherwise only
+-- covered for SIZE, INTEGER, ENUMERATED and SEQUENCE
+-- ========================================
+
+TestStringValueExtensible ::= IA5String (FROM("A".."Z", ...))
+
+END

@@ -1,0 +1,11 @@
+TelexStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TelexString TYPE TESTING
+-- Tests telex string functionality
+-- ========================================
+
+TestTelexString ::= TelexString
+TestTelexString2 ::= TelexString (SIZE(1..5))
+
+END

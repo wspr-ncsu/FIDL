@@ -1,0 +1,11 @@
+SequenceOfNestedComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- NESTED SEQUENCE OF COMBINATION
+-- Tests a SEQUENCE OF whose element type is another SEQUENCE OF,
+-- with size constraints at every level
+-- ========================================
+
+TestSequenceOfNested ::= SEQUENCE (SIZE(1..4)) OF SEQUENCE (SIZE(1..8)) OF INTEGER (0..100)
+
+END

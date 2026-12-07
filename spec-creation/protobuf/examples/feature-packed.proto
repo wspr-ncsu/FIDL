@@ -1,0 +1,24 @@
+// Feature test: Packed and unpacked repeated scalar fields
+// Tests the packed encoding option on repeated numeric fields.
+// In proto3 repeated scalar fields are packed by default; explicit [packed=true]
+// is a no-op but valid, while [packed=false] opts out of packing.
+syntax = "proto3";
+
+package feature_packed;
+
+message PackedMessage {
+  // Explicitly packed (default in proto3, but spelled out)
+  repeated int32   packed_int32   = 1 [packed = true];
+  repeated int64   packed_int64   = 2 [packed = true];
+  repeated uint32  packed_uint32  = 3 [packed = true];
+  repeated uint64  packed_uint64  = 4 [packed = true];
+  repeated sint32  packed_sint32  = 5 [packed = true];
+  repeated sint64  packed_sint64  = 6 [packed = true];
+  repeated float   packed_float   = 7 [packed = true];
+  repeated double  packed_double  = 8 [packed = true];
+  repeated bool    packed_bool    = 9 [packed = true];
+  // Explicitly unpacked (opt-out)
+  repeated int32   unpacked_int32  = 10 [packed = false];
+  repeated double  unpacked_double = 11 [packed = false];
+  repeated bool    unpacked_bool   = 12 [packed = false];
+}

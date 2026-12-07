@@ -1,0 +1,5717 @@
+syntax = "proto2";
+
+package group0_representative;
+
+// Generated representative protobuf specification
+// Compatible compilers: protobuf_c, protobuf_cpp, protobuf_go, protobuf_prost, protobuf_python
+// Features: bytes, deprecated, empty-message, enum, enum-alias, enum-negative, fixed, import-base, json-name, large-fieldnum, map, multi-message, mutual-recursive, oneof, packed, proto2-required, recursive, repeated, reserved, service, string, varint
+
+enum A438 {
+  A439 = 0;
+  A440 = 1;
+  A441 = 2;
+  A442 = 3;
+  A443 = 4;
+  A444 = 5;
+  A445 = 6;
+  A446 = 7;
+  A447 = 8;
+  A448 = 9;
+  A449 = 10;
+  A450 = 13;
+  A451 = 14;
+  A452 = 15;
+  A453 = 16;
+  A454 = 17;
+}
+
+enum ActionType {
+  TAP = 0;
+  MOVE = 1;
+}
+
+enum ActivationType {
+  option allow_alias = true;
+  ACTIVATION_TYPE_UNSPECIFIED = 0;
+  ACTIVATION_TYPE_DOCUMENT = 1;
+  ACTIVATION_TYPE_ELEMHIDE = 2;
+  ACTIVATION_TYPE_GENERICHIDE = 4;
+  ACTIVATION_TYPE_GENERICBLOCK = 8;
+  ACTIVATION_TYPE_MAX = 8;
+  ACTIVATION_TYPE_ALL = 15;
+}
+
+enum AggregateFunctionType {
+  SUM = 0;
+  COUNT = 1;
+  MIN = 2;
+  MAX = 3;
+  AVG = 4;
+  NOTAPPLICABLE = 5;
+  TERMFREQ = 6;
+}
+
+enum AndroidActivityType {
+  TABBED = 0;
+  CUSTOM_TAB = 1;
+  TRUSTED_WEB_ACTIVITY = 2;
+  WEB_APP = 3;
+  WEB_APK = 4;
+  PRE_FIRST_TAB = 5;
+  AUTH_TAB = 6;
+}
+
+enum BackgroundFetchStorageVersion {
+  SV_ERROR = -1;
+  SV_UNINITIALIZED = 0;
+  SV_UNIQUE_CACHE_KEYS = 1;
+  SV_CURRENT = 2;
+}
+
+enum BlendMode {
+  kClear = 0;
+  kSrc = 1;
+  kDst = 2;
+  kDstOver = 4;
+  kSrcIn = 5;
+  kDstIn = 6;
+  kSrcOut = 7;
+  kDstOut = 8;
+  kSrcATop = 9;
+  kDstATop = 10;
+  kXor = 11;
+  kPlus = 12;
+  kModulate = 13;
+  kScreenAndLastCoeffMode = 14;
+  kOverlay = 15;
+  kDarken = 16;
+  kLighten = 17;
+  kColorDodge = 18;
+  kColorBurn = 19;
+  kHardLight = 20;
+  kSoftLight = 21;
+  kDifference = 22;
+  kExclusion = 23;
+  kLastSeparableModeAndMultiply = 24;
+  kHue = 25;
+  kSaturation = 26;
+  kColor = 27;
+  kLuminosity = 28;
+}
+
+enum Capability {
+  UNKNOWN_CAPABILITY = 0;
+  INFINITE_FEED = 5;
+  DISMISS_COMMAND = 9;
+  UNDO_FOR_DISMISS_COMMAND = 10;
+  SPORTS_IN_GAME_UPDATE = 35;
+  PERSIST_GAME_CONTENT = 46;
+  OPEN_VIDEO_COMMAND = 16;
+  UI_THEME_V2 = 17;
+  INLINE_VIDEO_AUTOPLAY = 18;
+  CARD_MENU = 19;
+  REQUEST_SCHEDULE = 20;
+  HEART = 23;
+  SHARE = 24;
+  OPEN_IN_TAB = 27;
+  DOWNLOAD_LINK = 28;
+  READ_LATER = 30;
+  LOTTIE_ANIMATIONS = 37;
+  LONG_PRESS_CARD_MENU = 38;
+  PREFETCH_METADATA = 43;
+  SILK_AMP_OPEN_COMMAND = 44;
+  AMP_STORY_PLAYER = 47;
+  AMP_GROUP_DATASTORE = 48;
+  MATERIAL_NEXT_BASELINE = 60;
+  MATERIAL_NEXT_GOOGLE_SANS = 61;
+  CONTENT_LIFETIME = 64;
+  OPEN_IN_INCOGNITO = 67;
+  ON_DEVICE_USER_PROFILE = 70;
+  INVALIDATE_CACHE_COMMAND = 73;
+  INFO_CARD_ACKNOWLEDGEMENT_TRACKING = 77;
+  ON_DEVICE_VIEW_HISTORY = 78;
+  OPEN_IN_NEW_TAB_IN_GROUP = 81;
+  SYNTHETIC_CAPABILITIES = 89;
+  DYNAMIC_COLORS = 93;
+  OPEN_WEB_FEED_COMMAND = 98;
+  REPORTS_MULTICOLUMN_FEED = 99;
+  REFRESH_FEED_COMMAND = 102;
+  SYNC_STRING_REMOVAL = 104;
+  BOC_SIGNIN_PROMO = 106;
+  STREAMING_FULL = 120;
+}
+
+enum ComparisonOperator {
+  EQUAL = 0;
+  NOT_EQUAL = 1;
+  GREATER_THAN = 2;
+  GREATER_THAN_OR_EQUAL = 3;
+  LESS_THAN = 4;
+  LESS_THAN_OR_EQUAL = 5;
+}
+
+enum ConsistencyGoldenEffectiveDay {
+  UNSPECIFIED_EFFECTIVE_DAY = 0;
+  MONDAY = 1;
+  TUESDAY = 2;
+  WEDNESDAY = 3;
+  THURSDAY = 4;
+  FRIDAY = 5;
+  SATURDAY = 6;
+  SUNDAY = 7;
+}
+
+enum DataType {
+  kFloat = 1;
+  kInt32 = 2;
+  kByte = 3;
+  kString = 4;
+  kBool = 5;
+  kUInt8 = 6;
+  kInt8 = 7;
+  kUInt16 = 8;
+  kInt16 = 9;
+  kInt64 = 10;
+  kFloat16 = 12;
+  kDouble = 13;
+}
+
+enum DegradedRecoverabilityValue {
+  kUnknown = 0;
+  kNotDegraded = 1;
+  kDegraded = 2;
+}
+
+enum DeviceType {
+  UNKNOWN = 0;
+  ANDROID = 1;
+  CHROME = 2;
+  IOS = 3;
+  BROWSER = 4;
+  OSX = 5;
+}
+
+enum DistanceMeasure {
+  SQUARED_L2_DISTANCE = 0;
+  DOT_PRODUCT = 1;
+  UNSPECIFIED = 2;
+}
+
+enum ECLientTaskListType {
+  k_EClientTask_DownloadClip = 1;
+}
+
+enum EColor {
+  Red = 0;
+  Green = 1;
+}
+
+enum EContentDescriptorID {
+  k_EContentDescriptor_NudityOrSexualContent = 1;
+  k_EContentDescriptor_FrequentViolenceOrGore = 2;
+  k_EContentDescriptor_AdultOnlySexualContent = 3;
+  k_EContentDescriptor_GratuitousSexualContent = 4;
+  k_EContentDescriptor_AnyMatureContent = 5;
+  k_EContentDescriptorMAX = 6;
+}
+
+enum EDemoCommands {
+  DEM_Error = -1;
+  DEM_Stop = 0;
+  DEM_FileHeader = 1;
+  DEM_FileInfo = 2;
+  DEM_SyncTick = 3;
+  DEM_SendTables = 4;
+  DEM_ClassInfo = 5;
+  DEM_StringTables = 6;
+  DEM_Packet = 7;
+  DEM_SignonPacket = 8;
+  DEM_ConsoleCmd = 9;
+  DEM_CustomData = 10;
+  DEM_CustomDataCallbacks = 11;
+  DEM_UserCmd = 12;
+  DEM_FullPacket = 13;
+  DEM_SaveGame = 14;
+  DEM_SpawnGroups = 15;
+  DEM_AnimationData = 16;
+  DEM_AnimationHeader = 17;
+  DEM_Recovery = 18;
+  DEM_Max = 19;
+  DEM_IsCompressed = 64;
+}
+
+enum EHIDDeviceLocation {
+  k_EDeviceLocationLocal = 0;
+  k_EDeviceLocationRemote = 2;
+  k_EDeviceLocationAny = 3;
+}
+
+enum EMsg {
+  option allow_alias = true;
+  k_EMsgInvalid = 0;
+  k_EMsgMulti = 1;
+  k_EMsgProtobufWrapped = 2;
+  k_EMsgBaseGeneral = 100;
+  k_EMsgGenericReply = 100;
+  k_EMsgDestJobFailed = 113;
+  k_EMsgAlert = 115;
+  k_EMsgSCIDRequest = 120;
+  k_EMsgSCIDResponse = 121;
+  k_EMsgJobHeartbeat = 123;
+  k_EMsgHubConnect = 124;
+  k_EMsgSubscribe = 126;
+  k_EMRouteMessage = 127;
+  k_EMsgWGRequest = 130;
+  k_EMsgWGResponse = 131;
+  k_EMsgKeepAlive = 132;
+  k_EMsgWebAPIJobRequest = 133;
+  k_EMsgWebAPIJobResponse = 134;
+  k_EMsgClientSessionStart = 135;
+  k_EMsgClientSessionEnd = 136;
+  k_EMsgClientSessionUpdate = 137;
+  k_EMsgStatsDeprecated = 138;
+  k_EMsgPing = 139;
+  k_EMsgPingResponse = 140;
+  k_EMsgStats = 141;
+  k_EMsgRequestFullStatsBlock = 142;
+  k_EMsgLoadDBOCacheItem = 143;
+  k_EMsgLoadDBOCacheItemResponse = 144;
+  k_EMsgInvalidateDBOCacheItems = 145;
+  k_EMsgServiceMethod = 146;
+  k_EMsgServiceMethodResponse = 147;
+  k_EMsgClientPackageVersions = 148;
+  k_EMsgTimestampRequest = 149;
+  k_EMsgTimestampResponse = 150;
+  k_EMsgServiceMethodCallFromClient = 151;
+  k_EMsgServiceMethodSendToClient = 152;
+  k_EMsgBaseShell = 200;
+  k_EMsgAssignSysID = 200;
+  k_EMsgExit = 201;
+  k_EMsgDirRequest = 202;
+  k_EMsgDirResponse = 203;
+  k_EMsgZipRequest = 204;
+  k_EMsgZipResponse = 205;
+  k_EMsgUpdateRecordResponse = 215;
+  k_EMsgUpdateCreditCardRequest = 221;
+  k_EMsgUpdateUserBanResponse = 225;
+  k_EMsgPrepareToExit = 226;
+  k_EMsgContentDescriptionUpdate = 227;
+  k_EMsgTestResetServer = 228;
+  k_EMsgUniverseChanged = 229;
+  k_EMsgShellConfigInfoUpdate = 230;
+  k_EMsgRequestWindowsEventLogEntries = 233;
+  k_EMsgProvideWindowsEventLogEntries = 234;
+  k_EMsgShellSearchLogs = 235;
+  k_EMsgShellSearchLogsResponse = 236;
+  k_EMsgShellCheckWindowsUpdates = 237;
+  k_EMsgShellCheckWindowsUpdatesResponse = 238;
+  k_EMsgTestFlushDelayedSQL = 240;
+  k_EMsgTestFlushDelayedSQLResponse = 241;
+  k_EMsgEnsureExecuteScheduledTask_TEST = 242;
+  k_EMsgEnsureExecuteScheduledTaskResponse_TEST = 243;
+  k_EMsgUpdateScheduledTaskEnableState_TEST = 244;
+  k_EMsgUpdateScheduledTaskEnableStateResponse_TEST = 245;
+  k_EMsgContentDescriptionDeltaUpdate = 246;
+  k_EMsgGMShellAndServerAddressUpdates = 247;
+  k_EMsgBaseGM = 300;
+  k_EMsgHeartbeat = 300;
+  k_EMsgShellFailed = 301;
+  k_EMsgExitShells = 307;
+  k_EMsgExitShell = 308;
+  k_EMsgGracefulExitShell = 309;
+  k_EMsgLicenseProcessingComplete = 316;
+  k_EMsgSetTestFlag = 317;
+  k_EMsgQueuedEmailsComplete = 318;
+  k_EMsgGMDRMSync = 320;
+  k_EMsgPhysicalBoxInventory = 321;
+  k_EMsgUpdateConfigFile = 322;
+  k_EMsgTestInitDB = 323;
+  k_EMsgGMWriteConfigToSQL = 324;
+  k_EMsgGMLoadActivationCodes = 325;
+  k_EMsgGMQueueForFBS = 326;
+  k_EMsgGMSchemaConversionResults = 327;
+  k_EMsgGMWriteShellFailureToSQL = 329;
+  k_EMsgGMWriteStatsToSOS = 330;
+  k_EMsgGMGetServiceMethodRouting = 331;
+  k_EMsgGMGetServiceMethodRoutingResponse = 332;
+  k_EMsgGMTestNextBuildSchemaConversion = 334;
+  k_EMsgGMTestNextBuildSchemaConversionResponse = 335;
+  k_EMsgExpectShellRestart = 336;
+  k_EMsgHotFixProgress = 337;
+  k_EMsgGMStatsForwardToAdminConnections = 338;
+  k_EMsgGMGetModifiedConVars = 339;
+  k_EMsgGMGetModifiedConVarsResponse = 340;
+  k_EMsgBaseAIS = 400;
+  k_EMsgAISRequestContentDescription = 402;
+  k_EMsgAISUpdateAppInfo = 403;
+  k_EMsgAISGetPackageChangeNumber = 405;
+  k_EMsgAISGetPackageChangeNumberResponse = 406;
+  k_EMsgAIGetAppGCFlags = 423;
+  k_EMsgAIGetAppGCFlagsResponse = 424;
+  k_EMsgAIGetAppList = 425;
+  k_EMsgAIGetAppListResponse = 426;
+  k_EMsgAISGetCouponDefinition = 429;
+  k_EMsgAISGetCouponDefinitionResponse = 430;
+  k_EMsgAISUpdateSubordinateContentDescription = 431;
+  k_EMsgAISUpdateSubordinateContentDescriptionResponse = 432;
+  k_EMsgAISTestEnableGC = 433;
+  k_EMsgBaseAM = 500;
+  k_EMsgAMUpdateUserBanRequest = 504;
+  k_EMsgAMAddLicense = 505;
+  k_EMsgAMSendSystemIMToUser = 508;
+  k_EMsgAMExtendLicense = 509;
+  k_EMsgAMAddMinutesToLicense = 510;
+  k_EMsgAMCancelLicense = 511;
+  k_EMsgAMInitPurchase = 512;
+  k_EMsgAMPurchaseResponse = 513;
+  k_EMsgAMGetFinalPrice = 514;
+  k_EMsgAMGetFinalPriceResponse = 515;
+  k_EMsgAMGetLegacyGameKey = 516;
+  k_EMsgAMGetLegacyGameKeyResponse = 517;
+  k_EMsgAMFindHungTransactions = 518;
+  k_EMsgAMSetAccountTrustedRequest = 519;
+  k_EMsgAMCancelPurchase = 522;
+  k_EMsgAMNewChallenge = 523;
+  k_EMsgAMLoadOEMTickets = 524;
+  k_EMsgAMFixPendingPurchase = 525;
+  k_EMsgAMFixPendingPurchaseResponse = 526;
+  k_EMsgAMIsUserBanned = 527;
+  k_EMsgAMRegisterKey = 528;
+  k_EMsgAMLoadActivationCodes = 529;
+  k_EMsgAMLoadActivationCodesResponse = 530;
+  k_EMsgAMLookupKeyResponse = 531;
+  k_EMsgAMLookupKey = 532;
+  k_EMsgAMChatCleanup = 533;
+  k_EMsgAMClanCleanup = 534;
+  k_EMsgAMFixPendingRefund = 535;
+  k_EMsgAMReverseChargeback = 536;
+  k_EMsgAMReverseChargebackResponse = 537;
+  k_EMsgAMClanCleanupList = 538;
+  k_EMsgAMGetLicenses = 539;
+  k_EMsgAMGetLicensesResponse = 540;
+  k_EMsgAMSendCartRepurchase = 541;
+  k_EMsgAMSendCartRepurchaseResponse = 542;
+  k_EMsgAllowUserToPlayQuery = 550;
+  k_EMsgAllowUserToPlayResponse = 551;
+  k_EMsgAMVerfiyUser = 552;
+  k_EMsgAMClientNotPlaying = 553;
+  k_EMsgAMClientRequestFriendship = 554;
+  k_EMsgAMRelayPublishStatus = 555;
+  k_EMsgAMInitPurchaseResponse = 560;
+  k_EMsgAMRevokePurchaseResponse = 561;
+  k_EMsgAMRefreshGuestPasses = 563;
+  k_EMsgAMGrantGuestPasses = 566;
+  k_EMsgAMClanDataUpdated = 567;
+  k_EMsgAMReloadAccount = 568;
+  k_EMsgAMClientChatMsgRelay = 569;
+  k_EMsgAMChatMulti = 570;
+  k_EMsgAMClientChatInviteRelay = 571;
+  k_EMsgAMChatInvite = 572;
+  k_EMsgAMClientJoinChatRelay = 573;
+  k_EMsgAMClientChatMemberInfoRelay = 574;
+  k_EMsgAMPublishChatMemberInfo = 575;
+  k_EMsgAMClientAcceptFriendInvite = 576;
+  k_EMsgAMChatEnter = 577;
+  k_EMsgAMClientPublishRemovalFromSource = 578;
+  k_EMsgAMChatActionResult = 579;
+  k_EMsgAMFindAccounts = 580;
+  k_EMsgAMFindAccountsResponse = 581;
+  k_EMsgAMIsAccountNameInUse = 582;
+  k_EMsgAMIsAccountNameInUseResponse = 583;
+  k_EMsgAMSetAccountFlags = 584;
+  k_EMsgAMCreateClan = 586;
+  k_EMsgAMCreateClanResponse = 587;
+  k_EMsgAMGetClanDetails = 588;
+  k_EMsgAMGetClanDetailsResponse = 589;
+  k_EMsgAMSetPersonaName = 590;
+  k_EMsgAMSetAvatar = 591;
+  k_EMsgAMAuthenticateUser = 592;
+  k_EMsgAMAuthenticateUserResponse = 593;
+  k_EMsgAMP2PIntroducerMessage = 596;
+  k_EMsgClientChatAction = 597;
+  k_EMsgAMClientChatActionRelay = 598;
+  k_EMsgBaseVS = 600;
+  k_EMsgReqChallenge = 600;
+  k_EMsgVACResponse = 601;
+  k_EMsgReqChallengeTest = 602;
+  k_EMsgVSMarkCheat = 604;
+  k_EMsgVSAddCheat = 605;
+  k_EMsgVSPurgeCodeModDB = 606;
+  k_EMsgVSGetChallengeResults = 607;
+  k_EMsgVSChallengeResultText = 608;
+  k_EMsgVSReportLingerer = 609;
+  k_EMsgVSRequestManagedChallenge = 610;
+  k_EMsgVSLoadDBFinished = 611;
+  k_EMsgBaseDRMS = 625;
+  k_EMsgDRMBuildBlobRequest = 628;
+  k_EMsgDRMBuildBlobResponse = 629;
+  k_EMsgDRMResolveGuidRequest = 630;
+  k_EMsgDRMResolveGuidResponse = 631;
+  k_EMsgDRMVariabilityReport = 633;
+  k_EMsgDRMVariabilityReportResponse = 634;
+  k_EMsgDRMStabilityReport = 635;
+  k_EMsgDRMStabilityReportResponse = 636;
+  k_EMsgDRMDetailsReportRequest = 637;
+  k_EMsgDRMDetailsReportResponse = 638;
+  k_EMsgDRMProcessFile = 639;
+  k_EMsgDRMAdminUpdate = 640;
+  k_EMsgDRMAdminUpdateResponse = 641;
+  k_EMsgDRMSync = 642;
+  k_EMsgDRMSyncResponse = 643;
+  k_EMsgDRMProcessFileResponse = 644;
+  k_EMsgDRMEmptyGuidCache = 645;
+  k_EMsgDRMEmptyGuidCacheResponse = 646;
+  k_EMsgBaseCS = 650;
+  k_EMsgBaseClient = 700;
+  k_EMsgClientLogOn_Deprecated = 701;
+  k_EMsgClientAnonLogOn_Deprecated = 702;
+  k_EMsgClientHeartBeat = 703;
+  k_EMsgClientVACResponse = 704;
+  k_EMsgClientGamesPlayed_obsolete = 705;
+  k_EMsgClientLogOff = 706;
+  k_EMsgClientNoUDPConnectivity = 707;
+  k_EMsgClientConnectionStats = 710;
+  k_EMsgClientPingResponse = 712;
+  k_EMsgClientRemoveFriend = 714;
+  k_EMsgClientGamesPlayedNoDataBlob = 715;
+  k_EMsgClientChangeStatus = 716;
+  k_EMsgClientVacStatusResponse = 717;
+  k_EMsgClientFriendMsg = 718;
+  k_EMsgClientGameConnect_obsolete = 719;
+  k_EMsgClientGamesPlayed2_obsolete = 720;
+  k_EMsgClientGameEnded_obsolete = 721;
+  k_EMsgClientSystemIM = 726;
+  k_EMsgClientSystemIMAck = 727;
+  k_EMsgClientGetLicenses = 728;
+  k_EMsgClientGetLegacyGameKey = 730;
+  k_EMsgClientContentServerLogOn_Deprecated = 731;
+  k_EMsgClientAckVACBan2 = 732;
+  k_EMsgClientGetPurchaseReceipts = 736;
+  k_EMsgClientGamesPlayed3_obsolete = 738;
+  k_EMsgClientAckGuestPass = 740;
+  k_EMsgClientRedeemGuestPass = 741;
+  k_EMsgClientGamesPlayed = 742;
+  k_EMsgClientRegisterKey = 743;
+  k_EMsgClientInviteUserToClan = 744;
+  k_EMsgClientAcknowledgeClanInvite = 745;
+  k_EMsgClientPurchaseWithMachineID = 746;
+  k_EMsgClientAppUsageEvent = 747;
+  k_EMsgClientLogOnResponse = 751;
+  k_EMsgClientSetHeartbeatRate = 755;
+  k_EMsgClientNotLoggedOnDeprecated = 756;
+  k_EMsgClientLoggedOff = 757;
+  k_EMsgGSApprove = 758;
+  k_EMsgGSDeny = 759;
+  k_EMsgGSKick = 760;
+  k_EMsgClientPurchaseResponse = 763;
+  k_EMsgClientPing = 764;
+  k_EMsgClientNOP = 765;
+  k_EMsgClientPersonaState = 766;
+  k_EMsgClientFriendsList = 767;
+  k_EMsgClientAccountInfo = 768;
+  k_EMsgClientNewsUpdate = 771;
+  k_EMsgClientGameConnectDeny = 773;
+  k_EMsgGSStatusReply = 774;
+  k_EMsgClientGameConnectTokens = 779;
+  k_EMsgClientLicenseList = 780;
+  k_EMsgClientVACBanStatus = 782;
+  k_EMsgClientCMList = 783;
+  k_EMsgClientEncryptPct = 784;
+  k_EMsgClientGetLegacyGameKeyResponse = 785;
+  k_EMsgClientAddFriend = 791;
+  k_EMsgClientAddFriendResponse = 792;
+  k_EMsgClientAckGuestPassResponse = 796;
+  k_EMsgClientRedeemGuestPassResponse = 797;
+  k_EMsgClientUpdateGuestPassesList = 798;
+  k_EMsgClientChatMsg = 799;
+  k_EMsgClientChatInvite = 800;
+  k_EMsgClientJoinChat = 801;
+  k_EMsgClientChatMemberInfo = 802;
+  k_EMsgClientLogOnWithCredentials_Deprecated = 803;
+  k_EMsgClientPasswordChangeResponse = 805;
+  k_EMsgClientChatEnter = 807;
+  k_EMsgClientFriendRemovedFromSource = 808;
+  k_EMsgClientCreateChat = 809;
+  k_EMsgClientCreateChatResponse = 810;
+  k_EMsgClientP2PIntroducerMessage = 813;
+  k_EMsgClientChatActionResult = 814;
+  k_EMsgClientRequestFriendData = 815;
+  k_EMsgClientGetUserStats = 818;
+  k_EMsgClientGetUserStatsResponse = 819;
+  k_EMsgClientStoreUserStats = 820;
+  k_EMsgClientStoreUserStatsResponse = 821;
+  k_EMsgClientClanState = 822;
+  k_EMsgClientServiceModule = 830;
+  k_EMsgClientServiceCall = 831;
+  k_EMsgClientServiceCallResponse = 832;
+  k_EMsgClientNatTraversalStatEvent = 839;
+  k_EMsgClientSteamUsageEvent = 842;
+  k_EMsgClientCheckPassword = 845;
+  k_EMsgClientResetPassword = 846;
+  k_EMsgClientCheckPasswordResponse = 848;
+  k_EMsgClientResetPasswordResponse = 849;
+  k_EMsgClientSessionToken = 850;
+  k_EMsgClientDRMProblemReport = 851;
+  k_EMsgClientSetIgnoreFriend = 855;
+  k_EMsgClientSetIgnoreFriendResponse = 856;
+  k_EMsgClientGetAppOwnershipTicket = 857;
+  k_EMsgClientGetAppOwnershipTicketResponse = 858;
+  k_EMsgClientGetLobbyListResponse = 860;
+  k_EMsgClientServerList = 880;
+  k_EMsgClientDRMBlobRequest = 896;
+  k_EMsgClientDRMBlobResponse = 897;
+  k_EMsgBaseGameServer = 900;
+  k_EMsgGSDisconnectNotice = 901;
+  k_EMsgGSStatus = 903;
+  k_EMsgGSUserPlaying = 905;
+  k_EMsgGSStatus2 = 906;
+  k_EMsgGSStatusUpdate_Unused = 907;
+  k_EMsgGSServerType = 908;
+  k_EMsgGSPlayerList = 909;
+  k_EMsgGSGetUserAchievementStatus = 910;
+  k_EMsgGSGetUserAchievementStatusResponse = 911;
+  k_EMsgGSGetPlayStats = 918;
+  k_EMsgGSGetPlayStatsResponse = 919;
+  k_EMsgGSGetUserGroupStatus = 920;
+  k_EMsgAMGetUserGroupStatus = 921;
+  k_EMsgAMGetUserGroupStatusResponse = 922;
+  k_EMsgGSGetUserGroupStatusResponse = 923;
+  k_EMsgGSGetReputation = 936;
+  k_EMsgGSGetReputationResponse = 937;
+  k_EMsgGSAssociateWithClan = 938;
+  k_EMsgGSAssociateWithClanResponse = 939;
+  k_EMsgGSComputeNewPlayerCompatibility = 940;
+  k_EMsgGSComputeNewPlayerCompatibilityResponse = 941;
+  k_EMsgBaseAdmin = 1000;
+  k_EMsgAdminCmd = 1000;
+  k_EMsgAdminCmdResponse = 1004;
+  k_EMsgAdminLogListenRequest = 1005;
+  k_EMsgAdminLogEvent = 1006;
+  k_EMsgUniverseData = 1010;
+  k_EMsgAdminSpew = 1019;
+  k_EMsgAdminConsoleTitle = 1020;
+  k_EMsgAdminGCSpew = 1023;
+  k_EMsgAdminGCCommand = 1024;
+  k_EMsgAdminGCGetCommandList = 1025;
+  k_EMsgAdminGCGetCommandListResponse = 1026;
+  k_EMsgFBSConnectionData = 1027;
+  k_EMsgAdminMsgSpew = 1028;
+  k_EMsgBaseFBS = 1100;
+  k_EMsgFBSReqVersion = 1100;
+  k_EMsgFBSVersionInfo = 1101;
+  k_EMsgFBSForceRefresh = 1102;
+  k_EMsgFBSForceBounce = 1103;
+  k_EMsgFBSDeployPackage = 1104;
+  k_EMsgFBSDeployResponse = 1105;
+  k_EMsgFBSUpdateBootstrapper = 1106;
+  k_EMsgFBSSetState = 1107;
+  k_EMsgFBSApplyOSUpdates = 1108;
+  k_EMsgFBSRunCMDScript = 1109;
+  k_EMsgFBSRebootBox = 1110;
+  k_EMsgFBSSetBigBrotherMode = 1111;
+  k_EMsgFBSMinidumpServer = 1112;
+  k_EMsgFBSDeployHotFixPackage = 1114;
+  k_EMsgFBSDeployHotFixResponse = 1115;
+  k_EMsgFBSDownloadHotFix = 1116;
+  k_EMsgFBSDownloadHotFixResponse = 1117;
+  k_EMsgFBSUpdateTargetConfigFile = 1118;
+  k_EMsgFBSApplyAccountCred = 1119;
+  k_EMsgFBSApplyAccountCredResponse = 1120;
+  k_EMsgFBSSetShellCount = 1121;
+  k_EMsgFBSTerminateShell = 1122;
+  k_EMsgFBSQueryGMForRequest = 1123;
+  k_EMsgFBSQueryGMResponse = 1124;
+  k_EMsgFBSTerminateZombies = 1125;
+  k_EMsgFBSInfoFromBootstrapper = 1126;
+  k_EMsgFBSRebootBoxResponse = 1127;
+  k_EMsgFBSBootstrapperPackageRequest = 1128;
+  k_EMsgFBSBootstrapperPackageResponse = 1129;
+  k_EMsgFBSBootstrapperGetPackageChunk = 1130;
+  k_EMsgFBSBootstrapperGetPackageChunkResponse = 1131;
+  k_EMsgFBSBootstrapperPackageTransferProgress = 1132;
+  k_EMsgFBSRestartBootstrapper = 1133;
+  k_EMsgFBSPauseFrozenDumps = 1134;
+  k_EMsgBaseFileXfer = 1200;
+  k_EMsgFileXferRequest = 1200;
+  k_EMsgFileXferResponse = 1201;
+  k_EMsgFileXferData = 1202;
+  k_EMsgFileXferEnd = 1203;
+  k_EMsgFileXferDataAck = 1204;
+  k_EMsgBaseChannelAuth = 1300;
+  k_EMsgChannelAuthChallenge = 1300;
+  k_EMsgChannelAuthResponse = 1301;
+  k_EMsgChannelAuthResult = 1302;
+  k_EMsgChannelEncryptRequest = 1303;
+  k_EMsgChannelEncryptResponse = 1304;
+  k_EMsgChannelEncryptResult = 1305;
+  k_EMsgBaseBS = 1400;
+  k_EMsgBSPurchaseStart = 1401;
+  k_EMsgBSPurchaseResponse = 1402;
+  k_EMsgBSAuthenticateCCTrans = 1403;
+  k_EMsgBSAuthenticateCCTransResponse = 1404;
+  k_EMsgBSSettleComplete = 1406;
+  k_EMsgBSInitPayPalTxn = 1408;
+  k_EMsgBSInitPayPalTxnResponse = 1409;
+  k_EMsgBSGetPayPalUserInfo = 1410;
+  k_EMsgBSGetPayPalUserInfoResponse = 1411;
+  k_EMsgBSPaymentInstrBan = 1417;
+  k_EMsgBSPaymentInstrBanResponse = 1418;
+  k_EMsgBSInitGCBankXferTxn = 1421;
+  k_EMsgBSInitGCBankXferTxnResponse = 1422;
+  k_EMsgBSCommitGCTxn = 1425;
+  k_EMsgBSQueryTransactionStatus = 1426;
+  k_EMsgBSQueryTransactionStatusResponse = 1427;
+  k_EMsgBSQueryTxnExtendedInfo = 1433;
+  k_EMsgBSQueryTxnExtendedInfoResponse = 1434;
+  k_EMsgBSUpdateConversionRates = 1435;
+  k_EMsgBSPurchaseRunFraudChecks = 1437;
+  k_EMsgBSPurchaseRunFraudChecksResponse = 1438;
+  k_EMsgBSQueryBankInformation = 1440;
+  k_EMsgBSQueryBankInformationResponse = 1441;
+  k_EMsgBSValidateXsollaSignature = 1445;
+  k_EMsgBSValidateXsollaSignatureResponse = 1446;
+  k_EMsgBSQiwiWalletInvoice = 1448;
+  k_EMsgBSQiwiWalletInvoiceResponse = 1449;
+  k_EMsgBSUpdateInventoryFromProPack = 1450;
+  k_EMsgBSUpdateInventoryFromProPackResponse = 1451;
+  k_EMsgBSSendShippingRequest = 1452;
+  k_EMsgBSSendShippingRequestResponse = 1453;
+  k_EMsgBSGetProPackOrderStatus = 1454;
+  k_EMsgBSGetProPackOrderStatusResponse = 1455;
+  k_EMsgBSCheckJobRunning = 1456;
+  k_EMsgBSCheckJobRunningResponse = 1457;
+  k_EMsgBSResetPackagePurchaseRateLimit = 1458;
+  k_EMsgBSResetPackagePurchaseRateLimitResponse = 1459;
+  k_EMsgBSUpdatePaymentData = 1460;
+  k_EMsgBSUpdatePaymentDataResponse = 1461;
+  k_EMsgBSGetBillingAddress = 1462;
+  k_EMsgBSGetBillingAddressResponse = 1463;
+  k_EMsgBSGetCreditCardInfo = 1464;
+  k_EMsgBSGetCreditCardInfoResponse = 1465;
+  k_EMsgBSRemoveExpiredPaymentData = 1468;
+  k_EMsgBSRemoveExpiredPaymentDataResponse = 1469;
+  k_EMsgBSConvertToCurrentKeys = 1470;
+  k_EMsgBSConvertToCurrentKeysResponse = 1471;
+  k_EMsgBSInitPurchase = 1472;
+  k_EMsgBSInitPurchaseResponse = 1473;
+  k_EMsgBSCompletePurchase = 1474;
+  k_EMsgBSCompletePurchaseResponse = 1475;
+  k_EMsgBSPruneCardUsageStats = 1476;
+  k_EMsgBSPruneCardUsageStatsResponse = 1477;
+  k_EMsgBSStoreBankInformation = 1478;
+  k_EMsgBSStoreBankInformationResponse = 1479;
+  k_EMsgBSVerifyPOSAKey = 1480;
+  k_EMsgBSVerifyPOSAKeyResponse = 1481;
+  k_EMsgBSReverseRedeemPOSAKey = 1482;
+  k_EMsgBSReverseRedeemPOSAKeyResponse = 1483;
+  k_EMsgBSQueryFindCreditCard = 1484;
+  k_EMsgBSQueryFindCreditCardResponse = 1485;
+  k_EMsgBSStatusInquiryPOSAKey = 1486;
+  k_EMsgBSStatusInquiryPOSAKeyResponse = 1487;
+  k_EMsgBSBoaCompraConfirmProductDelivery = 1494;
+  k_EMsgBSBoaCompraConfirmProductDeliveryResponse = 1495;
+  k_EMsgBSGenerateBoaCompraMD5 = 1496;
+  k_EMsgBSGenerateBoaCompraMD5Response = 1497;
+  k_EMsgBSCommitWPTxn = 1498;
+  k_EMsgBSCommitAdyenTxn = 1499;
+  k_EMsgBaseATS = 1500;
+  k_EMsgATSStartStressTest = 1501;
+  k_EMsgATSStopStressTest = 1502;
+  k_EMsgATSRunFailServerTest = 1503;
+  k_EMsgATSUFSPerfTestTask = 1504;
+  k_EMsgATSUFSPerfTestResponse = 1505;
+  k_EMsgATSCycleTCM = 1506;
+  k_EMsgATSInitDRMSStressTest = 1507;
+  k_EMsgATSCallTest = 1508;
+  k_EMsgATSCallTestReply = 1509;
+  k_EMsgATSStartExternalStress = 1510;
+  k_EMsgATSExternalStressJobStart = 1511;
+  k_EMsgATSExternalStressJobQueued = 1512;
+  k_EMsgATSExternalStressJobRunning = 1513;
+  k_EMsgATSExternalStressJobStopped = 1514;
+  k_EMsgATSExternalStressJobStopAll = 1515;
+  k_EMsgATSExternalStressActionResult = 1516;
+  k_EMsgATSStarted = 1517;
+  k_EMsgATSCSPerfTestTask = 1518;
+  k_EMsgATSCSPerfTestResponse = 1519;
+  k_EMsgBaseDP = 1600;
+  k_EMsgDPSetPublishingState = 1601;
+  k_EMsgDPUniquePlayersStat = 1603;
+  k_EMsgDPStreamingUniquePlayersStat = 1604;
+  k_EMsgDPBlockingStats = 1607;
+  k_EMsgDPNatTraversalStats = 1608;
+  k_EMsgDPCloudStats = 1612;
+  k_EMsgDPGetPlayerCount = 1615;
+  k_EMsgDPGetPlayerCountResponse = 1616;
+  k_EMsgDPGameServersPlayersStats = 1617;
+  k_EMsgClientDPCheckSpecialSurvey = 1620;
+  k_EMsgClientDPCheckSpecialSurveyResponse = 1621;
+  k_EMsgClientDPSendSpecialSurveyResponse = 1622;
+  k_EMsgClientDPSendSpecialSurveyResponseReply = 1623;
+  k_EMsgDPStoreSaleStatistics = 1624;
+  k_EMsgDPPartnerMicroTxns = 1628;
+  k_EMsgDPPartnerMicroTxnsResponse = 1629;
+  k_EMsgDPVRUniquePlayersStat = 1631;
+  k_EMsgBaseCM = 1700;
+  k_EMsgCMSetAllowState = 1701;
+  k_EMsgCMSpewAllowState = 1702;
+  k_EMsgCMSessionRejected = 1703;
+  k_EMsgCMSetSecrets = 1704;
+  k_EMsgCMGetSecrets = 1705;
+  k_EMsgBaseGC = 2200;
+  k_EMsgGCCmdRevive = 2203;
+  k_EMsgGCCmdDown = 2206;
+  k_EMsgGCCmdDeploy = 2207;
+  k_EMsgGCCmdDeployResponse = 2208;
+  k_EMsgGCCmdSwitch = 2209;
+  k_EMsgAMRefreshSessions = 2210;
+  k_EMsgGCAchievementAwarded = 2212;
+  k_EMsgGCSystemMessage = 2213;
+  k_EMsgGCCmdStatus = 2216;
+  k_EMsgGCRegisterWebInterfaces_Deprecated = 2217;
+  k_EMsgGCGetAccountDetails_DEPRECATED = 2218;
+  k_EMsgGCInterAppMessage = 2219;
+  k_EMsgGCGetEmailTemplate = 2220;
+  k_EMsgGCGetEmailTemplateResponse = 2221;
+  k_EMsgGCHRelay = 2222;
+  k_EMsgGCHRelayToClient = 2223;
+  k_EMsgGCHUpdateSession = 2224;
+  k_EMsgGCHRequestUpdateSession = 2225;
+  k_EMsgGCHRequestStatus = 2226;
+  k_EMsgGCHRequestStatusResponse = 2227;
+  k_EMsgGCHAccountVacStatusChange = 2228;
+  k_EMsgGCHSpawnGC = 2229;
+  k_EMsgGCHSpawnGCResponse = 2230;
+  k_EMsgGCHKillGC = 2231;
+  k_EMsgGCHKillGCResponse = 2232;
+  k_EMsgGCHAccountTradeBanStatusChange = 2233;
+  k_EMsgGCHAccountLockStatusChange = 2234;
+  k_EMsgGCHVacVerificationChange = 2235;
+  k_EMsgGCHAccountPhoneNumberChange = 2236;
+  k_EMsgGCHAccountTwoFactorChange = 2237;
+  k_EMsgGCHInviteUserToLobby = 2238;
+  k_EMsgGCHUpdateMultipleSessions = 2239;
+  k_EMsgGCHMarkAppSessionsAuthoritative = 2240;
+  k_EMsgGCHRecurringSubscriptionStatusChange = 2241;
+  k_EMsgGCHAppCheersReceived = 2242;
+  k_EMsgGCHAppCheersGetAllowedTypes = 2243;
+  k_EMsgGCHAppCheersGetAllowedTypesResponse = 2244;
+  k_EMsgGCHRoutingRulesFromGCHtoGM = 2245;
+  k_EMsgGCHRoutingRulesToGCHfromGM = 2246;
+  k_EMsgUpdateCMMessageRateRules = 2247;
+  k_EMsgBaseP2P = 2500;
+  k_EMsgP2PIntroducerMessage = 2502;
+  k_EMsgBaseSM = 2900;
+  k_EMsgSMExpensiveReport = 2902;
+  k_EMsgSMHourlyReport = 2903;
+  k_EMsgSMPartitionRenames = 2905;
+  k_EMsgSMMonitorSpace = 2906;
+  k_EMsgSMTestNextBuildSchemaConversion = 2907;
+  k_EMsgSMTestNextBuildSchemaConversionResponse = 2908;
+  k_EMsgBaseTest = 3000;
+  k_EMsgFailServer = 3000;
+  k_EMsgJobHeartbeatTest = 3001;
+  k_EMsgJobHeartbeatTestResponse = 3002;
+  k_EMsgBaseFTSRange = 3100;
+  k_EMsgBaseCCSRange = 3150;
+  k_EMsgCCSDeleteAllCommentsByAuthor = 3161;
+  k_EMsgCCSDeleteAllCommentsByAuthorResponse = 3162;
+  k_EMsgBaseLBSRange = 3200;
+  k_EMsgLBSSetScore = 3201;
+  k_EMsgLBSSetScoreResponse = 3202;
+  k_EMsgLBSFindOrCreateLB = 3203;
+  k_EMsgLBSFindOrCreateLBResponse = 3204;
+  k_EMsgLBSGetLBEntries = 3205;
+  k_EMsgLBSGetLBEntriesResponse = 3206;
+  k_EMsgLBSGetLBList = 3207;
+  k_EMsgLBSGetLBListResponse = 3208;
+  k_EMsgLBSSetLBDetails = 3209;
+  k_EMsgLBSDeleteLB = 3210;
+  k_EMsgLBSDeleteLBEntry = 3211;
+  k_EMsgLBSResetLB = 3212;
+  k_EMsgLBSResetLBResponse = 3213;
+  k_EMsgLBSDeleteLBResponse = 3214;
+  k_EMsgBaseOGS = 3400;
+  k_EMsgOGSBeginSession = 3401;
+  k_EMsgOGSBeginSessionResponse = 3402;
+  k_EMsgOGSEndSession = 3403;
+  k_EMsgOGSEndSessionResponse = 3404;
+  k_EMsgOGSWriteAppSessionRow = 3406;
+  k_EMsgBaseBRP = 3600;
+  k_EMsgBRPPostTransactionTax = 3629;
+  k_EMsgBRPPostTransactionTaxResponse = 3630;
+  k_EMsgBaseAMRange2 = 4000;
+  k_EMsgAMCreateChat = 4001;
+  k_EMsgAMCreateChatResponse = 4002;
+  k_EMsgAMSetProfileURL = 4005;
+  k_EMsgAMGetAccountEmailAddress = 4006;
+  k_EMsgAMGetAccountEmailAddressResponse = 4007;
+  k_EMsgAMRequestClanData = 4008;
+  k_EMsgAMRouteToClients = 4009;
+  k_EMsgAMLeaveClan = 4010;
+  k_EMsgAMClanPermissions = 4011;
+  k_EMsgAMClanPermissionsResponse = 4012;
+  k_EMsgAMCreateClanEventDummyForRateLimiting = 4013;
+  k_EMsgAMUpdateClanEventDummyForRateLimiting = 4015;
+  k_EMsgAMSetClanPermissionSettings = 4021;
+  k_EMsgAMSetClanPermissionSettingsResponse = 4022;
+  k_EMsgAMGetClanPermissionSettings = 4023;
+  k_EMsgAMGetClanPermissionSettingsResponse = 4024;
+  k_EMsgAMPublishChatRoomInfo = 4025;
+  k_EMsgClientChatRoomInfo = 4026;
+  k_EMsgAMGetClanHistory = 4039;
+  k_EMsgAMGetClanHistoryResponse = 4040;
+  k_EMsgAMGetClanPermissionBits = 4041;
+  k_EMsgAMGetClanPermissionBitsResponse = 4042;
+  k_EMsgAMSetClanPermissionBits = 4043;
+  k_EMsgAMSetClanPermissionBitsResponse = 4044;
+  k_EMsgAMSessionInfoRequest = 4045;
+  k_EMsgAMSessionInfoResponse = 4046;
+  k_EMsgAMValidateWGToken = 4047;
+  k_EMsgAMGetClanRank = 4050;
+  k_EMsgAMGetClanRankResponse = 4051;
+  k_EMsgAMSetClanRank = 4052;
+  k_EMsgAMSetClanRankResponse = 4053;
+  k_EMsgAMGetClanPOTW = 4054;
+  k_EMsgAMGetClanPOTWResponse = 4055;
+  k_EMsgAMSetClanPOTW = 4056;
+  k_EMsgAMSetClanPOTWResponse = 4057;
+  k_EMsgAMDumpUser = 4059;
+  k_EMsgAMKickUserFromClan = 4060;
+  k_EMsgAMAddFounderToClan = 4061;
+  k_EMsgAMValidateWGTokenResponse = 4062;
+  k_EMsgAMSetAccountDetails = 4064;
+  k_EMsgAMGetChatBanList = 4065;
+  k_EMsgAMGetChatBanListResponse = 4066;
+  k_EMsgAMUnBanFromChat = 4067;
+  k_EMsgAMSetClanDetails = 4068;
+  k_EMsgUGSGetUserGameStats = 4073;
+  k_EMsgUGSGetUserGameStatsResponse = 4074;
+  k_EMsgAMCheckClanMembership = 4075;
+  k_EMsgAMGetClanMembers = 4076;
+  k_EMsgAMGetClanMembersResponse = 4077;
+  k_EMsgAMNotifyChatOfClanChange = 4079;
+  k_EMsgAMResubmitPurchase = 4080;
+  k_EMsgAMAddFriend = 4081;
+  k_EMsgAMAddFriendResponse = 4082;
+  k_EMsgAMRemoveFriend = 4083;
+  k_EMsgAMDumpClan = 4084;
+  k_EMsgAMChangeClanOwner = 4085;
+  k_EMsgAMCancelEasyCollect = 4086;
+  k_EMsgAMCancelEasyCollectResponse = 4087;
+  k_EMsgAMClansInCommon = 4090;
+  k_EMsgAMClansInCommonResponse = 4091;
+  k_EMsgAMIsValidAccountID = 4092;
+  k_EMsgAMWipeFriendsList = 4095;
+  k_EMsgAMSetIgnored = 4096;
+  k_EMsgAMClansInCommonCountResponse = 4097;
+  k_EMsgAMFriendsList = 4098;
+  k_EMsgAMFriendsListResponse = 4099;
+  k_EMsgAMFriendsInCommon = 4100;
+  k_EMsgAMFriendsInCommonResponse = 4101;
+  k_EMsgAMFriendsInCommonCountResponse = 4102;
+  k_EMsgAMClansInCommonCount = 4103;
+  k_EMsgAMChallengeVerdict = 4104;
+  k_EMsgAMChallengeNotification = 4105;
+  k_EMsgAMFindGSByIP = 4106;
+  k_EMsgAMFoundGSByIP = 4107;
+  k_EMsgAMGiftRevoked = 4108;
+  k_EMsgAMUserClanList = 4110;
+  k_EMsgAMUserClanListResponse = 4111;
+  k_EMsgAMGetAccountDetails2 = 4112;
+  k_EMsgAMGetAccountDetailsResponse2 = 4113;
+  k_EMsgAMSetCommunityProfileSettings = 4114;
+  k_EMsgAMSetCommunityProfileSettingsResponse = 4115;
+  k_EMsgAMGetCommunityPrivacyState = 4116;
+  k_EMsgAMGetCommunityPrivacyStateResponse = 4117;
+  k_EMsgAMCheckClanInviteRateLimiting = 4118;
+  k_EMsgUGSGetUserAchievementStatus = 4119;
+  k_EMsgAMGetIgnored = 4120;
+  k_EMsgAMGetIgnoredResponse = 4121;
+  k_EMsgAMSetIgnoredResponse = 4122;
+  k_EMsgAMSetFriendRelationshipNone = 4123;
+  k_EMsgAMGetFriendRelationship = 4124;
+  k_EMsgAMGetFriendRelationshipResponse = 4125;
+  k_EMsgAMServiceModulesCache = 4126;
+  k_EMsgAMServiceModulesCall = 4127;
+  k_EMsgAMServiceModulesCallResponse = 4128;
+  k_EMsgCommunityAddFriendNews = 4140;
+  k_EMsgAMFindClanUser = 4143;
+  k_EMsgAMFindClanUserResponse = 4144;
+  k_EMsgAMBanFromChat = 4145;
+  k_EMsgAMGetUserNewsSubscriptions = 4147;
+  k_EMsgAMGetUserNewsSubscriptionsResponse = 4148;
+  k_EMsgAMSetUserNewsSubscriptions = 4149;
+  k_EMsgAMSendQueuedEmails = 4152;
+  k_EMsgAMSetLicenseFlags = 4153;
+  k_EMsgCommunityDeleteUserNews = 4155;
+  k_EMsgAMGetAccountStatus = 4158;
+  k_EMsgAMGetAccountStatusResponse = 4159;
+  k_EMsgAMEditBanReason = 4160;
+  k_EMsgAMCheckClanMembershipResponse = 4161;
+  k_EMsgAMProbeClanMembershipList = 4162;
+  k_EMsgAMProbeClanMembershipListResponse = 4163;
+  k_EMsgUGSGetUserAchievementStatusResponse = 4164;
+  k_EMsgAMGetFriendsLobbies = 4165;
+  k_EMsgAMGetFriendsLobbiesResponse = 4166;
+  k_EMsgAMGetUserFriendNewsResponse = 4172;
+  k_EMsgCommunityGetUserFriendNews = 4173;
+  k_EMsgAMGetUserClansNewsResponse = 4174;
+  k_EMsgAMGetUserClansNews = 4175;
+  k_EMsgAMGetPreviousCBAccount = 4184;
+  k_EMsgAMGetPreviousCBAccountResponse = 4185;
+  k_EMsgAMGetUserLicenseHistory = 4190;
+  k_EMsgAMGetUserLicenseHistoryResponse = 4191;
+  k_EMsgAMSupportChangePassword = 4194;
+  k_EMsgAMSupportChangeEmail = 4195;
+  k_EMsgAMResetUserVerificationGSByIP = 4197;
+  k_EMsgAMUpdateGSPlayStats = 4198;
+  k_EMsgAMSupportEnableOrDisable = 4199;
+  k_EMsgAMGetPurchaseStatus = 4206;
+  k_EMsgAMSupportIsAccountEnabled = 4209;
+  k_EMsgAMSupportIsAccountEnabledResponse = 4210;
+  k_EMsgUGSGetUserStats = 4211;
+  k_EMsgAMGSSearch = 4213;
+  k_EMsgChatServerRouteFriendMsg = 4219;
+  k_EMsgAMTicketAuthRequestOrResponse = 4220;
+  k_EMsgAMAddFreeLicense = 4224;
+  k_EMsgAMValidateEmailLink = 4231;
+  k_EMsgAMValidateEmailLinkResponse = 4232;
+  k_EMsgUGSStoreUserStats = 4236;
+  k_EMsgAMDeleteStoredCard = 4241;
+  k_EMsgAMRevokeLegacyGameKeys = 4242;
+  k_EMsgAMGetWalletDetails = 4244;
+  k_EMsgAMGetWalletDetailsResponse = 4245;
+  k_EMsgAMDeleteStoredPaymentInfo = 4246;
+  k_EMsgAMGetStoredPaymentSummary = 4247;
+  k_EMsgAMGetStoredPaymentSummaryResponse = 4248;
+  k_EMsgAMGetWalletConversionRate = 4249;
+  k_EMsgAMGetWalletConversionRateResponse = 4250;
+  k_EMsgAMConvertWallet = 4251;
+  k_EMsgAMConvertWalletResponse = 4252;
+  k_EMsgAMSetPreApproval = 4255;
+  k_EMsgAMSetPreApprovalResponse = 4256;
+  k_EMsgAMCreateRefund = 4258;
+  k_EMsgAMCreateChargeback = 4260;
+  k_EMsgAMCreateDispute = 4262;
+  k_EMsgAMClearDispute = 4264;
+  k_EMsgAMCreateFinancialAdjustment = 4265;
+  k_EMsgAMPlayerNicknameList = 4266;
+  k_EMsgAMPlayerNicknameListResponse = 4267;
+  k_EMsgAMGetUserCurrentGameInfo = 4269;
+  k_EMsgAMGetUserCurrentGameInfoResponse = 4270;
+  k_EMsgAMGetGSPlayerList = 4271;
+  k_EMsgAMGetGSPlayerListResponse = 4272;
+  k_EMsgAMGetSteamIDForMicroTxn = 4278;
+  k_EMsgAMGetSteamIDForMicroTxnResponse = 4279;
+  k_EMsgAMSetPartnerMember = 4280;
+  k_EMsgAMRemovePublisherUser = 4281;
+  k_EMsgAMGetUserLicenseList = 4282;
+  k_EMsgAMGetUserLicenseListResponse = 4283;
+  k_EMsgAMReloadGameGroupPolicy = 4284;
+  k_EMsgAMAddFreeLicenseResponse = 4285;
+  k_EMsgAMVACStatusUpdate = 4286;
+  k_EMsgAMGetAccountDetails = 4287;
+  k_EMsgAMGetAccountDetailsResponse = 4288;
+  k_EMsgAMGetPlayerLinkDetails = 4289;
+  k_EMsgAMGetPlayerLinkDetailsResponse = 4290;
+  k_EMsgAMGetAccountFlagsForWGSpoofing = 4294;
+  k_EMsgAMGetAccountFlagsForWGSpoofingResponse = 4295;
+  k_EMsgAMGetClanOfficers = 4298;
+  k_EMsgAMGetClanOfficersResponse = 4299;
+  k_EMsgAMNameChange = 4300;
+  k_EMsgAMGetNameHistory = 4301;
+  k_EMsgAMGetNameHistoryResponse = 4302;
+  k_EMsgAMUpdateProviderStatus = 4305;
+  k_EMsgAMSupportRemoveAccountSecurity = 4307;
+  k_EMsgAMIsAccountInCaptchaGracePeriod = 4308;
+  k_EMsgAMIsAccountInCaptchaGracePeriodResponse = 4309;
+  k_EMsgAMAccountPS3Unlink = 4310;
+  k_EMsgAMAccountPS3UnlinkResponse = 4311;
+  k_EMsgUGSStoreUserStatsResponse = 4312;
+  k_EMsgAMGetAccountPSNInfo = 4313;
+  k_EMsgAMGetAccountPSNInfoResponse = 4314;
+  k_EMsgAMAuthenticatedPlayerList = 4315;
+  k_EMsgAMGetUserGifts = 4316;
+  k_EMsgAMGetUserGiftsResponse = 4317;
+  k_EMsgAMTransferLockedGifts = 4320;
+  k_EMsgAMTransferLockedGiftsResponse = 4321;
+  k_EMsgAMPlayerHostedOnGameServer = 4322;
+  k_EMsgAMGetAccountBanInfo = 4323;
+  k_EMsgAMGetAccountBanInfoResponse = 4324;
+  k_EMsgAMRecordBanEnforcement = 4325;
+  k_EMsgAMRollbackGiftTransfer = 4326;
+  k_EMsgAMRollbackGiftTransferResponse = 4327;
+  k_EMsgAMHandlePendingTransaction = 4328;
+  k_EMsgAMRequestClanDetails = 4329;
+  k_EMsgAMDeleteStoredPaypalAgreement = 4330;
+  k_EMsgAMGameServerUpdate = 4331;
+  k_EMsgAMGameServerRemove = 4332;
+  k_EMsgAMGetPaypalAgreements = 4333;
+  k_EMsgAMGetPaypalAgreementsResponse = 4334;
+  k_EMsgAMGameServerPlayerCompatibilityCheck = 4335;
+  k_EMsgAMGameServerPlayerCompatibilityCheckResponse = 4336;
+  k_EMsgAMRenewLicense = 4337;
+  k_EMsgAMGetAccountCommunityBanInfo = 4338;
+  k_EMsgAMGetAccountCommunityBanInfoResponse = 4339;
+  k_EMsgAMGameServerAccountChangePassword = 4340;
+  k_EMsgAMGameServerAccountDeleteAccount = 4341;
+  k_EMsgAMRenewAgreement = 4342;
+  k_EMsgAMXsollaPayment = 4344;
+  k_EMsgAMXsollaPaymentResponse = 4345;
+  k_EMsgAMAcctAllowedToPurchase = 4346;
+  k_EMsgAMAcctAllowedToPurchaseResponse = 4347;
+  k_EMsgAMSwapKioskDeposit = 4348;
+  k_EMsgAMSwapKioskDepositResponse = 4349;
+  k_EMsgAMSetUserGiftUnowned = 4350;
+  k_EMsgAMSetUserGiftUnownedResponse = 4351;
+  k_EMsgAMClaimUnownedUserGift = 4352;
+  k_EMsgAMClaimUnownedUserGiftResponse = 4353;
+  k_EMsgAMSetClanName = 4354;
+  k_EMsgAMSetClanNameResponse = 4355;
+  k_EMsgAMGrantCoupon = 4356;
+  k_EMsgAMGrantCouponResponse = 4357;
+  k_EMsgAMIsPackageRestrictedInUserCountry = 4358;
+  k_EMsgAMIsPackageRestrictedInUserCountryResponse = 4359;
+  k_EMsgAMHandlePendingTransactionResponse = 4360;
+  k_EMsgAMGrantGuestPasses2 = 4361;
+  k_EMsgAMGrantGuestPasses2Response = 4362;
+  k_EMsgAMGetPlayerBanDetails = 4365;
+  k_EMsgAMGetPlayerBanDetailsResponse = 4366;
+  k_EMsgAMFinalizePurchase = 4367;
+  k_EMsgAMFinalizePurchaseResponse = 4368;
+  k_EMsgAMPersonaChangeResponse = 4372;
+  k_EMsgAMGetClanDetailsForForumCreation = 4373;
+  k_EMsgAMGetClanDetailsForForumCreationResponse = 4374;
+  k_EMsgAMGetPendingNotificationCount = 4375;
+  k_EMsgAMGetPendingNotificationCountResponse = 4376;
+  k_EMsgAMPasswordHashUpgrade = 4377;
+  k_EMsgAMBoaCompraPayment = 4380;
+  k_EMsgAMBoaCompraPaymentResponse = 4381;
+  k_EMsgAMCompleteExternalPurchase = 4383;
+  k_EMsgAMCompleteExternalPurchaseResponse = 4384;
+  k_EMsgAMResolveNegativeWalletCredits = 4385;
+  k_EMsgAMResolveNegativeWalletCreditsResponse = 4386;
+  k_EMsgAMPlayerGetClanBasicDetails = 4389;
+  k_EMsgAMPlayerGetClanBasicDetailsResponse = 4390;
+  k_EMsgAMMOLPayment = 4391;
+  k_EMsgAMMOLPaymentResponse = 4392;
+  k_EMsgGetUserIPCountry = 4393;
+  k_EMsgGetUserIPCountryResponse = 4394;
+  k_EMsgNotificationOfSuspiciousActivity = 4395;
+  k_EMsgAMDegicaPayment = 4396;
+  k_EMsgAMDegicaPaymentResponse = 4397;
+  k_EMsgAMEClubPayment = 4398;
+  k_EMsgAMEClubPaymentResponse = 4399;
+  k_EMsgAMPayPalPaymentsHubPayment = 4400;
+  k_EMsgAMPayPalPaymentsHubPaymentResponse = 4401;
+  k_EMsgAMTwoFactorRecoverAuthenticatorRequest = 4402;
+  k_EMsgAMTwoFactorRecoverAuthenticatorResponse = 4403;
+  k_EMsgAMSmart2PayPayment = 4404;
+  k_EMsgAMSmart2PayPaymentResponse = 4405;
+  k_EMsgAMValidatePasswordResetCodeAndSendSmsRequest = 4406;
+  k_EMsgAMValidatePasswordResetCodeAndSendSmsResponse = 4407;
+  k_EMsgAMGetAccountResetDetailsRequest = 4408;
+  k_EMsgAMGetAccountResetDetailsResponse = 4409;
+  k_EMsgAMBitPayPayment = 4410;
+  k_EMsgAMBitPayPaymentResponse = 4411;
+  k_EMsgAMSendAccountInfoUpdate = 4412;
+  k_EMsgAMSendScheduledGift = 4413;
+  k_EMsgAMNodwinPayment = 4414;
+  k_EMsgAMNodwinPaymentResponse = 4415;
+  k_EMsgAMResolveWalletRevoke = 4416;
+  k_EMsgAMResolveWalletReverseRevoke = 4417;
+  k_EMsgAMFundedPayment = 4418;
+  k_EMsgAMFundedPaymentResponse = 4419;
+  k_EMsgAMRequestPersonaUpdateForChatServer = 4420;
+  k_EMsgAMPerfectWorldPayment = 4421;
+  k_EMsgAMPerfectWorldPaymentResponse = 4422;
+  k_EMsgAMECommPayPayment = 4423;
+  k_EMsgAMECommPayPaymentResponse = 4424;
+  k_EMsgAMSetRemoteClientID = 4425;
+  k_EMsgBasePSRange = 5000;
+  k_EMsgPSCreateShoppingCart = 5001;
+  k_EMsgPSCreateShoppingCartResponse = 5002;
+  k_EMsgPSIsValidShoppingCart = 5003;
+  k_EMsgPSIsValidShoppingCartResponse = 5004;
+  k_EMsgPSRemoveLineItemFromShoppingCart = 5007;
+  k_EMsgPSRemoveLineItemFromShoppingCartResponse = 5008;
+  k_EMsgPSGetShoppingCartContents = 5009;
+  k_EMsgPSGetShoppingCartContentsResponse = 5010;
+  k_EMsgPSAddWalletCreditToShoppingCart = 5011;
+  k_EMsgPSAddWalletCreditToShoppingCartResponse = 5012;
+  k_EMsgBaseUFSRange = 5200;
+  k_EMsgClientUFSUploadFileRequest = 5202;
+  k_EMsgClientUFSUploadFileResponse = 5203;
+  k_EMsgClientUFSUploadFileChunk = 5204;
+  k_EMsgClientUFSUploadFileFinished = 5205;
+  k_EMsgClientUFSGetFileListForApp = 5206;
+  k_EMsgClientUFSGetFileListForAppResponse = 5207;
+  k_EMsgClientUFSDownloadRequest = 5210;
+  k_EMsgClientUFSDownloadResponse = 5211;
+  k_EMsgClientUFSDownloadChunk = 5212;
+  k_EMsgClientUFSLoginRequest = 5213;
+  k_EMsgClientUFSLoginResponse = 5214;
+  k_EMsgUFSReloadPartitionInfo = 5215;
+  k_EMsgClientUFSTransferHeartbeat = 5216;
+  k_EMsgUFSSynchronizeFile = 5217;
+  k_EMsgUFSSynchronizeFileResponse = 5218;
+  k_EMsgClientUFSDeleteFileRequest = 5219;
+  k_EMsgClientUFSDeleteFileResponse = 5220;
+  k_EMsgClientUFSGetUGCDetails = 5226;
+  k_EMsgClientUFSGetUGCDetailsResponse = 5227;
+  k_EMsgUFSUpdateFileFlags = 5228;
+  k_EMsgUFSUpdateFileFlagsResponse = 5229;
+  k_EMsgClientUFSGetSingleFileInfo = 5230;
+  k_EMsgClientUFSGetSingleFileInfoResponse = 5231;
+  k_EMsgClientUFSShareFile = 5232;
+  k_EMsgClientUFSShareFileResponse = 5233;
+  k_EMsgUFSReloadAccount = 5234;
+  k_EMsgUFSReloadAccountResponse = 5235;
+  k_EMsgUFSUpdateRecordBatched = 5236;
+  k_EMsgUFSUpdateRecordBatchedResponse = 5237;
+  k_EMsgUFSMigrateFile = 5238;
+  k_EMsgUFSMigrateFileResponse = 5239;
+  k_EMsgUFSGetUGCURLs = 5240;
+  k_EMsgUFSGetUGCURLsResponse = 5241;
+  k_EMsgUFSHttpUploadFileFinishRequest = 5242;
+  k_EMsgUFSHttpUploadFileFinishResponse = 5243;
+  k_EMsgUFSDownloadStartRequest = 5244;
+  k_EMsgUFSDownloadStartResponse = 5245;
+  k_EMsgUFSDownloadChunkRequest = 5246;
+  k_EMsgUFSDownloadChunkResponse = 5247;
+  k_EMsgUFSDownloadFinishRequest = 5248;
+  k_EMsgUFSDownloadFinishResponse = 5249;
+  k_EMsgUFSFlushURLCache = 5250;
+  k_EMsgClientUFSUploadCommit = 5251;
+  k_EMsgClientUFSUploadCommitResponse = 5252;
+  k_EMsgUFSMigrateFileAppID = 5253;
+  k_EMsgUFSMigrateFileAppIDResponse = 5254;
+  k_EMsgBaseClient2 = 5400;
+  k_EMsgClientRequestForgottenPasswordEmail = 5401;
+  k_EMsgClientRequestForgottenPasswordEmailResponse = 5402;
+  k_EMsgClientCreateAccountResponse = 5403;
+  k_EMsgClientResetForgottenPassword = 5404;
+  k_EMsgClientResetForgottenPasswordResponse = 5405;
+  k_EMsgClientInformOfResetForgottenPassword = 5407;
+  k_EMsgClientInformOfResetForgottenPasswordResponse = 5408;
+  k_EMsgClientAnonUserLogOn_Deprecated = 5409;
+  k_EMsgClientGamesPlayedWithDataBlob = 5410;
+  k_EMsgClientUpdateUserGameInfo = 5411;
+  k_EMsgClientFileToDownload = 5412;
+  k_EMsgClientFileToDownloadResponse = 5413;
+  k_EMsgClientLBSSetScore = 5414;
+  k_EMsgClientLBSSetScoreResponse = 5415;
+  k_EMsgClientLBSFindOrCreateLB = 5416;
+  k_EMsgClientLBSFindOrCreateLBResponse = 5417;
+  k_EMsgClientLBSGetLBEntries = 5418;
+  k_EMsgClientLBSGetLBEntriesResponse = 5419;
+  k_EMsgClientChatDeclined = 5426;
+  k_EMsgClientFriendMsgIncoming = 5427;
+  k_EMsgClientAuthList_Deprecated = 5428;
+  k_EMsgClientTicketAuthComplete = 5429;
+  k_EMsgClientIsLimitedAccount = 5430;
+  k_EMsgClientRequestAuthList = 5431;
+  k_EMsgClientAuthList = 5432;
+  k_EMsgClientStat = 5433;
+  k_EMsgClientP2PConnectionInfo = 5434;
+  k_EMsgClientP2PConnectionFailInfo = 5435;
+  k_EMsgClientGetDepotDecryptionKey = 5438;
+  k_EMsgClientGetDepotDecryptionKeyResponse = 5439;
+  k_EMsgClientEnableTestLicense = 5443;
+  k_EMsgClientEnableTestLicenseResponse = 5444;
+  k_EMsgClientDisableTestLicense = 5445;
+  k_EMsgClientDisableTestLicenseResponse = 5446;
+  k_EMsgClientRequestValidationMail = 5448;
+  k_EMsgClientRequestValidationMailResponse = 5449;
+  k_EMsgClientCheckAppBetaPassword = 5450;
+  k_EMsgClientCheckAppBetaPasswordResponse = 5451;
+  k_EMsgClientToGC = 5452;
+  k_EMsgClientFromGC = 5453;
+  k_EMsgClientEmailAddrInfo = 5456;
+  k_EMsgClientPasswordChange3 = 5457;
+  k_EMsgClientEmailChange3 = 5458;
+  k_EMsgClientPersonalQAChange3 = 5459;
+  k_EMsgClientResetForgottenPassword3 = 5460;
+  k_EMsgClientRequestForgottenPasswordEmail3 = 5461;
+  k_EMsgClientNewLoginKey = 5463;
+  k_EMsgClientNewLoginKeyAccepted = 5464;
+  k_EMsgClientLogOnWithHash_Deprecated = 5465;
+  k_EMsgClientStoreUserStats2 = 5466;
+  k_EMsgClientStatsUpdated = 5467;
+  k_EMsgClientActivateOEMLicense = 5468;
+  k_EMsgClientRegisterOEMMachine = 5469;
+  k_EMsgClientRegisterOEMMachineResponse = 5470;
+  k_EMsgClientRequestedClientStats = 5480;
+  k_EMsgClientStat2Int32 = 5481;
+  k_EMsgClientStat2 = 5482;
+  k_EMsgClientVerifyPassword = 5483;
+  k_EMsgClientVerifyPasswordResponse = 5484;
+  k_EMsgClientDRMDownloadRequest = 5485;
+  k_EMsgClientDRMDownloadResponse = 5486;
+  k_EMsgClientDRMFinalResult = 5487;
+  k_EMsgClientGetFriendsWhoPlayGame = 5488;
+  k_EMsgClientGetFriendsWhoPlayGameResponse = 5489;
+  k_EMsgClientOGSBeginSession = 5490;
+  k_EMsgClientOGSBeginSessionResponse = 5491;
+  k_EMsgClientOGSEndSession = 5492;
+  k_EMsgClientOGSEndSessionResponse = 5493;
+  k_EMsgClientOGSWriteRow = 5494;
+  k_EMsgClientGetPeerContentInfo = 5495;
+  k_EMsgClientGetPeerContentInfoResponse = 5496;
+  k_EMsgClientStartPeerContentServer = 5497;
+  k_EMsgClientStartPeerContentServerResponse = 5498;
+  k_EMsgClientServerUnavailable = 5500;
+  k_EMsgClientServersAvailable = 5501;
+  k_EMsgClientRegisterAuthTicketWithCM = 5502;
+  k_EMsgClientGCMsgFailed = 5503;
+  k_EMsgClientMicroTxnAuthRequest = 5504;
+  k_EMsgClientMicroTxnAuthorize = 5505;
+  k_EMsgClientMicroTxnAuthorizeResponse = 5506;
+  k_EMsgClientGetMicroTxnInfo = 5508;
+  k_EMsgClientGetMicroTxnInfoResponse = 5509;
+  k_EMsgClientDeregisterWithServer = 5511;
+  k_EMsgClientSubscribeToPersonaFeed = 5512;
+  k_EMsgClientLogon = 5514;
+  k_EMsgClientGetClientDetails = 5515;
+  k_EMsgClientGetClientDetailsResponse = 5516;
+  k_EMsgClientReportOverlayDetourFailure = 5517;
+  k_EMsgClientGetClientAppList = 5518;
+  k_EMsgClientGetClientAppListResponse = 5519;
+  k_EMsgClientInstallClientApp = 5520;
+  k_EMsgClientInstallClientAppResponse = 5521;
+  k_EMsgClientUninstallClientApp = 5522;
+  k_EMsgClientUninstallClientAppResponse = 5523;
+  k_EMsgClientSetClientAppUpdateState = 5524;
+  k_EMsgClientSetClientAppUpdateStateResponse = 5525;
+  k_EMsgClientRequestEncryptedAppTicket = 5526;
+  k_EMsgClientRequestEncryptedAppTicketResponse = 5527;
+  k_EMsgClientWalletInfoUpdate = 5528;
+  k_EMsgClientLBSSetUGC = 5529;
+  k_EMsgClientLBSSetUGCResponse = 5530;
+  k_EMsgClientAMGetClanOfficers = 5531;
+  k_EMsgClientAMGetClanOfficersResponse = 5532;
+  k_EMsgClientFriendProfileInfo = 5535;
+  k_EMsgClientFriendProfileInfoResponse = 5536;
+  k_EMsgClientUpdateMachineAuth = 5537;
+  k_EMsgClientUpdateMachineAuthResponse = 5538;
+  k_EMsgClientReadMachineAuth = 5539;
+  k_EMsgClientReadMachineAuthResponse = 5540;
+  k_EMsgClientRequestMachineAuth = 5541;
+  k_EMsgClientRequestMachineAuthResponse = 5542;
+  k_EMsgClientScreenshotsChanged = 5543;
+  k_EMsgClientGetCDNAuthToken = 5546;
+  k_EMsgClientGetCDNAuthTokenResponse = 5547;
+  k_EMsgClientDownloadRateStatistics = 5548;
+  k_EMsgClientRequestAccountData = 5549;
+  k_EMsgClientRequestAccountDataResponse = 5550;
+  k_EMsgClientResetForgottenPassword4 = 5551;
+  k_EMsgClientHideFriend = 5552;
+  k_EMsgClientFriendsGroupsList = 5553;
+  k_EMsgClientGetClanActivityCounts = 5554;
+  k_EMsgClientGetClanActivityCountsResponse = 5555;
+  k_EMsgClientOGSReportString = 5556;
+  k_EMsgClientOGSReportBug = 5557;
+  k_EMsgClientSentLogs = 5558;
+  k_EMsgClientLogonGameServer = 5559;
+  k_EMsgAMClientCreateFriendsGroup = 5560;
+  k_EMsgAMClientCreateFriendsGroupResponse = 5561;
+  k_EMsgAMClientDeleteFriendsGroup = 5562;
+  k_EMsgAMClientDeleteFriendsGroupResponse = 5563;
+  k_EMsgAMClientManageFriendsGroup = 5564;
+  k_EMsgAMClientManageFriendsGroupResponse = 5565;
+  k_EMsgAMClientAddFriendToGroup = 5566;
+  k_EMsgAMClientAddFriendToGroupResponse = 5567;
+  k_EMsgAMClientRemoveFriendFromGroup = 5568;
+  k_EMsgAMClientRemoveFriendFromGroupResponse = 5569;
+  k_EMsgClientAMGetPersonaNameHistory = 5570;
+  k_EMsgClientAMGetPersonaNameHistoryResponse = 5571;
+  k_EMsgClientRequestFreeLicense = 5572;
+  k_EMsgClientRequestFreeLicenseResponse = 5573;
+  k_EMsgClientDRMDownloadRequestWithCrashData = 5574;
+  k_EMsgClientAuthListAck = 5575;
+  k_EMsgClientItemAnnouncements = 5576;
+  k_EMsgClientRequestItemAnnouncements = 5577;
+  k_EMsgClientFriendMsgEchoToSender = 5578;
+  k_EMsgClientCommentNotifications = 5582;
+  k_EMsgClientRequestCommentNotifications = 5583;
+  k_EMsgClientPersonaChangeResponse = 5584;
+  k_EMsgClientRequestWebAPIAuthenticateUserNonce = 5585;
+  k_EMsgClientRequestWebAPIAuthenticateUserNonceResponse = 5586;
+  k_EMsgClientPlayerNicknameList = 5587;
+  k_EMsgAMClientSetPlayerNickname = 5588;
+  k_EMsgAMClientSetPlayerNicknameResponse = 5589;
+  k_EMsgClientGetNumberOfCurrentPlayersDP = 5592;
+  k_EMsgClientGetNumberOfCurrentPlayersDPResponse = 5593;
+  k_EMsgClientServiceMethodLegacy = 5594;
+  k_EMsgClientServiceMethodLegacyResponse = 5595;
+  k_EMsgClientFriendUserStatusPublished = 5596;
+  k_EMsgClientCurrentUIMode = 5597;
+  k_EMsgClientVanityURLChangedNotification = 5598;
+  k_EMsgClientUserNotifications = 5599;
+  k_EMsgBaseDFS = 5600;
+  k_EMsgDFSGetFile = 5601;
+  k_EMsgDFSInstallLocalFile = 5602;
+  k_EMsgDFSConnection = 5603;
+  k_EMsgDFSConnectionReply = 5604;
+  k_EMsgClientDFSAuthenticateRequest = 5605;
+  k_EMsgClientDFSAuthenticateResponse = 5606;
+  k_EMsgClientDFSEndSession = 5607;
+  k_EMsgDFSPurgeFile = 5608;
+  k_EMsgDFSRouteFile = 5609;
+  k_EMsgDFSGetFileFromServer = 5610;
+  k_EMsgDFSAcceptedResponse = 5611;
+  k_EMsgDFSRequestPingback = 5612;
+  k_EMsgDFSRecvTransmitFile = 5613;
+  k_EMsgDFSSendTransmitFile = 5614;
+  k_EMsgDFSRequestPingback2 = 5615;
+  k_EMsgDFSResponsePingback2 = 5616;
+  k_EMsgClientDFSDownloadStatus = 5617;
+  k_EMsgDFSStartTransfer = 5618;
+  k_EMsgDFSTransferComplete = 5619;
+  k_EMsgDFSRouteFileResponse = 5620;
+  k_EMsgClientNetworkingCertRequest = 5621;
+  k_EMsgClientNetworkingCertRequestResponse = 5622;
+  k_EMsgClientChallengeRequest = 5623;
+  k_EMsgClientChallengeResponse = 5624;
+  k_EMsgBadgeCraftedNotification = 5625;
+  k_EMsgClientNetworkingMobileCertRequest = 5626;
+  k_EMsgClientNetworkingMobileCertRequestResponse = 5627;
+  k_EMsgBaseMDS = 5800;
+  k_EMsgMDSGetDepotDecryptionKey = 5812;
+  k_EMsgMDSGetDepotDecryptionKeyResponse = 5813;
+  k_EMsgMDSContentServerConfigRequest = 5827;
+  k_EMsgMDSContentServerConfig = 5828;
+  k_EMsgMDSGetDepotManifest = 5829;
+  k_EMsgMDSGetDepotManifestResponse = 5830;
+  k_EMsgMDSGetDepotManifestChunk = 5831;
+  k_EMsgMDSGetDepotChunk = 5832;
+  k_EMsgMDSGetDepotChunkResponse = 5833;
+  k_EMsgMDSGetDepotChunkChunk = 5834;
+  k_EMsgMDSToCSFlushChunk = 5844;
+  k_EMsgMDSMigrateChunk = 5847;
+  k_EMsgMDSMigrateChunkResponse = 5848;
+  k_EMsgMDSToCSFlushManifest = 5849;
+  k_EMsgCSBase = 6200;
+  k_EMsgCSPing = 6201;
+  k_EMsgCSPingResponse = 6202;
+  k_EMsgGMSBase = 6400;
+  k_EMsgGMSGameServerReplicate = 6401;
+  k_EMsgClientGMSServerQuery = 6403;
+  k_EMsgGMSClientServerQueryResponse = 6404;
+  k_EMsgAMGMSGameServerUpdate = 6405;
+  k_EMsgAMGMSGameServerRemove = 6406;
+  k_EMsgGameServerOutOfDate = 6407;
+  k_EMsgDeviceAuthorizationBase = 6500;
+  k_EMsgClientAuthorizeLocalDeviceRequest = 6501;
+  k_EMsgClientAuthorizeLocalDeviceResponse = 6502;
+  k_EMsgClientDeauthorizeDeviceRequest = 6503;
+  k_EMsgClientDeauthorizeDevice = 6504;
+  k_EMsgClientUseLocalDeviceAuthorizations = 6505;
+  k_EMsgClientGetAuthorizedDevices = 6506;
+  k_EMsgClientGetAuthorizedDevicesResponse = 6507;
+  k_EMsgAMNotifySessionDeviceAuthorized = 6508;
+  k_EMsgClientAuthorizeLocalDeviceNotification = 6509;
+  k_EMsgMMSBase = 6600;
+  k_EMsgClientMMSCreateLobby = 6601;
+  k_EMsgClientMMSCreateLobbyResponse = 6602;
+  k_EMsgClientMMSJoinLobby = 6603;
+  k_EMsgClientMMSJoinLobbyResponse = 6604;
+  k_EMsgClientMMSLeaveLobby = 6605;
+  k_EMsgClientMMSLeaveLobbyResponse = 6606;
+  k_EMsgClientMMSGetLobbyList = 6607;
+  k_EMsgClientMMSGetLobbyListResponse = 6608;
+  k_EMsgClientMMSSetLobbyData = 6609;
+  k_EMsgClientMMSSetLobbyDataResponse = 6610;
+  k_EMsgClientMMSGetLobbyData = 6611;
+  k_EMsgClientMMSLobbyData = 6612;
+  k_EMsgClientMMSSendLobbyChatMsg = 6613;
+  k_EMsgClientMMSLobbyChatMsg = 6614;
+  k_EMsgClientMMSSetLobbyOwner = 6615;
+  k_EMsgClientMMSSetLobbyOwnerResponse = 6616;
+  k_EMsgClientMMSSetLobbyGameServer = 6617;
+  k_EMsgClientMMSLobbyGameServerSet = 6618;
+  k_EMsgClientMMSUserJoinedLobby = 6619;
+  k_EMsgClientMMSUserLeftLobby = 6620;
+  k_EMsgClientMMSInviteToLobby = 6621;
+  k_EMsgClientMMSFlushFrenemyListCache = 6622;
+  k_EMsgClientMMSFlushFrenemyListCacheResponse = 6623;
+  k_EMsgClientMMSSetLobbyLinked = 6624;
+  k_EMsgClientMMSSetRatelimitPolicyOnClient = 6625;
+  k_EMsgClientMMSGetLobbyStatus = 6626;
+  k_EMsgClientMMSGetLobbyStatusResponse = 6627;
+  k_EMsgMMSGetLobbyList = 6628;
+  k_EMsgMMSGetLobbyListResponse = 6629;
+  k_EMsgNonStdMsgBase = 6800;
+  k_EMsgNonStdMsgMemcached = 6801;
+  k_EMsgNonStdMsgHTTPServer = 6802;
+  k_EMsgNonStdMsgHTTPClient = 6803;
+  k_EMsgNonStdMsgWGResponse = 6804;
+  k_EMsgNonStdMsgPHPSimulator = 6805;
+  k_EMsgNonStdMsgChase = 6806;
+  k_EMsgNonStdMsgDFSTransfer = 6807;
+  k_EMsgNonStdMsgTests = 6808;
+  k_EMsgNonStdMsgUMQpipeAAPL = 6809;
+  k_EMSgNonStdMsgSyslog = 6810;
+  k_EMsgNonStdMsgLogsink = 6811;
+  k_EMsgNonStdMsgSteam2Emulator = 6812;
+  k_EMsgNonStdMsgRTMPServer = 6813;
+  k_EMsgNonStdMsgWebSocket = 6814;
+  k_EMsgNonStdMsgRedis = 6815;
+  k_EMsgUDSBase = 7000;
+  k_EMsgClientUDSP2PSessionStarted = 7001;
+  k_EMsgClientUDSP2PSessionEnded = 7002;
+  k_EMsgUDSRenderUserAuth = 7003;
+  k_EMsgUDSRenderUserAuthResponse = 7004;
+  k_EMsgClientInviteToGame = 7005;
+  k_EMsgUDSHasSession = 7006;
+  k_EMsgUDSHasSessionResponse = 7007;
+  k_EMsgMPASBase = 7100;
+  k_EMsgMPASVacBanReset = 7101;
+  k_EMsgKGSBase = 7200;
+  k_EMsgUCMBase = 7300;
+  k_EMsgClientUCMAddScreenshot = 7301;
+  k_EMsgClientUCMAddScreenshotResponse = 7302;
+  k_EMsgUCMResetCommunityContent = 7307;
+  k_EMsgUCMResetCommunityContentResponse = 7308;
+  k_EMsgClientUCMDeleteScreenshot = 7309;
+  k_EMsgClientUCMDeleteScreenshotResponse = 7310;
+  k_EMsgClientUCMPublishFile = 7311;
+  k_EMsgClientUCMPublishFileResponse = 7312;
+  k_EMsgClientUCMDeletePublishedFile = 7315;
+  k_EMsgClientUCMDeletePublishedFileResponse = 7316;
+  k_EMsgClientUCMUpdatePublishedFile = 7325;
+  k_EMsgClientUCMUpdatePublishedFileResponse = 7326;
+  k_EMsgUCMUpdatePublishedFile = 7327;
+  k_EMsgUCMUpdatePublishedFileResponse = 7328;
+  k_EMsgUCMUpdatePublishedFileStat = 7331;
+  k_EMsgUCMReloadPublishedFile = 7337;
+  k_EMsgUCMReloadUserFileListCaches = 7338;
+  k_EMsgUCMPublishedFileReported = 7339;
+  k_EMsgUCMPublishedFilePreviewAdd = 7341;
+  k_EMsgUCMPublishedFilePreviewAddResponse = 7342;
+  k_EMsgUCMPublishedFilePreviewRemove = 7343;
+  k_EMsgUCMPublishedFilePreviewRemoveResponse = 7344;
+  k_EMsgUCMPublishedFileSubscribed = 7349;
+  k_EMsgUCMPublishedFileUnsubscribed = 7350;
+  k_EMsgUCMPublishFile = 7351;
+  k_EMsgUCMPublishFileResponse = 7352;
+  k_EMsgUCMPublishedFileChildAdd = 7353;
+  k_EMsgUCMPublishedFileChildAddResponse = 7354;
+  k_EMsgUCMPublishedFileChildRemove = 7355;
+  k_EMsgUCMPublishedFileChildRemoveResponse = 7356;
+  k_EMsgUCMPublishedFileParentChanged = 7359;
+  k_EMsgClientUCMSetUserPublishedFileAction = 7364;
+  k_EMsgClientUCMSetUserPublishedFileActionResponse = 7365;
+  k_EMsgClientUCMEnumeratePublishedFilesByUserAction = 7366;
+  k_EMsgClientUCMEnumeratePublishedFilesByUserActionResponse = 7367;
+  k_EMsgUCMGetUserSubscribedFiles = 7369;
+  k_EMsgUCMGetUserSubscribedFilesResponse = 7370;
+  k_EMsgUCMFixStatsPublishedFile = 7371;
+  k_EMsgClientUCMEnumerateUserSubscribedFilesWithUpdates = 7378;
+  k_EMsgClientUCMEnumerateUserSubscribedFilesWithUpdatesResponse = 7379;
+  k_EMsgUCMPublishedFileContentUpdated = 7380;
+  k_EMsgClientUCMPublishedFileUpdated = 7381;
+  k_EMsgFSBase = 7500;
+  k_EMsgClientRichPresenceUpload = 7501;
+  k_EMsgClientRichPresenceRequest = 7502;
+  k_EMsgClientRichPresenceInfo = 7503;
+  k_EMsgFSRichPresenceRequest = 7504;
+  k_EMsgFSRichPresenceResponse = 7505;
+  k_EMsgFSComputeFrenematrix = 7506;
+  k_EMsgFSComputeFrenematrixResponse = 7507;
+  k_EMsgFSPlayStatusNotification = 7508;
+  k_EMsgFSAddOrRemoveFollower = 7510;
+  k_EMsgFSAddOrRemoveFollowerResponse = 7511;
+  k_EMsgFSUpdateFollowingList = 7512;
+  k_EMsgFSCommentNotification = 7513;
+  k_EMsgFSCommentNotificationViewed = 7514;
+  k_EMsgClientFSGetFollowerCount = 7515;
+  k_EMsgClientFSGetFollowerCountResponse = 7516;
+  k_EMsgClientFSGetIsFollowing = 7517;
+  k_EMsgClientFSGetIsFollowingResponse = 7518;
+  k_EMsgClientFSEnumerateFollowingList = 7519;
+  k_EMsgClientFSEnumerateFollowingListResponse = 7520;
+  k_EMsgFSGetPendingNotificationCount = 7521;
+  k_EMsgFSGetPendingNotificationCountResponse = 7522;
+  k_EMsgClientChatOfflineMessageNotification = 7523;
+  k_EMsgClientChatRequestOfflineMessageCount = 7524;
+  k_EMsgClientChatGetFriendMessageHistory = 7525;
+  k_EMsgClientChatGetFriendMessageHistoryResponse = 7526;
+  k_EMsgClientChatGetFriendMessageHistoryForOfflineMessages = 7527;
+  k_EMsgClientFSGetFriendsSteamLevels = 7528;
+  k_EMsgClientFSGetFriendsSteamLevelsResponse = 7529;
+  k_EMsgAMRequestFriendData = 7530;
+  k_EMsgDRMRange2 = 7600;
+  k_EMsgCEGVersionSetEnableDisableRequest = 7600;
+  k_EMsgCEGVersionSetEnableDisableResponse = 7601;
+  k_EMsgCEGPropStatusDRMSRequest = 7602;
+  k_EMsgCEGPropStatusDRMSResponse = 7603;
+  k_EMsgCEGWhackFailureReportRequest = 7604;
+  k_EMsgCEGWhackFailureReportResponse = 7605;
+  k_EMsgDRMSFetchVersionSet = 7606;
+  k_EMsgDRMSFetchVersionSetResponse = 7607;
+  k_EMsgEconBase = 7700;
+  k_EMsgEconTrading_InitiateTradeRequest = 7701;
+  k_EMsgEconTrading_InitiateTradeProposed = 7702;
+  k_EMsgEconTrading_InitiateTradeResponse = 7703;
+  k_EMsgEconTrading_InitiateTradeResult = 7704;
+  k_EMsgEconTrading_StartSession = 7705;
+  k_EMsgEconTrading_CancelTradeRequest = 7706;
+  k_EMsgEconFlushInventoryCache = 7707;
+  k_EMsgEconFlushInventoryCacheResponse = 7708;
+  k_EMsgEconCDKeyProcessTransaction = 7711;
+  k_EMsgEconCDKeyProcessTransactionResponse = 7712;
+  k_EMsgEconGetErrorLogs = 7713;
+  k_EMsgEconGetErrorLogsResponse = 7714;
+  k_EMsgRMRange = 7800;
+  k_EMsgRMTestVerisignOTP = 7800;
+  k_EMsgRMTestVerisignOTPResponse = 7801;
+  k_EMsgRMDeleteMemcachedKeys = 7803;
+  k_EMsgRMRemoteInvoke = 7804;
+  k_EMsgBadLoginIPList = 7805;
+  k_EMsgRMMsgTraceAddTrigger = 7806;
+  k_EMsgRMMsgTraceRemoveTrigger = 7807;
+  k_EMsgRMMsgTraceEvent = 7808;
+  k_EMsgUGSBase = 7900;
+  k_EMsgUGSUpdateGlobalStats = 7900;
+  k_EMsgClientUGSGetGlobalStats = 7901;
+  k_EMsgClientUGSGetGlobalStatsResponse = 7902;
+  k_EMsgStoreBase = 8000;
+  k_EMsgUMQBase = 8100;
+  k_EMsgUMQLogonRequest = 8100;
+  k_EMsgUMQLogonResponse = 8101;
+  k_EMsgUMQLogoffRequest = 8102;
+  k_EMsgUMQLogoffResponse = 8103;
+  k_EMsgUMQSendChatMessage = 8104;
+  k_EMsgUMQIncomingChatMessage = 8105;
+  k_EMsgUMQPoll = 8106;
+  k_EMsgUMQPollResults = 8107;
+  k_EMsgUMQ2AM_ClientMsgBatch = 8108;
+  k_EMsgWorkshopBase = 8200;
+  k_EMsgWebAPIBase = 8300;
+  k_EMsgWebAPIValidateOAuth2Token = 8300;
+  k_EMsgWebAPIValidateOAuth2TokenResponse = 8301;
+  k_EMsgWebAPIRegisterGCInterfaces = 8303;
+  k_EMsgWebAPIInvalidateOAuthClientCache = 8304;
+  k_EMsgWebAPIInvalidateOAuthTokenCache = 8305;
+  k_EMsgWebAPISetSecrets = 8306;
+  k_EMsgBackpackBase = 8400;
+  k_EMsgBackpackAddToCurrency = 8401;
+  k_EMsgBackpackAddToCurrencyResponse = 8402;
+  k_EMsgCREBase = 8500;
+  k_EMsgCREItemVoteSummary = 8503;
+  k_EMsgCREItemVoteSummaryResponse = 8504;
+  k_EMsgCREUpdateUserPublishedItemVote = 8507;
+  k_EMsgCREUpdateUserPublishedItemVoteResponse = 8508;
+  k_EMsgCREGetUserPublishedItemVoteDetails = 8509;
+  k_EMsgCREGetUserPublishedItemVoteDetailsResponse = 8510;
+  k_EMsgSecretsBase = 8600;
+  k_EMsgSecretsRequestCredentialPair = 8600;
+  k_EMsgSecretsCredentialPairResponse = 8601;
+  k_EMsgBoxMonitorBase = 8700;
+  k_EMsgBoxMonitorReportRequest = 8700;
+  k_EMsgBoxMonitorReportResponse = 8701;
+  k_EMsgLogsinkBase = 8800;
+  k_EMsgLogsinkWriteReport = 8800;
+  k_EMsgPICSBase = 8900;
+  k_EMsgClientPICSChangesSinceRequest = 8901;
+  k_EMsgClientPICSChangesSinceResponse = 8902;
+  k_EMsgClientPICSProductInfoRequest = 8903;
+  k_EMsgClientPICSProductInfoResponse = 8904;
+  k_EMsgClientPICSAccessTokenRequest = 8905;
+  k_EMsgClientPICSAccessTokenResponse = 8906;
+  k_EMsgWorkerProcess = 9000;
+  k_EMsgWorkerProcessPingRequest = 9000;
+  k_EMsgWorkerProcessPingResponse = 9001;
+  k_EMsgWorkerProcessShutdown = 9002;
+  k_EMsgDRMWorkerProcess = 9100;
+  k_EMsgDRMWorkerProcessDRMAndSign = 9100;
+  k_EMsgDRMWorkerProcessDRMAndSignResponse = 9101;
+  k_EMsgDRMWorkerProcessSteamworksInfoRequest = 9102;
+  k_EMsgDRMWorkerProcessSteamworksInfoResponse = 9103;
+  k_EMsgDRMWorkerProcessInstallDRMDLLRequest = 9104;
+  k_EMsgDRMWorkerProcessInstallDRMDLLResponse = 9105;
+  k_EMsgDRMWorkerProcessSecretIdStringRequest = 9106;
+  k_EMsgDRMWorkerProcessSecretIdStringResponse = 9107;
+  k_EMsgDRMWorkerProcessInstallProcessedFilesRequest = 9110;
+  k_EMsgDRMWorkerProcessInstallProcessedFilesResponse = 9111;
+  k_EMsgDRMWorkerProcessExamineBlobRequest = 9112;
+  k_EMsgDRMWorkerProcessExamineBlobResponse = 9113;
+  k_EMsgDRMWorkerProcessDescribeSecretRequest = 9114;
+  k_EMsgDRMWorkerProcessDescribeSecretResponse = 9115;
+  k_EMsgDRMWorkerProcessBackfillOriginalRequest = 9116;
+  k_EMsgDRMWorkerProcessBackfillOriginalResponse = 9117;
+  k_EMsgDRMWorkerProcessValidateDRMDLLRequest = 9118;
+  k_EMsgDRMWorkerProcessValidateDRMDLLResponse = 9119;
+  k_EMsgDRMWorkerProcessValidateFileRequest = 9120;
+  k_EMsgDRMWorkerProcessValidateFileResponse = 9121;
+  k_EMsgDRMWorkerProcessSplitAndInstallRequest = 9122;
+  k_EMsgDRMWorkerProcessSplitAndInstallResponse = 9123;
+  k_EMsgDRMWorkerProcessGetBlobRequest = 9124;
+  k_EMsgDRMWorkerProcessGetBlobResponse = 9125;
+  k_EMsgDRMWorkerProcessEvaluateCrashRequest = 9126;
+  k_EMsgDRMWorkerProcessEvaluateCrashResponse = 9127;
+  k_EMsgDRMWorkerProcessAnalyzeFileRequest = 9128;
+  k_EMsgDRMWorkerProcessAnalyzeFileResponse = 9129;
+  k_EMsgDRMWorkerProcessUnpackBlobRequest = 9130;
+  k_EMsgDRMWorkerProcessUnpackBlobResponse = 9131;
+  k_EMsgDRMWorkerProcessInstallAllRequest = 9132;
+  k_EMsgDRMWorkerProcessInstallAllResponse = 9133;
+  k_EMsgTestWorkerProcess = 9200;
+  k_EMsgTestWorkerProcessLoadUnloadModuleRequest = 9200;
+  k_EMsgTestWorkerProcessLoadUnloadModuleResponse = 9201;
+  k_EMsgTestWorkerProcessServiceModuleCallRequest = 9202;
+  k_EMsgTestWorkerProcessServiceModuleCallResponse = 9203;
+  k_EMsgQuestServerBase = 9300;
+  k_EMsgClientGetEmoticonList = 9330;
+  k_EMsgClientEmoticonList = 9331;
+  k_EMsgSLCBase = 9400;
+  k_EMsgSLCUserSessionStatus = 9400;
+  k_EMsgSLCRequestUserSessionStatus = 9401;
+  k_EMsgSLCSharedLicensesLockStatus = 9402;
+  k_EMsgClientSharedLibraryLockStatus = 9405;
+  k_EMsgClientSharedLibraryStopPlaying = 9406;
+  k_EMsgSLCOwnerLibraryChanged = 9407;
+  k_EMsgSLCSharedLibraryChanged = 9408;
+  k_EMsgRemoteClientBase = 9500;
+  k_EMsgRemoteClientAuth_OBSOLETE = 9500;
+  k_EMsgRemoteClientAuthResponse_OBSOLETE = 9501;
+  k_EMsgRemoteClientAppStatus = 9502;
+  k_EMsgRemoteClientStartStream = 9503;
+  k_EMsgRemoteClientStartStreamResponse = 9504;
+  k_EMsgRemoteClientPing = 9505;
+  k_EMsgRemoteClientPingResponse = 9506;
+  k_EMsgClientUnlockH264 = 9507;
+  k_EMsgClientUnlockH264Response = 9508;
+  k_EMsgRemoteClientAcceptEULA = 9509;
+  k_EMsgRemoteClientGetControllerConfig = 9510;
+  k_EMsgRemoteClientGetControllerConfigResponse = 9511;
+  k_EMsgRemoteClientStreamingEnabled = 9512;
+  k_EMsgClientUnlockHEVC_OBSOLETE = 9513;
+  k_EMsgClientUnlockHEVCResponse_OBSOLETE = 9514;
+  k_EMsgRemoteClientStatusRequest = 9515;
+  k_EMsgRemoteClientStatusResponse = 9516;
+  k_EMsgClientConcurrentSessionsBase = 9600;
+  k_EMsgClientPlayingSessionState = 9600;
+  k_EMsgClientKickPlayingSession = 9601;
+  k_EMsgClientBroadcastBase = 9700;
+  k_EMsgClientBroadcastInit = 9700;
+  k_EMsgClientBroadcastFrames = 9701;
+  k_EMsgClientBroadcastDisconnect = 9702;
+  k_EMsgClientBroadcastUploadConfig = 9704;
+  k_EMsgBaseClient3 = 9800;
+  k_EMsgClientVoiceCallPreAuthorize = 9800;
+  k_EMsgClientVoiceCallPreAuthorizeResponse = 9801;
+  k_EMsgClientServerTimestampRequest = 9802;
+  k_EMsgClientServerTimestampResponse = 9803;
+  k_EMsgServiceMethodCallFromClientNonAuthed = 9804;
+  k_EMsgClientHello = 9805;
+  k_EMsgClientEnableOrDisableDownloads = 9806;
+  k_EMsgClientEnableOrDisableDownloadsResponse = 9807;
+  k_EMsgClientLANP2PBase = 9900;
+  k_EMsgClientLANP2PRequestChunk = 9900;
+  k_EMsgClientLANP2PRequestChunkResponse = 9901;
+  k_EMsgClientPeerChunkRequest = 9902;
+  k_EMsgClientPeerChunkResponse = 9903;
+  k_EMsgClientLANP2PMax = 9999;
+  k_EMsgBaseWatchdogServer = 10000;
+  k_EMsgNotifyWatchdog = 10000;
+  k_EMsgClientSiteLicenseBase = 10100;
+  k_EMsgClientSiteLicenseSiteInfoNotification = 10100;
+  k_EMsgClientSiteLicenseCheckout = 10101;
+  k_EMsgClientSiteLicenseCheckoutResponse = 10102;
+  k_EMsgClientSiteLicenseGetAvailableSeats = 10103;
+  k_EMsgClientSiteLicenseGetAvailableSeatsResponse = 10104;
+  k_EMsgClientSiteLicenseGetContentCacheInfo = 10105;
+  k_EMsgClientSiteLicenseGetContentCacheInfoResponse = 10106;
+  k_EMsgBaseChatServer = 12000;
+  k_EMsgChatServerGetPendingNotificationCount = 12000;
+  k_EMsgChatServerGetPendingNotificationCountResponse = 12001;
+  k_EMsgBaseSecretServer = 12100;
+  k_EMsgServerSecretChanged = 12100;
+  k_EMsgBaseWG = 12200;
+  k_EMsgWGConnectionProtocolError = 12200;
+  k_EMsgWGConnectionValidateUserToken = 12201;
+  k_EMsgWGConnectionValidateUserTokenResponse = 12202;
+  k_EMsgWGConnectionLegacyWGRequest = 12203;
+  k_EMsgWGConnectionLegacyWGResponse = 12204;
+}
+
+enum ERemoteClientBroadcastMsg {
+  k_ERemoteClientBroadcastMsgDiscovery = 0;
+  k_ERemoteClientBroadcastMsgStatus = 1;
+  k_ERemoteClientBroadcastMsgOffline = 2;
+  k_ERemoteDeviceAuthorizationRequest = 3;
+  k_ERemoteDeviceAuthorizationResponse = 4;
+  k_ERemoteDeviceStreamingRequest = 5;
+  k_ERemoteDeviceStreamingResponse = 6;
+  k_ERemoteDeviceProofRequest = 7;
+  k_ERemoteDeviceProofResponse = 8;
+  k_ERemoteDeviceAuthorizationCancelRequest = 9;
+  k_ERemoteDeviceStreamingCancelRequest = 10;
+  k_ERemoteClientBroadcastMsgClientIDDeconflict = 11;
+  k_ERemoteDeviceStreamTransportSignal = 12;
+  k_ERemoteDeviceStreamingProgress = 13;
+  k_ERemoteDeviceAuthorizationConfirmed = 14;
+}
+
+enum ERemoteDeviceAuthorizationResult {
+  k_ERemoteDeviceAuthorizationSuccess = 0;
+  k_ERemoteDeviceAuthorizationDenied = 1;
+  k_ERemoteDeviceAuthorizationNotLoggedIn = 2;
+  k_ERemoteDeviceAuthorizationOffline = 3;
+  k_ERemoteDeviceAuthorizationBusy = 4;
+  k_ERemoteDeviceAuthorizationInProgress = 5;
+  k_ERemoteDeviceAuthorizationTimedOut = 6;
+  k_ERemoteDeviceAuthorizationFailed = 7;
+  k_ERemoteDeviceAuthorizationCanceled = 8;
+}
+
+enum EStreamBitrate {
+  k_EStreamBitrateAutodetect = -1;
+  k_EStreamBitrateUnlimited = 0;
+}
+
+enum EStreamControlMessage {
+  k_EStreamControlAuthenticationRequest = 1;
+  k_EStreamControlAuthenticationResponse = 2;
+  k_EStreamControlNegotiationInit = 3;
+  k_EStreamControlNegotiationSetConfig = 4;
+  k_EStreamControlNegotiationComplete = 5;
+  k_EStreamControlClientHandshake = 6;
+  k_EStreamControlServerHandshake = 7;
+  k_EStreamControlStartNetworkTest = 8;
+  k_EStreamControlKeepAlive = 9;
+  k_EStreamControl_LAST_SETUP_MESSAGE = 15;
+  k_EStreamControlStartAudioData = 50;
+  k_EStreamControlStopAudioData = 51;
+  k_EStreamControlStartVideoData = 52;
+  k_EStreamControlStopVideoData = 53;
+  k_EStreamControlInputMouseMotion = 54;
+  k_EStreamControlInputMouseWheel = 55;
+  k_EStreamControlInputMouseDown = 56;
+  k_EStreamControlInputMouseUp = 57;
+  k_EStreamControlInputKeyDown = 58;
+  k_EStreamControlInputKeyUp = 59;
+  k_EStreamControlInputGamepadAttached_OBSOLETE = 60;
+  k_EStreamControlInputGamepadEvent_OBSOLETE = 61;
+  k_EStreamControlInputGamepadDetached_OBSOLETE = 62;
+  k_EStreamControlShowCursor = 63;
+  k_EStreamControlHideCursor = 64;
+  k_EStreamControlSetCursor = 65;
+  k_EStreamControlGetCursorImage = 66;
+  k_EStreamControlSetCursorImage = 67;
+  k_EStreamControlDeleteCursor = 68;
+  k_EStreamControlSetTargetFramerate = 69;
+  k_EStreamControlInputLatencyTest = 70;
+  k_EStreamControlGamepadRumble_OBSOLETE = 71;
+  k_EStreamControlOverlayEnabled = 74;
+  k_EStreamControlInputControllerAttached_OBSOLETE = 75;
+  k_EStreamControlInputControllerState_OBSOLETE = 76;
+  k_EStreamControlTriggerHapticPulse_OBSOLETE = 77;
+  k_EStreamControlInputControllerDetached_OBSOLETE = 78;
+  k_EStreamControlVideoDecoderInfo = 80;
+  k_EStreamControlSetTitle = 81;
+  k_EStreamControlSetIcon = 82;
+  k_EStreamControlQuitRequest = 83;
+  k_EStreamControlSetQoS = 87;
+  k_EStreamControlInputControllerWirelessPresence_OBSOLETE = 88;
+  k_EStreamControlSetGammaRamp = 89;
+  k_EStreamControlVideoEncoderInfo = 90;
+  k_EStreamControlInputControllerStateHID_OBSOLETE = 93;
+  k_EStreamControlSetTargetBitrate = 94;
+  k_EStreamControlSetControllerPairingEnabled_OBSOLETE = 95;
+  k_EStreamControlSetControllerPairingResult_OBSOLETE = 96;
+  k_EStreamControlTriggerControllerDisconnect_OBSOLETE = 97;
+  k_EStreamControlSetActivity = 98;
+  k_EStreamControlSetStreamingClientConfig = 99;
+  k_EStreamControlSystemSuspend = 100;
+  k_EStreamControlSetControllerSettings_OBSOLETE = 101;
+  k_EStreamControlVirtualHereRequest = 102;
+  k_EStreamControlVirtualHereReady = 103;
+  k_EStreamControlVirtualHereShareDevice = 104;
+  k_EStreamControlSetSpectatorMode = 105;
+  k_EStreamControlRemoteHID = 106;
+  k_EStreamControlStartMicrophoneData = 107;
+  k_EStreamControlStopMicrophoneData = 108;
+  k_EStreamControlInputText = 109;
+  k_EStreamControlTouchConfigActive = 110;
+  k_EStreamControlGetTouchConfigData = 111;
+  k_EStreamControlSetTouchConfigData = 112;
+  k_EStreamControlSaveTouchConfigLayout = 113;
+  k_EStreamControlTouchActionSetActive = 114;
+  k_EStreamControlGetTouchIconData = 115;
+  k_EStreamControlSetTouchIconData = 116;
+  k_EStreamControlInputTouchFingerDown = 117;
+  k_EStreamControlInputTouchFingerMotion = 118;
+  k_EStreamControlInputTouchFingerUp = 119;
+  k_EStreamControlSetCaptureSize = 120;
+  k_EStreamControlSetFlashState = 121;
+  k_EStreamControlPause = 122;
+  k_EStreamControlResume = 123;
+  k_EStreamControlEnableHighResCapture = 124;
+  k_EStreamControlDisableHighResCapture = 125;
+  k_EStreamControlToggleMagnification = 126;
+  k_EStreamControlSetCapslock = 127;
+  k_EStreamControlSetKeymap = 128;
+  k_EStreamControlStopRequest = 129;
+  k_EStreamControlTouchActionSetLayerAdded = 130;
+  k_EStreamControlTouchActionSetLayerRemoved = 131;
+  k_EStreamControlRemotePlayTogetherGroupUpdate = 132;
+  k_EStreamControlSetInputTemporarilyDisabled = 133;
+  k_EStreamControlSetQualityOverride = 134;
+  k_EStreamControlSetBitrateOverride = 135;
+  k_EStreamControlShowOnScreenKeyboard = 136;
+  k_EStreamControlControllerConfigMsg = 137;
+  k_EStreamControlControllerPersonalizationUpdate = 138;
+  k_EStreamControlEnableNeptuneData = 139;
+  k_EStreamControlDisableNeptuneData = 140;
+  k_EStreamControlStartNeptuneData = 141;
+  k_EStreamControlStopNeptuneData = 142;
+  k_EStreamControlPauseControllerInput = 143;
+  k_EStreamControlResumeControllerInput = 144;
+  k_EStreamControlVRConnectionReady = 145;
+  k_EStreamControlSetCursorScale = 146;
+}
+
+enum EStreamHostPlayAudioPreference {
+  k_EStreamHostPlayAudioDefault = 0;
+  k_EStreamHostPlayAudioAlways = 1;
+}
+
+enum EStreamMouseButton {
+  k_EStreamMouseButtonLeft = 1;
+  k_EStreamMouseButtonRight = 2;
+  k_EStreamMouseButtonMiddle = 16;
+  k_EStreamMouseButtonX1 = 32;
+  k_EStreamMouseButtonX2 = 64;
+  k_EStreamMouseButtonUnknown = 4096;
+}
+
+enum EStreamMouseWheelDirection {
+  k_EStreamMouseWheelUp = 120;
+  k_EStreamMouseWheelDown = -120;
+  k_EStreamMouseWheelLeft = 3;
+  k_EStreamMouseWheelRight = 4;
+}
+
+enum ETourneyQueueDeadlineState {
+  k_ETourneyQueueDeadlineState_Normal = 0;
+  k_ETourneyQueueDeadlineState_Missed = 1;
+  k_ETourneyQueueDeadlineState_ExpiredOK = 2;
+  k_ETourneyQueueDeadlineState_SeekingBye = 3;
+  k_ETourneyQueueDeadlineState_EligibleForRefund = 4;
+  k_ETourneyQueueDeadlineState_NA = -1;
+  k_ETourneyQueueDeadlineState_ExpiringSoon = 101;
+}
+
+enum ElementType {
+  option allow_alias = true;
+  ELEMENT_TYPE_UNSPECIFIED = 0;
+  ELEMENT_TYPE_OTHER = 1;
+  ELEMENT_TYPE_SCRIPT = 2;
+  ELEMENT_TYPE_IMAGE = 4;
+  ELEMENT_TYPE_STYLESHEET = 8;
+  ELEMENT_TYPE_OBJECT = 16;
+  ELEMENT_TYPE_XMLHTTPREQUEST = 32;
+  ELEMENT_TYPE_OBJECT_SUBREQUEST = 64;
+  ELEMENT_TYPE_SUBDOCUMENT = 128;
+  ELEMENT_TYPE_PING = 256;
+  ELEMENT_TYPE_MEDIA = 512;
+  ELEMENT_TYPE_FONT = 1024;
+  ELEMENT_TYPE_POPUP = 2048;
+  ELEMENT_TYPE_WEBSOCKET = 4096;
+  ELEMENT_TYPE_WEBTRANSPORT = 8192;
+  ELEMENT_TYPE_WEBBUNDLE = 16384;
+  ELEMENT_TYPE_MAX = 16384;
+  ELEMENT_TYPE_ALL = 32767;
+}
+
+enum EncScheme {
+  NONE = 1;
+  AES_256_CBC = 2;
+}
+
+enum Enum {
+  OPTION_ONE = 1;
+  OPTION_TWO = 2;
+}
+
+enum Enum2851 {
+  option allow_alias = true;
+  ENUM_VALUE2852 = 0;
+  ENUM_VALUE2853 = 0;
+  ENUM_VALUE2854 = 1;
+  ENUM_VALUE2855 = 2;
+  ENUM_VALUE2856 = 3;
+  ENUM_VALUE2857 = 4;
+  ENUM_VALUE2858 = 5;
+  ENUM_VALUE2859 = 6;
+  ENUM_VALUE2860 = 7;
+  ENUM_VALUE2861 = 8;
+  ENUM_VALUE2862 = 9;
+  ENUM_VALUE2863 = 10;
+  ENUM_VALUE2864 = 11;
+  ENUM_VALUE2865 = 12;
+  ENUM_VALUE2866 = 13;
+  ENUM_VALUE2867 = 14;
+  ENUM_VALUE2868 = 15;
+  ENUM_VALUE2869 = 16;
+  ENUM_VALUE2870 = 17;
+  ENUM_VALUE2871 = 18;
+  ENUM_VALUE2872 = 19;
+  ENUM_VALUE2873 = 20;
+  ENUM_VALUE2874 = 21;
+  ENUM_VALUE2875 = 22;
+  ENUM_VALUE2876 = 23;
+  ENUM_VALUE2877 = 24;
+  ENUM_VALUE2878 = 25;
+  ENUM_VALUE2879 = 26;
+  ENUM_VALUE2880 = 27;
+  ENUM_VALUE2881 = 28;
+  ENUM_VALUE2882 = 29;
+  ENUM_VALUE2883 = 30;
+  ENUM_VALUE2884 = 31;
+  ENUM_VALUE2885 = 32;
+  ENUM_VALUE2886 = 33;
+  ENUM_VALUE2887 = 34;
+  ENUM_VALUE2888 = 35;
+  ENUM_VALUE2889 = 36;
+  ENUM_VALUE2890 = 37;
+  ENUM_VALUE2891 = 38;
+  ENUM_VALUE2892 = 39;
+  ENUM_VALUE2893 = 40;
+  ENUM_VALUE2894 = 41;
+  ENUM_VALUE2895 = 42;
+  ENUM_VALUE2896 = 43;
+  ENUM_VALUE2897 = 44;
+  ENUM_VALUE2898 = 45;
+  ENUM_VALUE2899 = 46;
+  ENUM_VALUE2900 = 47;
+  ENUM_VALUE2901 = 48;
+  ENUM_VALUE2902 = 49;
+  ENUM_VALUE2903 = 50;
+  ENUM_VALUE2904 = 51;
+  ENUM_VALUE2905 = 52;
+  ENUM_VALUE2906 = 53;
+  ENUM_VALUE2907 = 54;
+  ENUM_VALUE2908 = 55;
+  ENUM_VALUE2909 = 56;
+  ENUM_VALUE2910 = 57;
+  ENUM_VALUE2911 = 58;
+  ENUM_VALUE2912 = 59;
+  ENUM_VALUE2913 = 60;
+  ENUM_VALUE2914 = 61;
+  ENUM_VALUE2915 = 62;
+  ENUM_VALUE2916 = 63;
+  ENUM_VALUE2917 = 64;
+  ENUM_VALUE2918 = 65;
+  ENUM_VALUE2919 = 66;
+  ENUM_VALUE2920 = 67;
+  ENUM_VALUE2921 = 68;
+  ENUM_VALUE2922 = 69;
+  ENUM_VALUE2923 = 70;
+  ENUM_VALUE2924 = 71;
+  ENUM_VALUE2925 = 72;
+  ENUM_VALUE2926 = 73;
+  ENUM_VALUE2927 = 74;
+  ENUM_VALUE2928 = 75;
+  ENUM_VALUE2929 = 76;
+  ENUM_VALUE2930 = 77;
+  ENUM_VALUE2931 = 78;
+  ENUM_VALUE2932 = 79;
+  ENUM_VALUE2933 = 80;
+  ENUM_VALUE2934 = 81;
+  ENUM_VALUE2935 = 82;
+  ENUM_VALUE2936 = 83;
+  ENUM_VALUE2937 = 84;
+  ENUM_VALUE2938 = 85;
+  ENUM_VALUE2939 = 86;
+  ENUM_VALUE2940 = 87;
+  ENUM_VALUE2941 = 88;
+  ENUM_VALUE2942 = 89;
+  ENUM_VALUE2943 = 90;
+  ENUM_VALUE2944 = 91;
+  ENUM_VALUE2945 = 92;
+  ENUM_VALUE2946 = 93;
+  ENUM_VALUE2947 = 94;
+  ENUM_VALUE2948 = 95;
+  ENUM_VALUE2949 = 96;
+  ENUM_VALUE2950 = 97;
+  ENUM_VALUE2951 = 98;
+  ENUM_VALUE2952 = 99;
+  ENUM_VALUE2953 = 100;
+  ENUM_VALUE2954 = 101;
+  ENUM_VALUE2955 = 102;
+  ENUM_VALUE2956 = 103;
+  ENUM_VALUE2957 = 104;
+  ENUM_VALUE2958 = 105;
+  ENUM_VALUE2959 = 106;
+  ENUM_VALUE2960 = 107;
+  ENUM_VALUE2961 = 108;
+  ENUM_VALUE2962 = 109;
+  ENUM_VALUE2963 = 110;
+  ENUM_VALUE2964 = 111;
+  ENUM_VALUE2965 = 112;
+  ENUM_VALUE2966 = 113;
+  ENUM_VALUE2967 = 114;
+  ENUM_VALUE2968 = 115;
+  ENUM_VALUE2969 = 116;
+  ENUM_VALUE2970 = 117;
+  ENUM_VALUE2971 = 118;
+  ENUM_VALUE2972 = 119;
+}
+
+enum Enum9243 {
+  ENUM_VALUE9244 = -1;
+  ENUM_VALUE9245 = 0;
+  ENUM_VALUE9246 = 1;
+  ENUM_VALUE9247 = 2;
+  ENUM_VALUE9248 = 3;
+  ENUM_VALUE9249 = 4;
+  ENUM_VALUE9250 = 5;
+  ENUM_VALUE9251 = 6;
+  ENUM_VALUE9252 = 7;
+  ENUM_VALUE9253 = 8;
+  ENUM_VALUE9254 = 9;
+  ENUM_VALUE9255 = 10;
+  ENUM_VALUE9256 = 11;
+  ENUM_VALUE9257 = 12;
+  ENUM_VALUE9258 = 13;
+  ENUM_VALUE9259 = 14;
+  ENUM_VALUE9260 = 15;
+  ENUM_VALUE9261 = 16;
+  ENUM_VALUE9262 = 17;
+  ENUM_VALUE9263 = 71;
+  ENUM_VALUE9264 = 72;
+  ENUM_VALUE9265 = 73;
+  ENUM_VALUE9266 = 74;
+  ENUM_VALUE9267 = 18;
+  ENUM_VALUE9268 = 20;
+  ENUM_VALUE9269 = 21;
+  ENUM_VALUE9270 = 22;
+  ENUM_VALUE9271 = 23;
+  ENUM_VALUE9272 = 61;
+  ENUM_VALUE9273 = 62;
+  ENUM_VALUE9274 = 63;
+  ENUM_VALUE9275 = 64;
+  ENUM_VALUE9276 = 66;
+  ENUM_VALUE9277 = 67;
+  ENUM_VALUE9278 = 24;
+  ENUM_VALUE9279 = 25;
+  ENUM_VALUE9280 = 26;
+  ENUM_VALUE9281 = 27;
+  ENUM_VALUE9282 = 28;
+  ENUM_VALUE9283 = 29;
+  ENUM_VALUE9284 = 30;
+  ENUM_VALUE9285 = 31;
+  ENUM_VALUE9286 = 32;
+  ENUM_VALUE9287 = 33;
+  ENUM_VALUE9288 = 34;
+  ENUM_VALUE9289 = 35;
+  ENUM_VALUE9290 = 36;
+  ENUM_VALUE9291 = 37;
+  ENUM_VALUE9292 = 38;
+  ENUM_VALUE9293 = 39;
+  ENUM_VALUE9294 = 40;
+  ENUM_VALUE9295 = 41;
+  ENUM_VALUE9296 = 42;
+  ENUM_VALUE9297 = 43;
+  ENUM_VALUE9298 = 44;
+  ENUM_VALUE9299 = 45;
+  ENUM_VALUE9300 = 46;
+  ENUM_VALUE9301 = 47;
+  ENUM_VALUE9302 = 48;
+  ENUM_VALUE9303 = 49;
+  ENUM_VALUE9304 = 50;
+  ENUM_VALUE9305 = 51;
+  ENUM_VALUE9306 = 52;
+  ENUM_VALUE9307 = 53;
+  ENUM_VALUE9308 = 54;
+  ENUM_VALUE9309 = 55;
+  ENUM_VALUE9310 = 56;
+  ENUM_VALUE9311 = 57;
+  ENUM_VALUE9312 = 58;
+  ENUM_VALUE9313 = 59;
+  ENUM_VALUE9314 = 60;
+  ENUM_VALUE9315 = 68;
+  ENUM_VALUE9316 = 69;
+  ENUM_VALUE9317 = 70;
+  ENUM_VALUE9318 = 1000;
+  ENUM_VALUE9319 = 1001;
+  ENUM_VALUE9320 = 1002;
+  ENUM_VALUE9321 = 1003;
+  ENUM_VALUE9322 = 1004;
+  ENUM_VALUE9323 = 1005;
+  ENUM_VALUE9324 = 1006;
+  ENUM_VALUE9325 = 1007;
+  ENUM_VALUE9326 = 65;
+}
+
+enum GammaNamed {
+  kLinear_SkGammaNamed = 0;
+  kSRGB_SkGammaNamed = 1;
+  k2Dot2Curve_SkGammaNamed = 2;
+  kNonStandard_SkGammaNamed = 3;
+}
+
+enum GnssBandID {
+  BAND_UNKNOWN = 0;
+  GPS_L1 = 1;
+  GPS_L2 = 2;
+  GPS_L5 = 3;
+  BDS_B1 = 4;
+  BDS_B2 = 5;
+  BDS_B3 = 6;
+  GLO_G1 = 7;
+  GLO_G2 = 8;
+  GLO_G3 = 9;
+}
+
+enum GrandparentEnum {
+  GRANDPARENT_ENUM_UNSPECIFIED = 0;
+}
+
+enum GroupId {
+  GROUP_INVALID = -1;
+  GROUP_PREVIOUS_SEARCH_RELATED = 10000;
+  GROUP_PREVIOUS_SEARCH_RELATED_ENTITY_CHIPS = 10001;
+  GROUP_TRENDS = 10002;
+  GROUP_TRENDS_ENTITY_CHIPS = 10003;
+  GROUP_RELATED_QUERIES = 10004;
+  GROUP_VISITED_DOC_RELATED = 10005;
+  GROUP_MULTIMODAL = 10006;
+  GROUP_CONTEXTUAL_SEARCH = 10007;
+  GROUP_CONTEXTUAL_SEARCH_ACTION = 10008;
+  GROUP_SEARCH_TOOLBELT = 10009;
+  GROUP_POLARIS_RESERVED_MAX = 19999;
+  GROUP_MOBILE_SEARCH_READY_OMNIBOX = 30000;
+  GROUP_MOBILE_MOST_VISITED = 30001;
+  GROUP_MOBILE_CLIPBOARD = 30002;
+  GROUP_MOBILE_QUERY_TILES = 30003;
+  GROUP_MOBILE_RICH_ANSWER = 30004;
+  GROUP_MOBILE_OPEN_TABS = 30005;
+  GROUP_MOBILE_CROSS_DEVICE_TABS = 30006;
+  GROUP_MOBILE_BOOKMARKS = 30007;
+  GROUP_MOBILE_HISTORY = 30008;
+  GROUP_PERSONALIZED_ZERO_SUGGEST = 40000;
+  GROUP_MIA_RECOMMENDATIONS = 45000;
+  GROUP_PERSONALIZED_ZERO_SUGGEST_WITH_MIA = 45001;
+  GROUP_AI_MODE_ZERO_SUGGEST_CANNED = 45002;
+  GROUP_STARTER_PACK = 50000;
+  GROUP_SEARCH = 50001;
+  GROUP_OTHER_NAVS = 50002;
+  GROUP_DOCUMENT = 50003;
+  GROUP_HISTORY_CLUSTER = 50004;
+  GROUP_MOST_VISITED = 50005;
+  GROUP_RECENTLY_CLOSED_TABS = 50006;
+  GROUP_ZERO_SUGGEST_IN_PRODUCT_HELP = 60000;
+  GROUP_UNSCOPED_EXTENSION_1 = 70000;
+  GROUP_UNSCOPED_EXTENSION_2 = 70001;
+}
+
+enum Ignored {
+  VALUE = 0;
+}
+
+enum ImportedEnumWithoutPackage {
+  IMPORTED_ENUM_WITHOUT_PACKAGE_UNSPECIFIED = 0;
+}
+
+enum InputChannels {
+  ONE = 1;
+  TWO = 2;
+  THREE = 3;
+}
+
+enum InputType {
+  kInputDense = 0;
+  kInputSparseIds = 1;
+  kInputSparseValues = 2;
+  kInputSparseSegments = 3;
+  kInputIndicator = 4;
+}
+
+enum MapValueEnum {
+  MAP_VALUE_FOO = 0;
+  MAP_VALUE_BAR = 1;
+  MAP_VALUE_BAZ = 2;
+}
+
+enum MessageType {
+  UNKNOWN_TYPE = 0;
+  TETHER_AVAILABILITY_REQUEST = 1;
+  TETHER_AVAILABILITY_RESPONSE = 2;
+  CONNECT_TETHERING_REQUEST = 3;
+  CONNECT_TETHERING_RESPONSE = 4;
+  DISCONNECT_TETHERING_REQUEST = 5;
+  KEEP_ALIVE_TICKLE = 6;
+  KEEP_ALIVE_TICKLE_RESPONSE = 7;
+}
+
+enum Named {
+  kSRGB_Named = 0;
+  kAdobeRGB_Named = 1;
+  kSRGBLinear_Named = 2;
+  kSRGB_NonLinearBlending_Named = 3;
+}
+
+enum NegativeValueEnum {
+  NEGATIVE_VALUE = -1;
+  ZERO_VALUE = 0;
+  POSITIVE_VALUE = 1;
+}
+
+enum OmniboxFocusType {
+  INTERACTION_DEFAULT = 0;
+  INTERACTION_FOCUS = 1;
+  DEPRECATED_INTERACTION_CLOBBER = 2;
+}
+
+enum OutputChannels {
+  _THREE = 3;
+}
+
+enum PseudoType {
+  CODE_UNKNOWN = 0;
+  CORSE_CODE = 1;
+  PRECISION_CODE = 2;
+}
+
+enum ReservedEnum {
+  assert = 0;
+  break = 1;
+  case = 2;
+  catch = 3;
+  class = 4;
+  const = 5;
+  continue = 6;
+  default = 7;
+  do = 8;
+  else = 9;
+  enum = 10;
+  extends = 11;
+  false = 12;
+  final = 13;
+  finally = 14;
+  for = 15;
+  if = 16;
+  in = 17;
+  is = 18;
+  new = 19;
+  null = 20;
+  rethrow = 21;
+  return = 22;
+  super = 23;
+  switch = 24;
+  this = 25;
+  throw = 26;
+  true = 27;
+  try = 28;
+  var = 29;
+  void = 30;
+  while = 31;
+  with = 32;
+}
+
+enum SameOriginStatus {
+  SAME_ORIGIN_STATUS_UNSET = 0;
+  SAME_ORIGIN = 1;
+  CROSS_ORIGIN = 2;
+}
+
+enum SectionType {
+  SECTION_UNSPECIFIED = 0;
+  SECTION_HEADER = 1;
+  SECTION_CHUNK_INFO = 2;
+  SECTION_CHUNK_BODY = 3;
+  SECTION_TOPIC = 4;
+  SECTION_INDEX = 5;
+  SECTION_MAX = 6;
+}
+
+enum SigScheme {
+  HMAC_SHA256 = 1;
+  ECDSA_P256_SHA256 = 2;
+  RSA2048_SHA256 = 3;
+}
+
+enum SoftwareFeature {
+  UNKNOWN_FEATURE = 0;
+  BETTER_TOGETHER_HOST = 1;
+  BETTER_TOGETHER_CLIENT = 2;
+  EASY_UNLOCK_HOST = 3;
+  EASY_UNLOCK_CLIENT = 4;
+  MAGIC_TETHER_HOST = 5;
+  MAGIC_TETHER_CLIENT = 6;
+  SMS_CONNECT_HOST = 7;
+  SMS_CONNECT_CLIENT = 8;
+}
+
+enum SourceType {
+  DEFAULT = 0;
+  NAVIGATION_ID = 1;
+  APP_ID = 2;
+  HISTORY_ID = 3;
+  WEBAPK_ID = 4;
+  PAYMENT_APP_ID = 5;
+  DESKTOP_WEB_APP_ID = 6;
+  WORKER_ID = 7;
+  NO_URL_ID = 8;
+  REDIRECT_ID = 9;
+  WEB_IDENTITY_ID = 10;
+  CHROMEOS_WEBSITE_ID = 11;
+  EXTENSION_ID = 12;
+  NOTIFICATION_ID = 13;
+  CDM_ID = 14;
+}
+
+enum SparseEnumOutOfOrder {
+  SPARSE_ENUM_OOO_ZERO = 0;
+  SPARSE_ENUM_OOO_1 = -1000000000;
+  SPARSE_ENUM_OOO_MAX_INT = 2147483647;
+  SPARSE_ENUM_OOO_4 = -1000000;
+  SPARSE_ENUM_OOO_6 = 100000;
+  SPARSE_ENUM_OOO_MIN_INT = -2147483648;
+  SPARSE_ENUM_OOO_7 = 1000000;
+  SPARSE_ENUM_OOO_5 = -100000;
+  SPARSE_ENUM_OOO_8 = 10000000;
+  SPARSE_ENUM_OOO_3 = -10000000;
+  SPARSE_ENUM_OOO_10 = 1000000000;
+  SPARSE_ENUM_OOO_2 = -100000000;
+  SPARSE_ENUM_OOO_9 = 100000000;
+}
+
+enum TReplacementPolicy {
+  ThreeLeveledLRU = 0;
+  S3FIFO = 1;
+  ClockPro = 2;
+}
+
+enum TileMode {
+  kClamp_TileMode = 0;
+  kRepeat_TileMode = 1;
+  kMirror_TileMode = 2;
+}
+
+enum UInt8 {
+  VAL0 = 0;
+  VAL1 = 1;
+  VAL2 = 2;
+  VAL3 = 3;
+  VAL4 = 4;
+  VAL5 = 5;
+  VAL6 = 6;
+  VAL7 = 7;
+  VAL8 = 8;
+  VAL9 = 9;
+  VAL10 = 10;
+  VAL11 = 11;
+  VAL12 = 12;
+  VAL13 = 13;
+  VAL14 = 14;
+  VAL15 = 15;
+  VAL16 = 16;
+  VAL17 = 17;
+  VAL18 = 18;
+  VAL19 = 19;
+  VAL20 = 20;
+  VAL21 = 21;
+  VAL22 = 22;
+  VAL23 = 23;
+  VAL24 = 24;
+  VAL25 = 25;
+  VAL26 = 26;
+  VAL27 = 27;
+  VAL28 = 28;
+  VAL29 = 29;
+  VAL30 = 30;
+  VAL31 = 31;
+  VAL32 = 32;
+  VAL33 = 33;
+  VAL34 = 34;
+  VAL35 = 35;
+  VAL36 = 36;
+  VAL37 = 37;
+  VAL38 = 38;
+  VAL39 = 39;
+  VAL40 = 40;
+  VAL41 = 41;
+  VAL42 = 42;
+  VAL43 = 43;
+  VAL44 = 44;
+  VAL45 = 45;
+  VAL46 = 46;
+  VAL47 = 47;
+  VAL48 = 48;
+  VAL49 = 49;
+  VAL50 = 50;
+  VAL51 = 51;
+  VAL52 = 52;
+  VAL53 = 53;
+  VAL54 = 54;
+  VAL55 = 55;
+  VAL56 = 56;
+  VAL57 = 57;
+  VAL58 = 58;
+  VAL59 = 59;
+  VAL60 = 60;
+  VAL61 = 61;
+  VAL62 = 62;
+  VAL63 = 63;
+  VAL64 = 64;
+  VAL65 = 65;
+  VAL66 = 66;
+  VAL67 = 67;
+  VAL68 = 68;
+  VAL69 = 69;
+  VAL70 = 70;
+  VAL71 = 71;
+  VAL72 = 72;
+  VAL73 = 73;
+  VAL74 = 74;
+  VAL75 = 75;
+  VAL76 = 76;
+  VAL77 = 77;
+  VAL78 = 78;
+  VAL79 = 79;
+  VAL80 = 80;
+  VAL81 = 81;
+  VAL82 = 82;
+  VAL83 = 83;
+  VAL84 = 84;
+  VAL85 = 85;
+  VAL86 = 86;
+  VAL87 = 87;
+  VAL88 = 88;
+  VAL89 = 89;
+  VAL90 = 90;
+  VAL91 = 91;
+  VAL92 = 92;
+  VAL93 = 93;
+  VAL94 = 94;
+  VAL95 = 95;
+  VAL96 = 96;
+  VAL97 = 97;
+  VAL98 = 98;
+  VAL99 = 99;
+  VAL100 = 100;
+  VAL101 = 101;
+  VAL102 = 102;
+  VAL103 = 103;
+  VAL104 = 104;
+  VAL105 = 105;
+  VAL106 = 106;
+  VAL107 = 107;
+  VAL108 = 108;
+  VAL109 = 109;
+  VAL110 = 110;
+  VAL111 = 111;
+  VAL112 = 112;
+  VAL113 = 113;
+  VAL114 = 114;
+  VAL115 = 115;
+  VAL116 = 116;
+  VAL117 = 117;
+  VAL118 = 118;
+  VAL119 = 119;
+  VAL120 = 120;
+  VAL121 = 121;
+  VAL122 = 122;
+  VAL123 = 123;
+  VAL124 = 124;
+  VAL125 = 125;
+  VAL126 = 126;
+  VAL127 = 127;
+  VAL128 = 128;
+  VAL129 = 129;
+  VAL130 = 130;
+  VAL131 = 131;
+  VAL132 = 132;
+  VAL133 = 133;
+  VAL134 = 134;
+  VAL135 = 135;
+  VAL136 = 136;
+  VAL137 = 137;
+  VAL138 = 138;
+  VAL139 = 139;
+  VAL140 = 140;
+  VAL141 = 141;
+  VAL142 = 142;
+  VAL143 = 143;
+  VAL144 = 144;
+  VAL145 = 145;
+  VAL146 = 146;
+  VAL147 = 147;
+  VAL148 = 148;
+  VAL149 = 149;
+  VAL150 = 150;
+  VAL151 = 151;
+  VAL152 = 152;
+  VAL153 = 153;
+  VAL154 = 154;
+  VAL155 = 155;
+  VAL156 = 156;
+  VAL157 = 157;
+  VAL158 = 158;
+  VAL159 = 159;
+  VAL160 = 160;
+  VAL161 = 161;
+  VAL162 = 162;
+  VAL163 = 163;
+  VAL164 = 164;
+  VAL165 = 165;
+  VAL166 = 166;
+  VAL167 = 167;
+  VAL168 = 168;
+  VAL169 = 169;
+  VAL170 = 170;
+  VAL171 = 171;
+  VAL172 = 172;
+  VAL173 = 173;
+  VAL174 = 174;
+  VAL175 = 175;
+  VAL176 = 176;
+  VAL177 = 177;
+  VAL178 = 178;
+  VAL179 = 179;
+  VAL180 = 180;
+  VAL181 = 181;
+  VAL182 = 182;
+  VAL183 = 183;
+  VAL184 = 184;
+  VAL185 = 185;
+  VAL186 = 186;
+  VAL187 = 187;
+  VAL188 = 188;
+  VAL189 = 189;
+  VAL190 = 190;
+  VAL191 = 191;
+  VAL192 = 192;
+  VAL193 = 193;
+  VAL194 = 194;
+  VAL195 = 195;
+  VAL196 = 196;
+  VAL197 = 197;
+  VAL198 = 198;
+  VAL199 = 199;
+  VAL200 = 200;
+  VAL201 = 201;
+  VAL202 = 202;
+  VAL203 = 203;
+  VAL204 = 204;
+  VAL205 = 205;
+  VAL206 = 206;
+  VAL207 = 207;
+  VAL208 = 208;
+  VAL209 = 209;
+  VAL210 = 210;
+  VAL211 = 211;
+  VAL212 = 212;
+  VAL213 = 213;
+  VAL214 = 214;
+  VAL215 = 215;
+  VAL216 = 216;
+  VAL217 = 217;
+  VAL218 = 218;
+  VAL219 = 219;
+  VAL220 = 220;
+  VAL221 = 221;
+  VAL222 = 222;
+  VAL223 = 223;
+  VAL224 = 224;
+  VAL225 = 225;
+  VAL226 = 226;
+  VAL227 = 227;
+  VAL228 = 228;
+  VAL229 = 229;
+  VAL230 = 230;
+  VAL231 = 231;
+  VAL232 = 232;
+  VAL233 = 233;
+  VAL234 = 234;
+  VAL235 = 235;
+  VAL236 = 236;
+  VAL237 = 237;
+  VAL238 = 238;
+  VAL239 = 239;
+  VAL240 = 240;
+  VAL241 = 241;
+  VAL242 = 242;
+  VAL243 = 243;
+  VAL244 = 244;
+  VAL245 = 245;
+  VAL246 = 246;
+  VAL247 = 247;
+  VAL248 = 248;
+  VAL249 = 249;
+  VAL250 = 250;
+  VAL251 = 251;
+  VAL252 = 252;
+  VAL253 = 253;
+  VAL254 = 254;
+  VAL255 = 255;
+}
+
+enum Ukey2HandshakeCipher {
+  RESERVED = 0;
+  P256_SHA512 = 100;
+  CURVE25519_SHA512 = 200;
+}
+
+enum Var {
+  VAR_0 = 0;
+  VAR_1 = 1;
+  VAR_2 = 2;
+  VAR_3 = 3;
+}
+
+enum VerifiedAccessFlow {
+  ENTERPRISE_MACHINE = 0;
+  ENTERPRISE_USER = 1;
+  CBCM = 2;
+  DEVICE_TRUST_CONNECTOR = 3;
+}
+
+message A433 {
+  oneof a105 {
+    string a192 = 1;
+    int32 a355 = 2;
+    bool a356 = 3;
+    double a191 = 4;
+  }
+}
+
+message A434 {
+  optional string a357 = 1;
+  optional A435 a358 = 2;
+}
+
+message A435 {
+  message A436 {
+    optional bool a361 = 1;
+  }
+  message A437 {
+    optional A433 a105 = 1;
+  }
+  oneof a359 {
+    bool a360 = 1;
+    A436 a361 = 2;
+    A437 a362 = 3;
+  }
+}
+
+message A455 {
+  optional A438 a363 = 1;
+  repeated A456 a364 = 2;
+}
+
+message A456 {
+  oneof a365 {
+    A455 a366 = 1;
+    A434 a367 = 2;
+    A433 a368 = 3;
+  }
+}
+
+message Account {
+  reserved 1;
+  reserved 2;
+  reserved 4;
+  reserved 5;
+  reserved 6;
+  reserved 7;
+  reserved 8;
+  reserved 11;
+  reserved 12;
+  reserved 13;
+  optional string display_email = 3;
+  optional bool valid_session = 9;
+  optional string obfuscated_id = 10;
+  optional bool signed_out = 14;
+  optional bool is_verified = 15;
+}
+
+message ActionPayload {
+  repeated bytes batched_action_payload_data = 370974597;
+}
+
+message ActivityPeriod {
+  optional sint32 start_year = 1;
+  optional sint32 end_year = 2;
+  optional sint32 decade = 3;
+}
+
+message Album {
+  enum Type {
+    ALBUM = 1;
+    SINGLE = 2;
+    COMPILATION = 3;
+    EP = 4;
+    AUDIOBOOK = 5;
+    PODCAST = 6;
+  }
+  reserved 8;
+  optional bytes gid = 1;
+  optional string name = 2;
+  repeated Artist artist = 3;
+  optional Type type = 4;
+  optional string label = 5;
+  optional Date date = 6;
+  optional sint32 popularity = 7;
+  repeated Image cover = 9;
+  repeated ExternalId external_id = 10;
+  repeated Disc disc = 11;
+  repeated string review = 12;
+  repeated Copyright copyright = 13;
+  repeated Restriction restriction = 14;
+  repeated Album related = 15;
+  repeated SalePeriod sale_period = 16;
+  optional ImageGroup cover_group = 17;
+  optional string original_title = 18;
+  optional string version_title = 19;
+  optional string type_str = 20;
+  repeated Availability availability = 23;
+}
+
+message AlbumGroup {
+  repeated Album album = 1;
+}
+
+message AnswerData {
+  reserved 3;
+  reserved 4;
+  optional FormattedString headline = 1;
+  optional FormattedString subhead = 2;
+  optional Image image = 5;
+}
+
+message Argument {
+  optional string name = 1;
+  optional float f = 2;
+  optional int64 i = 3;
+  optional bytes s = 4;
+  repeated float floats = 5 [packed = true];
+  repeated int64 ints = 6 [packed = true];
+  repeated bytes strings = 7;
+}
+
+message Artist {
+  reserved 9;
+  optional bytes gid = 1;
+  optional string name = 2;
+  optional sint32 popularity = 3;
+  repeated TopTracks top_track = 4;
+  repeated AlbumGroup album_group = 5;
+  repeated AlbumGroup single_group = 6;
+  repeated AlbumGroup compilation_group = 7;
+  repeated AlbumGroup appears_on_group = 8;
+  repeated ExternalId external_id = 10;
+  repeated Image portrait = 11;
+  repeated Biography biography = 12;
+  repeated ActivityPeriod activity_period = 13;
+  repeated Restriction restriction = 14;
+  repeated Artist related = 15;
+  optional bool is_portrait_album_cover = 16;
+  optional ImageGroup portrait_group = 17;
+  repeated SalePeriod sale_period = 18;
+  repeated Availability availability = 20;
+}
+
+message ArtistWithRole {
+  enum ArtistRole {
+    ARTIST_ROLE_UNKNOWN = 0;
+    ARTIST_ROLE_MAIN_ARTIST = 1;
+    ARTIST_ROLE_FEATURED_ARTIST = 2;
+    ARTIST_ROLE_REMIXER = 3;
+    ARTIST_ROLE_ACTOR = 4;
+    ARTIST_ROLE_COMPOSER = 5;
+    ARTIST_ROLE_CONDUCTOR = 6;
+    ARTIST_ROLE_ORCHESTRA = 7;
+  }
+  optional bytes artist_gid = 1;
+  optional string artist_name = 2;
+  optional ArtistRole role = 3;
+}
+
+message AsymmetricHashingProto {
+  enum LookupType {
+    FLOAT = 0;
+    INT16 = 1;
+    INT8 = 2;
+    INT8_LUT16 = 3;
+  }
+  message CodebookEntry {
+    repeated float dimension = 1 [packed = true];
+  }
+  message SubspaceCodebook {
+    repeated CodebookEntry entry = 1;
+  }
+  repeated SubspaceCodebook subspace = 1;
+  optional DistanceMeasure query_distance = 2;
+  optional LookupType lookup_type = 3;
+}
+
+message Attribution {
+  optional string text = 1;
+}
+
+message Audio {
+  optional bytes uuid = 1;
+}
+
+message AudioFile {
+  enum Format {
+    OGG_VORBIS_96 = 0;
+    OGG_VORBIS_160 = 1;
+    OGG_VORBIS_320 = 2;
+    MP3_256 = 3;
+    MP3_320 = 4;
+    MP3_160 = 5;
+    MP3_96 = 6;
+    MP3_160_ENC = 7;
+    AAC_24 = 8;
+    AAC_48 = 9;
+    FLAC_FLAC = 16;
+    XHE_AAC_24 = 18;
+    XHE_AAC_16 = 19;
+    XHE_AAC_12 = 20;
+    FLAC_FLAC_24BIT = 22;
+  }
+  optional bytes file_id = 1;
+  optional Format format = 2;
+}
+
+message AuxiliarySearchEntry {
+  optional string title = 1;
+  optional string url = 2;
+  optional int64 creation_timestamp = 3;
+  optional int64 last_modification_timestamp = 4;
+  optional int64 last_access_timestamp = 5;
+  optional int32 id = 6;
+}
+
+message Availability {
+  repeated string catalogue_str = 1;
+  optional Date start = 2;
+}
+
+message B {
+  required C c = 1;
+}
+
+message BackgroundFetchOptions {
+  optional string title = 1;
+  repeated ImageResource icons = 2;
+  optional uint64 download_total = 3;
+}
+
+message BackgroundFetchPendingRequest {
+  reserved 4;
+  optional string unique_id = 1;
+  optional int32 request_index = 2;
+  optional string serialized_request = 3;
+  optional uint64 request_body_size = 5;
+}
+
+message BalancerDecision {
+  required string initial_function_costs = 1;
+  required string final_function_costs = 2;
+  required double init_total_cost = 3;
+  required double computed_total_cost = 4;
+  required uint64 computed_steps = 5;
+  repeated string region_plans = 6;
+}
+
+message BandObservation {
+  optional GnssBandID band_id = 1;
+  optional double frequency_value = 2;
+  optional PseudoType pseudo_type = 3;
+  optional double pseudo_range = 4;
+  optional double carrier_phase = 5;
+  optional uint32 loss_lock_index = 6;
+  optional double doppler = 7;
+  optional float snr = 8;
+}
+
+message Bar {
+  optional Bar a_bar = 1;
+  optional Baz a_baz = 2;
+  optional Foo a_foo = 3;
+}
+
+message Baz {
+  optional Baz a_baz = 1;
+  optional Foo a_foo = 2;
+  optional Bar a_bar = 3;
+}
+
+message BinaryFeatureDescriptor {
+  optional bytes data = 1;
+}
+
+message BinaryStatistics {
+  optional sint64 sum = 1;
+}
+
+message Biography {
+  optional string text = 1;
+  repeated Image portrait = 2;
+  repeated ImageGroup portrait_group = 3;
+}
+
+message BlobData {
+  repeated int32 shape = 1 [packed = true];
+  repeated float data = 2 [packed = true];
+}
+
+message BooleanValue {
+  required bool value = 1;
+}
+
+message BoxedOneOfs {
+  oneof OneOf {
+    string array = 1;
+    string boolean = 2;
+    string class = 3;
+    string open = 4;
+    string fun = 5;
+    string val = 6;
+    string private = 7;
+    string return = 8;
+    string result = 9;
+    string public = 10;
+  }
+}
+
+message BucketStatistics {
+  repeated uint64 count = 1 [packed = true];
+}
+
+message Bvec2 {
+  optional bool first = 1;
+  optional bool second = 2;
+}
+
+message Bvec3 {
+  optional bool first = 1;
+  optional bool second = 2;
+  optional bool third = 3;
+}
+
+message Bvec4 {
+  optional bool first = 1;
+  optional bool second = 2;
+  optional bool third = 3;
+  optional bool fourth = 4;
+}
+
+message ByteArray {
+  required bytes data = 1;
+}
+
+message C {
+  optional int32 i = 1;
+}
+
+message CDemoSaveGame {
+  optional bytes data = 1;
+  optional fixed64 steam_id = 2;
+  optional fixed64 signature = 3;
+  optional int32 version = 4;
+}
+
+message CDemoSpawnGroups {
+  repeated bytes msgs = 3;
+}
+
+message CDemoStop {
+}
+
+message CEcon_GetInventoryItemsWithDescriptions_Request {
+  optional fixed64 steamid = 1;
+  optional uint32 appid = 2;
+  optional uint64 contextid = 3;
+  optional bool get_descriptions = 4;
+  optional string language = 5;
+  optional CEcon_GetInventoryItemsWithDescriptions_Request_FilterOptions filters = 6;
+  optional uint64 start_assetid = 8;
+  optional int32 count = 9;
+  optional bool for_trade_offer_verification = 10;
+  optional bool get_asset_properties = 11;
+}
+
+message CEcon_GetInventoryItemsWithDescriptions_Request_FilterOptions {
+  repeated uint64 assetids = 1;
+  repeated uint32 currencyids = 2;
+  optional bool tradable_only = 3;
+  optional bool marketable_only = 4;
+}
+
+message CEmbeddedClient_AuthorizeCurrentDevice_Request {
+  optional fixed64 steamid = 1;
+  optional uint32 appid = 2;
+  optional string device_info = 3;
+  optional uint32 deviceid = 4;
+}
+
+message CEmbeddedClient_AuthorizeDevice_Response {
+  optional uint32 result = 1;
+  optional CEmbeddedClient_Token token = 2;
+}
+
+message CEmbeddedClient_Token {
+  optional fixed64 steamid = 1;
+  optional bytes client_token = 2;
+  optional uint32 expiry = 3;
+  optional uint32 deviceid = 4;
+}
+
+message CFovasVideo_ClientGetOPFSettings_Request {
+  optional uint32 app_id = 1;
+  optional uint32 client_cellid = 2;
+}
+
+message CFovasVideo_ClientGetOPFSettings_Response {
+  optional uint32 app_id = 1;
+  optional string opf_settings = 2;
+}
+
+message CHIDDeviceInfo {
+  optional EHIDDeviceLocation location = 1;
+  optional string path = 2;
+  optional uint32 vendor_id = 3;
+  optional uint32 product_id = 4;
+  optional string serial_number = 5;
+  optional uint32 release_number = 6;
+  optional string manufacturer_string = 7;
+  optional string product_string = 8;
+  optional uint32 usage_page = 9;
+  optional uint32 usage = 10;
+  optional int32 interface_number = 11;
+  optional int32 ostype = 12;
+  optional bool is_generic_gamepad = 13;
+  optional bool is_generic_joystick = 14;
+  optional uint32 caps_bits = 15;
+  optional uint32 session_id = 16;
+  optional uint32 eControllerType_OBSOLETE = 17 [json_name = "eControllerTypeOBSOLETE"];
+  optional bool is_xinput_device_OBSOLETE = 18 [json_name = "isXinputDeviceOBSOLETE"];
+  optional uint32 session_remote_play_together_appid = 19;
+  optional bool is_steamvr_device = 20;
+  optional uint32 caps_bits2 = 21;
+}
+
+message CInputKeyDownMsg {
+  optional uint32 input_mark = 1;
+  required uint32 scancode = 2;
+  optional uint32 modifiers = 3;
+  optional uint32 keycode = 4;
+}
+
+message CInputKeyUpMsg {
+  optional uint32 input_mark = 1;
+  required uint32 scancode = 2;
+  optional uint32 modifiers = 3;
+  optional uint32 keycode = 4;
+}
+
+message CInputMouseDownMsg {
+  optional uint32 input_mark = 1;
+  required EStreamMouseButton button = 2;
+}
+
+message CInputMouseMotionMsg {
+  optional uint32 input_mark = 1;
+  optional float x_normalized = 2;
+  optional float y_normalized = 3;
+  optional int32 dx = 4;
+  optional int32 dy = 5;
+}
+
+message CInputMouseUpMsg {
+  optional uint32 input_mark = 1;
+  required EStreamMouseButton button = 2;
+}
+
+message CInputMouseWheelMsg {
+  optional uint32 input_mark = 1;
+  required EStreamMouseWheelDirection direction = 2;
+  optional float amount = 3;
+}
+
+message CInputTextMsg {
+  optional uint32 input_mark = 1;
+  required string text_utf8 = 2;
+}
+
+message CInputTouchFingerDownMsg {
+  optional uint32 input_mark = 1;
+  optional uint64 fingerid = 2;
+  optional float x_normalized = 3;
+  optional float y_normalized = 4;
+}
+
+message CInputTouchFingerMotionMsg {
+  optional uint32 input_mark = 1;
+  optional uint64 fingerid = 2;
+  optional float x_normalized = 3;
+  optional float y_normalized = 4;
+}
+
+message CInputTouchFingerUpMsg {
+  optional uint32 input_mark = 1;
+  optional uint64 fingerid = 2;
+  optional float x_normalized = 3;
+  optional float y_normalized = 4;
+  optional bool canceled = 5;
+}
+
+message CMobileAuth_MigrateMobileSession_Request {
+  optional fixed64 steamid = 1;
+  optional string token = 2;
+  optional bytes signature = 3;
+  optional CMobileAuth_MigrateMobileSession_Request_DeviceDetails device_details = 4;
+}
+
+message CMobileAuth_MigrateMobileSession_Request_DeviceDetails {
+  optional string device_friendly_name = 1;
+  optional uint32 platform_type = 2;
+  optional int32 os_type = 3;
+  optional uint32 gaming_device_type = 4;
+}
+
+message CMobileAuth_MigrateMobileSession_Response {
+  optional string refresh_token = 1;
+  optional string access_token = 2;
+}
+
+message CMobilePerAccount_GetSettings_Request {
+}
+
+message CMobilePerAccount_GetSettings_Response {
+  optional bool allow_sale_push = 2;
+  optional bool allow_wishlist_push = 3;
+  optional bool has_settings = 4;
+  optional uint32 chat_notification_level = 5;
+  optional bool notify_direct_chat = 6;
+  optional bool notify_group_chat = 7;
+  optional bool allow_event_push = 8;
+}
+
+message CMobilePerAccount_SetSettings_Request {
+  optional bool allow_sale_push = 2;
+  optional bool allow_wishlist_push = 3;
+  optional uint32 chat_notification_level = 4;
+  optional bool notify_direct_chat = 5;
+  optional bool notify_group_chat = 6;
+  optional bool allow_event_push = 7;
+}
+
+message CMobilePerAccount_SetSettings_Response {
+}
+
+message CMsgRemoteClientBroadcastHeader {
+  optional uint64 client_id = 1;
+  optional ERemoteClientBroadcastMsg msg_type = 2;
+  optional uint64 instance_id = 3;
+  optional uint64 device_id_OBSOLETE = 4 [json_name = "deviceIdOBSOLETE"];
+  optional bytes device_token = 5;
+}
+
+message CMsgRemoteDeviceAuthorizationCancelRequest {
+}
+
+message CMsgRemoteDeviceAuthorizationResponse {
+  required ERemoteDeviceAuthorizationResult result = 1;
+  optional fixed64 steamid = 2;
+  optional bytes auth_key = 3;
+  optional bytes device_token = 4;
+}
+
+message CMsgSteamDatagramCertificateSigned {
+  optional bytes cert = 4;
+  optional fixed64 ca_key_id = 5;
+  optional bytes ca_signature = 6;
+  optional bytes private_key_data = 1;
+}
+
+message CMsgSteamUIBrowserWindow {
+  optional int32 id = 1;
+  optional int32 pid = 2;
+  optional int32 browser_id = 3;
+  optional int32 window_type = 4;
+  optional int32 x = 5;
+  optional int32 y = 6;
+  optional uint64 appid = 7;
+  optional uint64 parent_window_handle = 8;
+  optional string app_name = 9;
+  optional bool gamepadui_via_gamescope = 10;
+}
+
+message CParterMeetSteam_TestFireEmails_Request {
+  optional fixed64 clan_event_gid = 1;
+  optional fixed64 steamid = 2;
+}
+
+message CParterMeetSteam_TestFireEmails_Response {
+  repeated uint32 sessionids = 1;
+}
+
+message CPartnerEmailAndName {
+  optional uint32 accountid = 1;
+  optional uint32 partnerid = 2;
+  optional string realname = 3;
+  optional string email = 4;
+}
+
+message CPartnerMeetSteam_EmailInvitees_Request {
+  optional fixed64 clan_event_gid = 1;
+  optional fixed64 steamid = 2;
+}
+
+message CPartnerMeetSteam_EmailInvitees_Response {
+  optional uint32 num_emailed = 1;
+  optional uint32 num_skipped = 2;
+}
+
+message CPartnerMeetSteam_GetAvailability_Request {
+  optional fixed64 clan_event_gid = 1;
+}
+
+message CPartnerMeetSteam_GetAvailability_Response {
+  repeated CPartnerMeetSteam_GetAvailability_Response_Session availability = 1;
+}
+
+message CPartnerMeetSteam_GetAvailability_Response_Session {
+  optional uint32 group_id = 1;
+  optional uint32 session_id = 2;
+  optional uint32 guest_count = 3;
+}
+
+message CPartnerMeetSteam_GetBatchPartnerEmailAndName_Request {
+  repeated uint32 accountids = 1;
+  repeated uint32 partnerids = 2;
+}
+
+message CPartnerMeetSteam_GetBatchPartnerEmailAndName_Response {
+  repeated CPartnerEmailAndName info = 1;
+}
+
+message CPartnerMeetSteam_GetRegistrations_Request {
+  optional fixed64 clan_event_gid = 1;
+  optional fixed64 steamid = 2;
+}
+
+message CPartnerMeetSteam_GetRegistrations_Response {
+  repeated CPartnerMeetSteam_GetRegistrations_Response_Registration registrations = 1;
+}
+
+message CPartnerMeetSteam_GetRegistrations_Response_Registration {
+  optional uint32 group_id = 1;
+  optional uint32 session_id = 2;
+  optional fixed64 steamid = 3;
+  optional uint32 guests_registered = 4;
+  optional string jsondata = 5;
+  optional uint32 rt_attendance_marked = 6;
+  optional uint32 attendance_count = 7;
+  optional string guests_attendance = 8;
+}
+
+message CPartnerMeetSteam_GetSaleEventOrganizers_Request {
+  optional uint32 rt_oldest_date = 1;
+}
+
+message CPartnerMeetSteam_GetSaleEventOrganizers_Response {
+  repeated CSaleEventOrganizerInfo info = 1;
+}
+
+message CPartnerMeetSteam_UpdateRegistration_Request {
+  optional fixed64 clan_event_gid = 1;
+  optional fixed64 steamid = 2;
+  optional uint32 registration_group_id = 3;
+  optional uint32 registration_session_id = 4;
+  optional uint32 guest_count = 5;
+  optional string jsondata = 7;
+  optional bool skip_email = 8;
+}
+
+message CPartnerMeetSteam_UpdateRegistration_Response {
+}
+
+message CPhone_ConfirmAddPhoneToAccount_Request {
+  optional fixed64 steamid = 1;
+  optional string stoken = 2;
+}
+
+message CPhysicalGoods_CheckInventoryAvailableByPackage_Request {
+  optional int32 packageid = 1;
+  optional string country_code = 2;
+}
+
+message CPhysicalGoods_CheckInventoryAvailableByPackage_Response {
+  optional bool inventory_available = 1;
+  optional bool high_pending_orders = 2;
+}
+
+message CRecordedInput {
+  optional EStreamControlMessage type = 1;
+  optional uint32 timestamp = 2;
+  oneof data {
+    CInputTouchFingerDownMsg finger_down = 3;
+    CInputTouchFingerMotionMsg finger_motion = 4;
+    CInputTouchFingerUpMsg finger_up = 5;
+    CInputMouseMotionMsg mouse_motion = 6;
+    CInputMouseWheelMsg mouse_wheel = 7;
+    CInputMouseDownMsg mouse_down = 8;
+    CInputMouseUpMsg mouse_up = 9;
+    CInputKeyDownMsg key_down = 10;
+    CInputKeyUpMsg key_up = 11;
+    CInputTextMsg text = 12;
+    CRemoteHIDMsg hid = 13;
+  }
+}
+
+message CRemoteClient_Task {
+  optional ECLientTaskListType type = 1;
+  optional fixed64 task_id = 2;
+  optional string url = 3;
+  optional int64 file_id = 4;
+}
+
+message CRemoteHIDMsg {
+  optional bytes data = 1;
+  optional bool active_input = 2;
+}
+
+message CSaleEventOrganizerInfo {
+  optional uint32 accountid = 1;
+  repeated fixed64 clan_event_gids = 2;
+}
+
+message CSharedJSContext_GetDesiredSteamUIWindows_Request {
+}
+
+message CSharedJSContext_GetDesiredSteamUIWindows_Response {
+  repeated CMsgSteamUIBrowserWindow windows = 1;
+}
+
+message CStreamingServerConfig {
+  optional bool change_desktop_resolution = 1;
+  optional bool dynamically_adjust_resolution_OBSOLETE = 2 [json_name = "dynamicallyAdjustResolutionOBSOLETE"];
+  optional bool enable_capture_nvfbc = 3;
+  optional bool enable_hardware_encoding_nvidia_OBSOLETE = 4 [json_name = "enableHardwareEncodingNvidiaOBSOLETE"];
+  optional bool enable_hardware_encoding_amd_OBSOLETE = 5 [json_name = "enableHardwareEncodingAmdOBSOLETE"];
+  optional bool enable_hardware_encoding_intel_OBSOLETE = 6 [json_name = "enableHardwareEncodingIntelOBSOLETE"];
+  optional int32 software_encoding_threads = 7;
+  optional bool enable_traffic_priority = 8;
+  optional EStreamHostPlayAudioPreference host_play_audio = 9;
+  optional bool enable_hardware_encoding = 10;
+}
+
+message CUserAccount_CancelLicenseForApp_Request {
+  optional uint32 appid = 1;
+}
+
+message CUserAccount_CancelLicenseForApp_Response {
+}
+
+message CUserAccount_CreateFriendInviteToken_Request {
+  optional uint32 invite_limit = 1;
+  optional uint32 invite_duration = 2;
+  optional string invite_note = 3;
+}
+
+message CUserAccount_CreateFriendInviteToken_Response {
+  optional string invite_token = 1;
+  optional uint64 invite_limit = 2;
+  optional uint64 invite_duration = 3;
+  optional fixed32 time_created = 4;
+  optional bool valid = 5;
+}
+
+message CUserAccount_GetAccountLinkStatus_Request {
+}
+
+message CUserAccount_GetAccountLinkStatus_Response {
+  optional uint32 pwid = 1;
+  optional uint32 identity_verification = 2;
+  optional bool performed_age_verification = 3;
+}
+
+message CUserAccount_GetAvailableValveDiscountPromotions_Request {
+  optional string country_code = 1;
+}
+
+message CUserAccount_GetAvailableValveDiscountPromotions_Response {
+  repeated CUserAccount_GetAvailableValveDiscountPromotions_Response_ValveDiscountPromotionDetails promotions = 1;
+}
+
+message CUserAccount_GetAvailableValveDiscountPromotions_Response_ValveDiscountPromotionDetails {
+  optional uint32 promotionid = 1;
+  optional string promotion_description = 2;
+  optional int64 minimum_cart_amount = 3;
+  optional int64 minimum_cart_amount_for_display = 4;
+  optional int64 discount_amount = 5;
+  optional int32 currency_code = 6;
+  optional int32 available_use_count = 7;
+  optional int32 promotional_discount_type = 8;
+  optional int32 loyalty_reward_id = 9;
+  optional string localized_name_token = 10;
+  optional int32 max_use_count = 11;
+}
+
+message CUserAccount_GetClientWalletDetails_Request {
+  optional bool include_balance_in_usd = 1;
+  optional int32 wallet_region = 2;
+  optional bool include_formatted_balance = 3;
+}
+
+message CUserAccount_GetFriendInviteTokens_Request {
+}
+
+message CUserAccount_GetFriendInviteTokens_Response {
+  repeated CUserAccount_CreateFriendInviteToken_Response tokens = 1;
+}
+
+message CUserAccount_GetUserCountry_Request {
+  optional fixed64 steamid = 1;
+}
+
+message CUserAccount_GetUserCountry_Response {
+  optional string country = 1;
+}
+
+message CUserAccount_GetWalletDetails_Response {
+  optional bool has_wallet = 1;
+  optional string user_country_code = 2;
+  optional string wallet_country_code = 3;
+  optional string wallet_state = 4;
+  optional int64 balance = 5;
+  optional int64 delayed_balance = 6;
+  optional int32 currency_code = 7;
+  optional uint32 time_most_recent_txn = 8;
+  optional uint64 most_recent_txnid = 9;
+  optional int64 balance_in_usd = 10;
+  optional int64 delayed_balance_in_usd = 11;
+  optional bool has_wallet_in_other_regions = 12;
+  repeated int32 other_regions = 13;
+  optional string formatted_balance = 14;
+  optional string formatted_delayed_balance = 15;
+  optional int32 delayed_balance_available_min_time = 16;
+  optional int32 delayed_balance_available_max_time = 17;
+  optional int32 delayed_balance_newest_source = 18;
+}
+
+message CUserAccount_RedeemFriendInviteToken_Request {
+  optional fixed64 steamid = 1;
+  optional string invite_token = 2;
+}
+
+message CUserAccount_RedeemFriendInviteToken_Response {
+}
+
+message CUserAccount_RegisterCompatTool_Request {
+  optional uint32 compat_tool = 1;
+}
+
+message CUserAccount_RegisterCompatTool_Response {
+}
+
+message CUserAccount_RevokeFriendInviteToken_Request {
+  optional string invite_token = 1;
+}
+
+message CUserAccount_RevokeFriendInviteToken_Response {
+}
+
+message CUserAccount_ViewFriendInviteToken_Request {
+  optional fixed64 steamid = 1;
+  optional string invite_token = 2;
+}
+
+message CUserAccount_ViewFriendInviteToken_Response {
+  optional bool valid = 1;
+  optional uint64 steamid = 2;
+  optional uint64 invite_duration = 3;
+}
+
+message ChunkBodyCache {
+  optional uint64 message_number = 1;
+}
+
+message ChunkInfoCache {
+  optional uint64 message_number = 1;
+  optional uint64 begin_time = 2;
+  optional uint64 end_time = 3;
+  optional uint64 raw_size = 4;
+}
+
+message ColdStartupSequence {
+  optional string terminal_state = 1;
+  map<string, int64> steps = 2;
+  map<string, string> metadata = 3;
+  optional string connection_type = 4;
+  optional string initial_application_state = 5;
+  optional string terminal_application_state = 6;
+  optional string view_load_sequence_id = 7;
+  optional int32 device_year_class = 8;
+  map<string, int64> subdurations = 9;
+}
+
+message Collection {
+  optional string collection_id = 1;
+  optional string collection_name = 2;
+  repeated Image preview = 3;
+  optional string description_content = 4;
+}
+
+message CollectionStatistics {
+  optional uint64 minChildren = 1;
+  optional uint64 maxChildren = 2;
+  optional uint64 totalChildren = 3;
+}
+
+message Color4Shader {
+  required uint32 color = 1;
+}
+
+message Color4f {
+  required float r = 1;
+  required float g = 2;
+  required float b = 3;
+  required float a = 4;
+}
+
+message ColorFilterMatrix {
+  required float val1 = 1;
+  required float val2 = 2;
+  required float val3 = 3;
+  required float val4 = 4;
+  required float val5 = 5;
+  required float val6 = 6;
+  required float val7 = 7;
+  required float val8 = 8;
+  required float val9 = 9;
+  required float val10 = 10;
+  required float val11 = 11;
+  required float val12 = 12;
+  required float val13 = 13;
+  required float val14 = 14;
+  required float val15 = 15;
+  required float val16 = 16;
+  required float val17 = 17;
+  required float val18 = 18;
+  required float val19 = 19;
+  required float val20 = 20;
+}
+
+message ColorMatrixFilterRowMajor255 {
+  required ColorFilterMatrix color_filter_matrix = 1;
+}
+
+message ColorShader {
+  required uint32 color = 1;
+}
+
+message ColorTable {
+  required float val1 = 1;
+  required float val2 = 2;
+  required float val3 = 3;
+  required float val4 = 4;
+  required float val5 = 5;
+  required float val6 = 6;
+  required float val7 = 7;
+  required float val8 = 8;
+  required float val9 = 9;
+  required float val10 = 10;
+  required float val11 = 11;
+  required float val12 = 12;
+  required float val13 = 13;
+  required float val14 = 14;
+  required float val15 = 15;
+  required float val16 = 16;
+  required float val17 = 17;
+  required float val18 = 18;
+  required float val19 = 19;
+  required float val20 = 20;
+  required float val21 = 21;
+  required float val22 = 22;
+  required float val23 = 23;
+  required float val24 = 24;
+  required float val25 = 25;
+  required float val26 = 26;
+  required float val27 = 27;
+  required float val28 = 28;
+  required float val29 = 29;
+  required float val30 = 30;
+  required float val31 = 31;
+  required float val32 = 32;
+  required float val33 = 33;
+  required float val34 = 34;
+  required float val35 = 35;
+  required float val36 = 36;
+  required float val37 = 37;
+  required float val38 = 38;
+  required float val39 = 39;
+  required float val40 = 40;
+  required float val41 = 41;
+  required float val42 = 42;
+  required float val43 = 43;
+  required float val44 = 44;
+  required float val45 = 45;
+  required float val46 = 46;
+  required float val47 = 47;
+  required float val48 = 48;
+  required float val49 = 49;
+  required float val50 = 50;
+  required float val51 = 51;
+  required float val52 = 52;
+  required float val53 = 53;
+  required float val54 = 54;
+  required float val55 = 55;
+  required float val56 = 56;
+  required float val57 = 57;
+  required float val58 = 58;
+  required float val59 = 59;
+  required float val60 = 60;
+  required float val61 = 61;
+  required float val62 = 62;
+  required float val63 = 63;
+  required float val64 = 64;
+}
+
+message ColumnStatistics {
+  optional uint64 numberOfValues = 1;
+  optional IntegerStatistics intStatistics = 2;
+  optional DoubleStatistics doubleStatistics = 3;
+  optional StringStatistics stringStatistics = 4;
+  optional BucketStatistics bucketStatistics = 5;
+  optional DecimalStatistics decimalStatistics = 6;
+  optional DateStatistics dateStatistics = 7;
+  optional BinaryStatistics binaryStatistics = 8;
+  optional TimestampStatistics timestampStatistics = 9;
+  optional bool hasNull = 10;
+  optional uint64 bytesOnDisk = 11;
+  optional CollectionStatistics collectionStatistics = 12;
+}
+
+message ConflictJsonName {
+  optional int32 value = 1 [json_name = "old_value"];
+  optional int32 new_value = 2 [json_name = "value"];
+}
+
+message Const {
+  oneof value {
+    int32 int32 = 1;
+    bool boolean = 2;
+    uint32 uint = 3;
+    float float_const = 4;
+    double double_const = 5;
+    Vec2 vec2 = 6;
+    Vec3 vec3 = 7;
+    Vec4 vec4 = 8;
+    Bvec2 bvec2 = 9;
+    Bvec3 bvec3 = 10;
+    Bvec4 bvec4 = 11;
+    Ivec2 ivec2 = 12;
+    Ivec3 ivec3 = 13;
+    Ivec4 ivec4 = 14;
+    Uvec2 uvec2 = 15;
+    Uvec3 uvec3 = 16;
+    Uvec4 uvec4 = 17;
+    Mat2 mat2 = 18;
+    Mat3 mat3 = 19;
+    Mat4 mat4 = 20;
+    Mat2 mat2x2 = 21;
+    Mat2x3 mat2x3 = 22;
+    Mat2x4 mat2x4 = 23;
+    Mat3x2 mat3x2 = 24;
+    Mat3 mat3x3 = 25;
+    Mat3x4 mat3x4 = 26;
+    Mat4x2 mat4x2 = 27;
+    Mat4x3 mat4x3 = 28;
+    Mat4 mat4x4 = 29;
+  }
+}
+
+message ContainsBulkCommand {
+  repeated string keys = 1;
+  optional int64 requestId = 2;
+  optional int32 MethodOverload = 3;
+}
+
+message ContentRating {
+  optional string country = 1;
+  repeated string tag = 2;
+}
+
+message Context {
+  optional string uri = 1;
+  optional int64 lastPlayedTime = 2;
+}
+
+message ContextTrack {
+  optional string uri = 1;
+  optional string uid = 2;
+  optional bytes gid = 3;
+  map<string, string> metadata = 4;
+}
+
+message Copyright {
+  enum Type {
+    P = 0;
+    C = 1;
+  }
+  optional Type type = 1;
+  optional string text = 2;
+}
+
+message Criterion {
+  optional string field = 1;
+  optional ComparisonOperator comparison_operator = 2;
+  optional float value = 3;
+  optional string vehicle_config = 4;
+}
+
+message CustomStatistic {
+  reserved 6;
+  optional string name = 1;
+  oneof val {
+    double num = 2;
+    string str = 3;
+    Histogram histogram = 4;
+    RankHistogram rank_histogram = 5;
+  }
+}
+
+message CycleBar {
+  optional CycleBar a_bar = 1;
+  optional CycleBaz a_baz = 2;
+  optional CycleFoo a_foo = 3;
+}
+
+message CycleBaz {
+  optional CycleBaz a_baz = 1;
+  optional CycleFoo a_foo = 2;
+  optional CycleBar a_bar = 3;
+}
+
+message CycleFoo {
+  optional CycleFoo a_foo = 1;
+  optional CycleBar a_bar = 2;
+  optional CycleBaz a_baz = 3;
+}
+
+message DataCollectionTable {
+  map<string, Scenario> scenario = 1;
+  required uint32 frame_threshold = 2;
+  required uint32 total_frames = 3;
+}
+
+message Date {
+  optional sint32 year = 1;
+  optional sint32 month = 2;
+  optional sint32 day = 3;
+  optional sint32 hour = 4;
+  optional sint32 minute = 5;
+}
+
+message DateStatistics {
+  optional sint32 minimum = 1;
+  optional sint32 maximum = 2;
+}
+
+message DecimalStatistics {
+  optional string minimum = 1;
+  optional string maximum = 2;
+  optional string sum = 3;
+}
+
+message DefaultGoogleRsaPublicKeySet {
+  optional GoogleRsaPublicKey default_ca_encryption_key = 1;
+  optional GoogleRsaPublicKey default_va_signing_key = 2;
+  optional GoogleRsaPublicKey default_va_encryption_key = 3;
+}
+
+message DeprecatedProto {
+  optional string foo = 1 [deprecated = true];
+}
+
+message DetectionOptions {
+  optional string display_names_locale = 1;
+  optional int32 max_results = 2;
+  optional float score_threshold = 3;
+  repeated string class_name_allowlist = 4;
+  repeated string class_name_denylist = 5;
+}
+
+message DeviceIdentifier {
+  optional string serial_number = 3;
+  optional string brand = 4;
+  optional string product = 5;
+  optional string device = 6;
+  optional string manufacturer = 7;
+  optional string model = 8;
+  repeated SimIdentifier sim_cards = 9;
+  oneof hardware_id {
+    string imei = 1;
+    string meid = 2;
+  }
+  oneof hardware_id2 {
+    string imei2 = 10;
+    string meid2 = 11;
+  }
+}
+
+message DeviceOption {
+  optional int32 device_type = 1;
+  optional int32 device_id = 2;
+  optional bool is_pipe = 3;
+}
+
+message DeviceTrustSignals {
+  optional string device_id = 1;
+  optional string obfuscated_customer_id = 2;
+  optional string serial_number = 3;
+  optional string display_name = 4;
+  optional string os = 5;
+  optional string device_manufacturer = 6;
+  optional string device_model = 7;
+  optional string os_version = 8;
+  repeated string imei = 9;
+  repeated string meid = 10;
+  optional string tpm_hash = 11;
+  optional bool is_disk_encrypted = 12;
+  optional bool allow_screen_lock = 13;
+  optional bool is_protected_by_password = 14;
+  optional bool is_jailbroken = 15;
+  optional string enrollment_domain = 16;
+  optional string browser_version = 17;
+  optional int32 safe_browsing_protection_level = 18;
+  optional bool site_isolation_enabled = 19;
+  optional bool third_party_blocking_enabled = 20;
+  optional bool remote_desktop_available = 21;
+  optional string signed_in_profile_name = 22;
+  optional bool chrome_cleanup_enabled = 23;
+  optional int32 password_protection_warning_trigger = 24;
+  optional string dns_address = 25;
+  optional bool built_in_dns_client_enabled = 26;
+  optional bool firewall_on = 27;
+  optional string windows_domain = 28;
+}
+
+message Disc {
+  optional sint32 number = 1;
+  optional string name = 2;
+  repeated Track track = 3;
+}
+
+message DomainWebFeedId {
+  oneof id_oneof {
+    string web_web_feed_id = 2;
+    string mid = 3;
+    string web_feed_name = 4;
+  }
+}
+
+message DoubleStatistics {
+  optional double minimum = 1;
+  optional double maximum = 2;
+  optional double sum = 3;
+}
+
+message Download {
+  optional bytes file_id = 1;
+  optional bytes playback_id = 2;
+  optional int64 bytes_from_ap = 3;
+  optional int64 waste_from_ap = 4;
+  optional int64 reqs_from_ap = 5;
+  optional int64 error_from_ap = 6;
+  optional int64 bytes_from_cdn = 7;
+  optional int64 waste_from_cdn = 8;
+  optional int64 bytes_from_cache = 9;
+  optional int64 content_size = 10;
+  optional string content_type = 11;
+  optional int64 ap_initial_latency = 12;
+  optional int64 ap_max_latency = 13;
+  optional int64 ap_min_latency = 14;
+  optional double ap_avg_latency = 15;
+  optional int64 ap_median_latency = 16;
+  optional double ap_avg_bw = 17;
+  optional int64 cdn_initial_latency = 18;
+  optional int64 cdn_max_latency = 19;
+  optional int64 cdn_min_latency = 20;
+  optional double cdn_avg_latency = 21;
+  optional int64 cdn_median_latency = 22;
+  optional int64 cdn_64k_initial_latency = 23;
+  optional int64 cdn_64k_max_latency = 24;
+  optional int64 cdn_64k_min_latency = 25;
+  optional double cdn_64k_avg_latency = 26;
+  optional int64 cdn_64k_median_latency = 27;
+  optional double cdn_avg_bw = 28;
+  optional double cdn_initial_bw_estimate = 29;
+  optional string cdn_uri_scheme = 30;
+  optional string cdn_domain = 31;
+  optional string cdn_socket_reuse = 32;
+  optional int64 num_cache_error = 33;
+  optional int64 bytes_from_carrier = 34;
+  optional int64 bytes_from_unknown = 35;
+  optional int64 bytes_from_wifi = 36;
+  optional int64 bytes_from_ethernet = 37;
+  optional string request_type = 38;
+  optional int64 total_time = 39;
+  optional int64 bitrate = 40;
+  optional int64 reqs_from_cdn = 41;
+  optional int64 error_from_cdn = 42;
+  optional string file_origin = 43;
+  optional string initial_disk_state = 44;
+  optional bool locked = 45;
+}
+
+message EmptyMessage {
+}
+
+message EmptyMsg {
+}
+
+message EmptyShader {
+}
+
+message ErrorInfo {
+  required int32 code = 1;
+  optional string message = 2;
+  optional string type = 3;
+  optional Extension extension = 4;
+}
+
+message EventIdMessage {
+  required int64 time_usec = 1;
+}
+
+message Extension {
+  required int32 id = 1;
+  required bytes data = 2;
+}
+
+message ExtensionMessage1 {
+  optional int32 a = 1;
+  optional string b = 2;
+  optional ExtensionMessage2 c = 3;
+}
+
+message ExtensionMessage2 {
+  repeated int32 ints = 5;
+}
+
+message ExternalId {
+  optional string type = 1;
+  optional string id = 2;
+}
+
+message F {
+  oneof action {
+    G g = 1;
+    string s = 2;
+  }
+}
+
+message Factory1MethodRequest {
+  optional string argument = 1;
+}
+
+message Feature {
+  optional string name = 1;
+  repeated Range range = 2;
+}
+
+message FingerprintHmacRipemdResponse {
+  required bytes hmac = 10;
+}
+
+message FlagValue {
+  message ConstrainedValue {
+    optional string app_id = 1;
+    optional string min_version = 2;
+    optional bool apply_even_if_cronet_telemetry_disabled = 8;
+    oneof value {
+      bool bool_value = 3;
+      int64 int_value = 4;
+      float float_value = 5;
+      string string_value = 6;
+      bytes bytes_value = 7;
+    }
+  }
+  repeated ConstrainedValue constrained_values = 8;
+}
+
+message Flags {
+  map<string, FlagValue> flags = 1;
+}
+
+message FloatEmbedding {
+  repeated float values = 1 [packed = true];
+}
+
+message FloatList {
+  repeated float float_value = 1;
+}
+
+message FloatingPoint {
+  required double f = 1;
+  optional bool exact = 2;
+}
+
+message Foo {
+  optional Foo a_foo = 1;
+  optional Bar a_bar = 2;
+  optional Baz a_baz = 3;
+}
+
+message ForeignMessage {
+  optional int32 c = 1;
+  repeated int32 d = 2;
+}
+
+message FormattedString {
+  enum ColorType {
+    COLOR_UNKNOWN = 0;
+    COLOR_CANVAS = 1;
+    COLOR_SURFACE = 2;
+    COLOR_PRIMARY = 3;
+    COLOR_TERTIARY = 4;
+    COLOR_ON_TERTIARY = 5;
+    COLOR_ON_SURFACE_LINK_VISITED = 6;
+    COLOR_ON_SURFACE_DEFAULT = 7;
+    COLOR_ON_SURFACE_POSITIVE = 8;
+    COLOR_ON_SURFACE_NEGATIVE = 9;
+    COLOR_ON_SURFACE_EMPHASIS = 10;
+    COLOR_ON_SURFACE_DEEMPHASIS = 11;
+    COLOR_OUTLINE_DEFAULT = 12;
+    COLOR_SUBTITLE_TEXT = 13;
+  }
+  message FormattedStringFragment {
+    reserved 4 to 9;
+    optional uint32 start_index = 1;
+    optional string text = 2;
+    optional ColorType color = 3;
+  }
+  optional string text = 1;
+  optional string a11y_text = 3;
+  repeated FormattedStringFragment fragments = 2;
+}
+
+message FusionConfig {
+  optional uint32 max_interval_ms = 1;
+  optional bool drop_expired_data = 2;
+  optional string fusion_channel = 3;
+  repeated string input_channel = 4;
+  optional float wait_time_s = 5;
+}
+
+message G {
+  optional F f = 1;
+}
+
+message GcmDeviceInfo {
+  optional fixed64 android_device_id = 1;
+  optional bytes gcm_registration_id = 102;
+  optional bytes apn_registration_id = 202;
+  optional bool notification_enabled = 203;
+  optional string bluetooth_mac_address = 302;
+  optional bytes device_master_key_hash = 103;
+  required bytes user_public_key = 4;
+  optional string device_model = 7;
+  optional string locale = 8;
+  optional bytes key_handle = 9;
+  optional int64 counter = 12;
+  optional string device_os_version = 13;
+  optional int64 device_os_version_code = 14;
+  optional string device_os_release = 15;
+  optional string device_os_codename = 16;
+  optional string device_software_version = 17;
+  optional int64 device_software_version_code = 18;
+  optional string device_software_package = 19;
+  optional int32 device_display_diagonal_mils = 22;
+  optional int32 device_authzen_version = 24;
+  optional bytes long_device_id = 29;
+  optional string device_manufacturer = 31;
+  optional DeviceType device_type = 32;
+  optional bool using_secure_screenlock = 400;
+  optional bool auto_unlock_screenlock_supported = 401;
+  optional bool auto_unlock_screenlock_enabled = 402;
+  optional bool bluetooth_radio_supported = 403;
+  optional bool bluetooth_radio_enabled = 404;
+  optional bool mobile_data_supported = 405;
+  optional bool tethering_supported = 406;
+  optional bool ble_radio_supported = 407;
+  optional bool pixel_experience = 408;
+  optional bool arc_plus_plus = 409;
+  optional bool is_screenlock_state_flaky = 410;
+  repeated SoftwareFeature supported_software_features = 411;
+  repeated SoftwareFeature enabled_software_features = 412;
+  optional bytes enrollment_session_id = 1000;
+  optional string oauth_token = 1001;
+}
+
+message GetCollectionsResponse {
+  repeated Collection collections = 1;
+}
+
+message GetImagesInCollectionRequest {
+  reserved 4;
+  optional string collection_id = 1;
+  optional string language = 2;
+  optional string region = 3;
+}
+
+message GetUpdateTriggers {
+  repeated string notification_hint = 1;
+  optional bool client_dropped_hints = 2;
+  optional bool invalidations_out_of_sync = 3;
+  optional int64 local_modification_nudges = 4;
+  optional int64 datatype_refresh_nudges = 5;
+  optional bool server_dropped_hints = 6;
+  optional bool initial_sync_in_progress = 7;
+  optional bool sync_for_resolve_conflict_in_progress = 8;
+}
+
+message GoogleRsaPublicKey {
+  optional string modulus_in_hex = 1;
+  optional bytes key_id = 2;
+}
+
+message HasRequiredField {
+  required int32 required_int32 = 1;
+}
+
+message Header {
+  required SigScheme signature_scheme = 1;
+  required EncScheme encryption_scheme = 2;
+  optional bytes verification_key_id = 3;
+  optional bytes decryption_key_id = 4;
+  optional bytes iv = 5;
+  optional bytes public_metadata = 6;
+  optional uint32 associated_data_length = 7;
+}
+
+message HeaderAndBody {
+  required Header header = 1;
+  required bytes body = 2;
+}
+
+message HighContrast_Filter {
+  enum InvertStyle {
+    kNoInvert = 0;
+    kInvertBrightness = 1;
+    kInvertLightness = 2;
+  }
+  required bool grayscale = 1;
+  required InvertStyle invert_style = 2;
+  required float contrast = 3;
+}
+
+message Histogram {
+  enum HistogramType {
+    STANDARD = 0;
+    QUANTILES = 1;
+  }
+  message Bucket {
+    optional double low_value = 1;
+    optional double high_value = 2;
+    optional int64 deprecated_count = 3 [deprecated = true];
+    optional double sample_count = 4;
+  }
+  optional int64 num_nan = 1;
+  optional int64 num_undefined = 2;
+  repeated Bucket buckets = 3;
+  optional HistogramType type = 4;
+  optional string name = 5;
+}
+
+message HtmlDocument {
+  required string url = 1;
+  optional string title = 2;
+  optional HtmlElement document_element = 3;
+}
+
+message HtmlElement {
+  required string tag_name = 1;
+  optional string id = 2;
+  optional string class_name = 3;
+  repeated HtmlElement child_element = 4;
+  optional HtmlDocument frame_content_document = 5;
+}
+
+message ICCA2B0 {
+  required ICCA2B0AToB atob = 3;
+  oneof type {
+    ICCA2B0Lut8 lut8 = 1;
+    ICCA2B0Lut16 lut16 = 2;
+  }
+}
+
+message ICCA2B0AToB {
+  required InputChannels input_channels = 1;
+  required OutputChannels output_channels = 2;
+}
+
+message ICCA2B0Lut16 {
+  required ICCA2B0Lut8 lut8 = 1;
+  required uint64 in_table_seed = 4;
+  required uint64 out_table_seed = 5;
+}
+
+message ICCA2B0Lut8 {
+  required Ignored ignored_byte_4 = 1;
+  required Ignored ignored_byte_5 = 2;
+  required Ignored ignored_byte_6 = 3;
+  required Ignored ignored_byte_7 = 4;
+  required OutputChannels input_channels = 5;
+  required OutputChannels output_channels = 6;
+  required UInt8 clut_grid_points = 7;
+  required Ignored ignored_byte_11 = 8;
+  required Matrix matrix = 9;
+  required OneChannelGammas input_gammas_1 = 10;
+  required OneChannelGammas input_gammas_2 = 11;
+  required OneChannelGammas input_gammas_3 = 12;
+  required uint64 clut_bytes_seed = 13;
+  required OutputGammas output_gammas = 14;
+}
+
+message ICCColorSpace {
+  required ICCA2B0 a2b0 = 3;
+  oneof color_space {
+    ICCXYZ xyz = 1;
+    ICCGray gray = 2;
+  }
+}
+
+message ICCGray {
+}
+
+message ICCXYZ {
+}
+
+message ICloudKeychainRegistrationInfo {
+  optional bool registered = 1;
+}
+
+message IdCodePair {
+  required int64 id = 1;
+  required int64 code = 2;
+}
+
+message IdCodePart {
+  required bytes part_id = 1;
+  repeated IdCodePair id_code_list = 2;
+}
+
+message Image {
+  enum ImageType {
+    TYPE_UNKNOWN = 0;
+    TYPE_LARGE = 1;
+    TYPE_SMALL = 2;
+  }
+  reserved 3;
+  reserved 4;
+  optional string url = 1;
+  optional ImageType type = 2;
+}
+
+message ImageData {
+  repeated uint32 data = 1;
+}
+
+message ImageGroup {
+  repeated Image image = 1;
+}
+
+message ImageResource {
+  enum Purpose {
+    ANY = 1;
+    MONOCHROME = 2;
+    MASKABLE = 3;
+  }
+  message Size {
+    optional int32 width = 1;
+    optional int32 height = 2;
+  }
+  optional string src = 1;
+  repeated Size sizes = 2;
+  optional bytes type = 3;
+  repeated Purpose purpose = 4;
+}
+
+message ImageShader {
+  required TileMode tile_mode_x = 1;
+  required TileMode tile_mode_y = 2;
+  required Matrix matrix = 3;
+  required Image image = 4;
+}
+
+message IndexerProto {
+  oneof indexer {
+    AsymmetricHashingProto asymmetric_hashing = 1;
+  }
+}
+
+message IntegerStatistics {
+  optional sint64 minimum = 1;
+  optional sint64 maximum = 2;
+  optional sint64 sum = 3;
+}
+
+message Ivec2 {
+  optional int32 first = 1;
+  optional int32 second = 2;
+}
+
+message Ivec3 {
+  optional int32 first = 1;
+  optional int32 second = 2;
+  optional int32 third = 3;
+}
+
+message Ivec4 {
+  optional int32 first = 1;
+  optional int32 second = 2;
+  optional int32 third = 3;
+  optional int32 fourth = 4;
+}
+
+message KeyInfo {
+  optional VerifiedAccessFlow flow_type = 1;
+  optional string domain = 2;
+  optional bytes device_id = 3;
+  optional bytes certificate = 4;
+  optional bytes signed_public_key_and_challenge = 5;
+  optional string customer_id = 6;
+  optional bytes browser_instance_public_key = 7;
+  optional string signing_scheme = 8;
+  optional DeviceTrustSignals device_trust_signals = 9 [deprecated = true];
+  optional string device_trust_signals_json = 10;
+  optional string dm_token = 11;
+  optional string user_customer_id = 12;
+  optional string obfuscated_gaia_id = 13;
+  optional string profile_id = 14;
+}
+
+message Licensor {
+  optional bytes uuid = 1;
+}
+
+message LlamaForcedTriggerInfo {
+  repeated LlamaTriggerRuleInfo llama_trigger_rule_infos = 1;
+  optional bool intelligent_scan = 2;
+  optional string trigger_url = 3;
+}
+
+message LlamaTriggerRuleInfo {
+  optional int32 llama_trigger_rule_id = 1;
+  optional bool intelligent_scan = 2;
+}
+
+message LocalDeviceRegistrationInfo {
+  optional bytes private_key_material = 1;
+  optional bool device_registered = 2;
+  optional int32 device_registered_version = 3;
+  optional bool deprecated_last_registration_returned_local_data_obsolete = 4 [deprecated = true];
+}
+
+message LocalTrustedVault {
+  repeated LocalTrustedVaultPerUser user = 1;
+  optional int32 data_version = 2;
+}
+
+message LocalTrustedVaultDegradedRecoverabilityState {
+  reserved 1;
+  optional int64 last_refresh_time_millis_since_unix_epoch = 2;
+  optional DegradedRecoverabilityValue degraded_recoverability_value = 3;
+}
+
+message LocalTrustedVaultKey {
+  optional bytes key_material = 1;
+}
+
+message LocalTrustedVaultPerUser {
+  reserved 9;
+  optional bytes gaia_id = 1;
+  repeated LocalTrustedVaultKey vault_key = 2;
+  optional int32 last_vault_key_version = 3;
+  optional bool keys_marked_as_stale_by_consumer = 4;
+  optional LocalDeviceRegistrationInfo local_device_registration_info = 5;
+  optional ICloudKeychainRegistrationInfo icloud_keychain_registration_info = 10;
+  optional int64 last_failed_request_millis_since_unix_epoch = 6;
+  optional bool should_delete_keys_when_non_primary = 7;
+  optional LocalTrustedVaultDegradedRecoverabilityState degraded_recoverability_state = 8;
+  optional bool last_registration_returned_local_data_obsolete = 11;
+}
+
+message LockResponse {
+  optional bool locked = 1;
+  optional string lockId = 2;
+  optional int64 lockTime = 3;
+  optional int32 commandID = 4;
+  optional int64 requestId = 5;
+}
+
+message LumaColorFilter {
+}
+
+message M {
+  optional int32 a = 268435457;
+  optional int32 b = 536870911;
+}
+
+message MapEntryOptionalKeysInt64Key {
+  optional int64 key = 1;
+  optional string value = 2;
+}
+
+message MapValueMessage {
+  optional int32 foo = 1;
+}
+
+message MaskedDomainList {
+  repeated ResourceOwner resource_owners = 1;
+  repeated PublicSuffixListRule public_suffix_list_rules = 2 [deprecated = true];
+}
+
+message Mat2 {
+  optional Vec2 first = 1;
+  optional Vec2 second = 2;
+}
+
+message Mat2x3 {
+  optional Vec3 first = 1;
+  optional Vec3 second = 2;
+}
+
+message Mat2x4 {
+  optional Vec4 first = 1;
+  optional Vec4 second = 2;
+}
+
+message Mat3 {
+  optional Vec3 first = 1;
+  optional Vec3 second = 2;
+  optional Vec3 third = 3;
+}
+
+message Mat3x2 {
+  optional Vec2 first = 1;
+  optional Vec2 second = 2;
+  optional Vec3 third = 3;
+}
+
+message Mat3x4 {
+  optional Vec4 first = 1;
+  optional Vec4 second = 2;
+  optional Vec4 third = 3;
+}
+
+message Mat4 {
+  optional Vec4 first = 1;
+  optional Vec4 second = 2;
+  optional Vec4 third = 3;
+  optional Vec4 fourth = 4;
+}
+
+message Mat4x2 {
+  optional Vec2 first = 1;
+  optional Vec2 second = 2;
+  optional Vec2 third = 3;
+  optional Vec2 fourth = 4;
+}
+
+message Mat4x3 {
+  optional Vec3 first = 1;
+  optional Vec3 second = 2;
+  optional Vec3 third = 3;
+  optional Vec3 fourth = 4;
+}
+
+message Matrix {
+  required float val1 = 1;
+  required float val2 = 2;
+  required float val3 = 3;
+  required float val4 = 4;
+  required float val5 = 5;
+  required float val6 = 6;
+  required float val7 = 7;
+  required float val8 = 8;
+  required float val9 = 9;
+}
+
+message MaxTag {
+  optional string last_field = 536870911;
+}
+
+message MessageWithMap {
+  map<int32, string> name_mapping = 1;
+  map<sint64, FloatingPoint> msg_mapping = 2;
+  map<bool, bytes> byte_mapping = 3;
+  map<string, string> str_to_str = 4;
+}
+
+message ModeColorFilter {
+  required uint32 color = 1;
+  required BlendMode mode = 2;
+}
+
+message Msg2 {
+  optional string string_field = 1;
+  required int32 int_field = 2;
+  repeated fixed32 fixed_field = 3;
+}
+
+message NavigationMetadata {
+  optional SameOriginStatus same_origin_status = 1;
+  optional bool is_renderer_initiated = 2;
+  optional bool is_error_page = 3;
+}
+
+message NetDef {
+  optional string name = 1;
+  repeated OperatorDef op = 2;
+  optional string run_mode = 3;
+  repeated Argument arg = 4;
+  optional DeviceOption device_option = 5;
+  repeated ValueInfo external_input = 6;
+  repeated ValueInfo external_output = 7;
+  optional bytes model_str = 8;
+  optional int32 version = 9;
+}
+
+message NullComparator {
+}
+
+message NumberFloat {
+  required double value = 1;
+}
+
+message NumberInteger {
+  required int64 value = 1;
+}
+
+message OAuth2MintTokenConsentResult {
+  optional bool approved = 1;
+  optional bytes encrypted_approval_data = 2;
+  optional string obfuscated_id = 3;
+}
+
+message OneChannelGammas {
+  required int32 bytes_0_3 = 1;
+  required int32 bytes_4_7 = 2;
+  required int32 bytes_8_11 = 3;
+  required int32 bytes_12_15 = 4;
+  required int32 bytes_16_19 = 5;
+  required int32 bytes_20_23 = 6;
+  required int32 bytes_24_27 = 7;
+  required int32 bytes_28_31 = 8;
+  required int32 bytes_32_35 = 9;
+  required int32 bytes_36_39 = 10;
+  required int32 bytes_40_43 = 11;
+  required int32 bytes_44_47 = 12;
+  required int32 bytes_48_51 = 13;
+  required int32 bytes_52_55 = 14;
+  required int32 bytes_56_59 = 15;
+  required int32 bytes_60_63 = 16;
+  required int32 bytes_64_67 = 17;
+  required int32 bytes_68_71 = 18;
+  required int32 bytes_72_75 = 19;
+  required int32 bytes_76_79 = 20;
+  required int32 bytes_80_83 = 21;
+  required int32 bytes_84_87 = 22;
+  required int32 bytes_88_91 = 23;
+  required int32 bytes_92_95 = 24;
+  required int32 bytes_96_99 = 25;
+  required int32 bytes_100_103 = 26;
+  required int32 bytes_104_107 = 27;
+  required int32 bytes_108_111 = 28;
+  required int32 bytes_112_115 = 29;
+  required int32 bytes_116_119 = 30;
+  required int32 bytes_120_123 = 31;
+  required int32 bytes_124_127 = 32;
+  required int32 bytes_128_131 = 33;
+  required int32 bytes_132_135 = 34;
+  required int32 bytes_136_139 = 35;
+  required int32 bytes_140_143 = 36;
+  required int32 bytes_144_147 = 37;
+  required int32 bytes_148_151 = 38;
+  required int32 bytes_152_155 = 39;
+  required int32 bytes_156_159 = 40;
+  required int32 bytes_160_163 = 41;
+  required int32 bytes_164_167 = 42;
+  required int32 bytes_168_171 = 43;
+  required int32 bytes_172_175 = 44;
+  required int32 bytes_176_179 = 45;
+  required int32 bytes_180_183 = 46;
+  required int32 bytes_184_187 = 47;
+  required int32 bytes_188_191 = 48;
+  required int32 bytes_192_195 = 49;
+  required int32 bytes_196_199 = 50;
+  required int32 bytes_200_203 = 51;
+  required int32 bytes_204_207 = 52;
+  required int32 bytes_208_211 = 53;
+  required int32 bytes_212_215 = 54;
+  required int32 bytes_216_219 = 55;
+  required int32 bytes_220_223 = 56;
+  required int32 bytes_224_227 = 57;
+  required int32 bytes_228_231 = 58;
+  required int32 bytes_232_235 = 59;
+  required int32 bytes_236_239 = 60;
+  required int32 bytes_240_243 = 61;
+  required int32 bytes_244_247 = 62;
+  required int32 bytes_248_251 = 63;
+  required int32 bytes_252_255 = 64;
+}
+
+message OperatorDef {
+  required string type = 1;
+  optional string name = 2;
+  repeated string input = 3;
+  repeated string output = 4;
+  repeated Argument arg = 5;
+  optional DeviceOption device_option = 6;
+  optional string doc_string = 7;
+  optional NetDef net_def = 8;
+}
+
+message OtherMsgWithoutPackage {
+}
+
+message OutputGammas {
+  required OneChannelGammas bytes_0_255 = 1;
+  required OneChannelGammas bytes_255_511 = 2;
+  required OneChannelGammas bytes_512_768 = 3;
+}
+
+message OverdrawColorFilter {
+  required uint32 val1 = 1;
+  required uint32 val2 = 2;
+  required uint32 val3 = 3;
+  required uint32 val4 = 4;
+  required uint32 val5 = 5;
+  required uint32 val6 = 6;
+}
+
+message Packed {
+  repeated int32 int32s = 1 [packed = true];
+  repeated int64 int64s = 2 [packed = true];
+  repeated uint32 uint32s = 3 [packed = true];
+  repeated uint64 uint64s = 4 [packed = true];
+  repeated sint32 sint32s = 5 [packed = true];
+  repeated sint64 sint64s = 6 [packed = true];
+  repeated fixed32 fixed32s = 7 [packed = true];
+  repeated fixed64 fixed64s = 8 [packed = true];
+  repeated sfixed32 sfixed32s = 9 [packed = true];
+  repeated sfixed64 sfixed64s = 10 [packed = true];
+  repeated float floats = 11 [packed = true];
+  repeated double doubles = 12 [packed = true];
+  repeated bool bools = 13 [packed = true];
+  repeated Enum enums = 14 [packed = true];
+  optional int32 noise = 15;
+}
+
+message PatchDescriptor {
+  repeated float data = 1;
+}
+
+message PerlinNoiseShaderImpl {
+  enum Type {
+    kFractalNoise_Type = 0;
+    kTurbulence_Type = 1;
+    kImprovedNoise_Type = 2;
+  }
+  required Type type = 1;
+  required float base_frequency_x = 2;
+  required float base_frequency_y = 3;
+  required int32 octaves = 4;
+  required float seed = 5;
+  required int32 height = 6;
+  required int32 width = 7;
+}
+
+message PictureShader {
+  required Matrix matrix = 1;
+  required TileMode tmx = 2;
+  required TileMode tmy = 3;
+  required Rectangle rect = 4;
+}
+
+message PlatformHandle {
+}
+
+message PluginDeclareInfo {
+  required string name = 1;
+  required string type = 2;
+}
+
+message Point {
+  required float x = 1;
+  required float y = 2;
+}
+
+message PopcountRequest {
+}
+
+message PositionProto {
+  repeated float anchor_to_target = 1;
+}
+
+message ProductPrice {
+  optional string currency_code = 1;
+  optional int64 amount_micros = 2;
+}
+
+message Proto2Packed {
+  repeated int32 int32_field = 1 [packed = true];
+}
+
+message Proto2Repeated {
+  repeated int32 ints_default = 1;
+  repeated int32 ints_packed = 2 [packed = true];
+  repeated int32 ints_not_packed = 3 [packed = false];
+}
+
+message ProtoDesc {
+  optional bytes desc = 1;
+  repeated ProtoDesc dependencies = 2;
+}
+
+message PublicSuffixListRule {
+  optional string private_domain = 1;
+}
+
+message Publisher {
+  optional string publication_id = 1;
+  repeated string host = 2;
+}
+
+message RPCTInfo {
+  optional int64 trace_id = 1 [deprecated = true];
+  optional int64 parent_id = 2 [deprecated = true];
+  map<string, string> headers = 3;
+}
+
+message RandomSource {
+  required uint64 random_0 = 1;
+  required uint64 random_1 = 2;
+}
+
+message Range {
+  optional string name = 1;
+  repeated Criterion criterion = 2;
+}
+
+message RankHistogram {
+  message Bucket {
+    optional int64 low_rank = 1;
+    optional int64 high_rank = 2;
+    optional int64 deprecated_count = 3 [deprecated = true];
+    optional string label = 4;
+    optional double sample_count = 5;
+  }
+  repeated Bucket buckets = 1;
+  optional string name = 2;
+}
+
+message RecentlyPlayed {
+  repeated Context contexts = 1;
+  optional int32 offset = 2;
+  optional int32 total = 3;
+}
+
+message RecordSegmentSetting {
+  optional int32 size_segment = 1;
+  optional int32 time_segment = 2;
+}
+
+message Rectangle {
+  required float left = 1;
+  required float top = 2;
+  required float right = 3;
+  required float bottom = 4;
+}
+
+message Recursive {
+  optional Recursive rec = 1;
+  optional int32 num = 2;
+}
+
+message RegionFlowFeature {
+  enum Flags {
+    FLAG_BROKEN_TRACK = 1;
+  }
+  extensions 9;
+  extensions 12;
+  optional float x = 1;
+  optional float y = 2;
+  optional float dx = 3;
+  optional float dy = 4;
+  optional int32 track_id = 13;
+  optional float tracking_error = 5;
+  optional float irls_weight = 6;
+  optional float corner_response = 11;
+  optional PatchDescriptor feature_descriptor = 7;
+  optional PatchDescriptor feature_match_descriptor = 8;
+  optional TemporalIRLSSmoothing internal_irls = 10;
+  optional string label = 14;
+  optional int32 flags = 15;
+  optional int32 feature_id = 16;
+  optional int32 octave = 17;
+  optional BinaryFeatureDescriptor binary_feature_descriptor = 18;
+}
+
+message RegionFlowFeatureList {
+  repeated RegionFlowFeature feature = 1;
+  optional int32 frame_width = 2;
+  optional int32 frame_height = 3;
+  optional bool unstable = 4;
+  optional int32 distance_from_border = 5;
+  optional float blur_score = 6;
+  optional bool long_tracks = 7;
+  optional float frac_long_features_rejected = 8;
+  optional float visual_consistency = 9;
+  optional int64 timestamp_usec = 10;
+  optional int32 match_frame = 11;
+  optional bool is_duplicated = 12;
+  repeated int32 actively_discarded_tracked_ids = 13;
+}
+
+message RemoveTopicCommand {
+  optional string topicName = 1;
+  optional int64 requestId = 2;
+  optional bool forcefully = 3;
+  optional int64 clientLastViewId = 6;
+  optional string version = 7;
+  optional int32 commandVersion = 8;
+  optional string intendedRecipient = 9;
+}
+
+message RemovedResultsProto {
+  optional int32 version = 1;
+  map<string, bool> removed_ids = 2;
+}
+
+message RepeatedPackedAndMap {
+  repeated int32 rep_int32 = 201;
+  repeated int32 pack_int32 = 301 [packed = true];
+  map<int32, int32> map_int32_int32 = 401;
+}
+
+message RequestHeader {
+  optional string key = 1;
+  optional string value = 2;
+}
+
+message RequestParams {
+  optional string url = 1;
+  optional string method = 2;
+  repeated RequestHeader headers = 3;
+  optional bool fetch_error_body = 4;
+  optional bool require_safety_checks = 5;
+  optional int32 credentials_mode = 6;
+}
+
+message Resource {
+  enum Experiment {
+    EXPERIMENT_UNKNOWN = 0;
+    EXPERIMENT_EXTERNAL_REGULAR = 1;
+  }
+  reserved 2;
+  optional string domain = 1;
+  repeated Experiment experiments = 3 [packed = true];
+  optional bool exclude_default_group = 4;
+  repeated int64 experiment_group_ids = 5 [deprecated = true];
+}
+
+message ResourceMetadataHeader {
+  reserved 3;
+  optional int32 version = 1;
+  optional int64 largest_changestamp = 2 [deprecated = true];
+  optional string start_page_token = 4;
+}
+
+message ResourceOwner {
+  optional string owner_name = 1;
+  repeated string owned_properties = 2;
+  repeated Resource owned_resources = 3;
+}
+
+message Restriction {
+  enum Catalogue {
+    AD = 0;
+    SUBSCRIPTION = 1;
+    CATALOGUE_ALL = 2;
+    SHUFFLE = 3;
+    COMMERCIAL = 4;
+  }
+  enum Type {
+    STREAMING = 0;
+  }
+  repeated Catalogue catalogue = 1;
+  optional Type type = 4;
+  repeated string catalogue_str = 5;
+  oneof country_restriction {
+    string countries_allowed = 2;
+    string countries_forbidden = 3;
+  }
+}
+
+message ResumePoint {
+  required bool is_fully_played = 1;
+  required int64 position = 2;
+  required int64 timestamp = 3;
+}
+
+message ResumePointsRules {
+  map<string, ResumePoint> resume_points = 1;
+}
+
+message RowIndexEntry {
+  repeated uint64 positions = 1 [packed = true];
+  optional ColumnStatistics statistics = 2;
+}
+
+message SRGBGammaColorFilter {
+  enum Direction {
+    kLinearToSRGB = 0;
+    kSRGBToLinear = 1;
+  }
+  required Direction direction = 1;
+}
+
+message SalePeriod {
+  repeated Restriction restriction = 1;
+  optional Date start = 2;
+  optional Date end = 3;
+}
+
+message SandboxedFileData {
+  required bytes virtual_path = 1;
+  optional int64 bucket_id = 2;
+}
+
+message Scenario {
+  repeated Feature feature = 1;
+}
+
+message Self {
+  optional int32 for = 1;
+  optional Self self = 2;
+  optional bool true = 3;
+  optional string false = 4;
+  repeated int32 match = 5;
+  optional bool clear = 6;
+}
+
+message ServiceResponse {
+  repeated uint32 order = 1;
+}
+
+message ShellExecRequest {
+  required string command = 1;
+  optional bool await_response = 2;
+}
+
+message ShellExecResponse {
+  optional int32 exit_code = 1;
+  optional string stdout = 2;
+  optional string stderr = 3;
+}
+
+message ShoppingPersistedTabDataProto {
+  optional int64 price_micros = 1;
+  optional int64 previous_price_micros = 2;
+  optional string price_currency_code = 3;
+  optional int64 last_updated_ms = 4;
+  optional int64 last_price_change_time_ms = 5;
+  optional string main_offer_id = 6;
+  optional string serialized_gurl = 7;
+  optional bool is_current_price_drop_seen = 8 [deprecated = true];
+  optional string product_title = 9;
+  optional string product_image_url = 10;
+}
+
+message ShoppingSpecifics {
+  optional string title = 1;
+  optional string image_url = 2;
+  optional ProductPrice current_price = 3;
+  optional uint64 product_cluster_id = 4;
+  optional bool is_price_tracked = 5 [deprecated = true];
+  optional fixed64 offer_id = 6;
+  optional string country_code = 7;
+  optional string locale = 11;
+  optional ProductPrice previous_price = 8;
+  optional int64 last_subscription_change_time = 9;
+  optional bool bookmark_created_by_price_tracking = 10;
+}
+
+message ShowOfflineState {
+  optional string offline_state = 1;
+  optional uint32 sync_progress = 2;
+}
+
+message SimIdentifier {
+  optional string imsi = 1;
+  optional string spn = 2;
+  optional string gid1 = 3;
+}
+
+message SingleIndex {
+  optional SectionType type = 1;
+  optional uint64 position = 2;
+  oneof cache {
+    TopicCache topic_cache = 31;
+    ChunkInfoCache chunk_info_cache = 32;
+    ChunkBodyCache chunk_body_cache = 33;
+  }
+}
+
+message SmartRecordTrigger {
+  optional RecordSegmentSetting segment_setting = 1;
+  repeated Trigger triggers = 2;
+  optional double max_backward_time = 3;
+  optional double min_restore_chunk = 4;
+  optional string trigger_log_file_path = 5;
+  optional int32 reused_record_num = 6;
+}
+
+message Source {
+  reserved 5;
+  reserved 9;
+  reserved 4;
+  reserved 7;
+  reserved "deprecated_url_origin", "deprecated_url_scheme";
+  optional int64 id = 1;
+  optional SourceType type = 16;
+  optional int64 tab_id = 10;
+  optional int64 previous_source_id = 11;
+  optional int64 previous_same_document_source_id = 14;
+  optional int64 opener_source_id = 12;
+  repeated UrlInfo urls = 8;
+  repeated UrlInfo resolved_urls = 15;
+  optional bool is_same_document_navigation = 13;
+  optional NavigationMetadata navigation_metadata = 17;
+  optional string deprecated_url = 2 [deprecated = true];
+  optional string deprecated_initial_url = 6 [deprecated = true];
+  optional AndroidActivityType android_activity_type = 18;
+  optional int64 navigation_time_msec = 3;
+}
+
+message StatusPB {
+  required int32 status_code = 1;
+  repeated string error_msgs = 2;
+}
+
+message StringList {
+  repeated bytes string_value = 1;
+}
+
+message StringStatistics {
+  optional string minimum = 1;
+  optional string maximum = 2;
+  optional sint64 sum = 3;
+  optional string lowerBound = 4;
+  optional string upperBound = 5;
+}
+
+message StringValue {
+  required string value = 1;
+}
+
+message Suspension {
+  optional string fqdn = 1;
+}
+
+message TAllocationAttributes {
+  optional int64 waiting_for_resources_on_node_timeout = 1;
+  optional string cuda_toolkit_version = 2;
+  required bool allow_idle_cpu_policy = 3;
+  required int64 port_count = 4;
+  required TDiskRequest disk_request = 5;
+  optional bool enable_multiple_jobs = 6;
+  optional bool allocate_job_proxy_rpc_server_port = 7;
+}
+
+message TBloomFilter {
+  required int32 version = 1;
+  required bytes bitmap = 2;
+  required int32 hash_count = 3;
+}
+
+message TChannelPurpose {
+  enum EPurpose {
+    SysLog = 1;
+    Log = 2;
+    Data = 3;
+    External = 4;
+  }
+  optional EPurpose Purpose = 1;
+  optional uint32 Channel = 2;
+}
+
+message TCountQueuesResponse {
+  optional TError Error = 1;
+  optional string RequestId = 2;
+  optional uint64 Count = 3;
+}
+
+message TDiskRequest {
+  optional int64 disk_space = 1;
+  optional int64 inode_count = 2;
+  optional int32 medium_index = 3;
+  optional TNbdDisk nbd_disk = 4;
+}
+
+message TDriveModel {
+  enum EModelSource {
+    SourceClear = 0;
+    SourceGenericHardcode = 1;
+    SourceMatchingIdHardcode = 2;
+    SourceLocalMeasure = 3;
+    SourceConfigForMatchingId = 4;
+  }
+  optional uint64 SeekTimeNsec = 10;
+  optional uint64 BulkReadBlockSizeBytes = 30;
+  optional uint64 BulkWriteBlockSizeBytes = 40;
+  optional uint64 TrimSpeedBps = 50;
+  optional uint64 TotalChunksCount = 60;
+  optional uint64 SpeedBpsRead = 70;
+  optional uint64 SpeedBpsWrite = 80;
+  optional uint64 SpeedBpsMinRead = 90;
+  optional uint64 SpeedBpsMinWrite = 100;
+  optional uint64 SpeedBpsMaxRead = 110;
+  optional uint64 SpeedBpsMaxWrite = 120;
+  optional uint64 OptimalQueueDepthRead = 130;
+  optional uint64 OptimalQueueDepthWrite = 140;
+  optional uint64 GlueingDeadlineRead = 150;
+  optional uint64 GlueingDeadlineWrite = 160;
+  optional EModelSource ModelSource = 1010;
+  optional string SourceModelNumber = 1020;
+  optional string SourceFirmwareRevision = 1030;
+  optional string SourceSerialNumber = 1040;
+  optional bool IsSourceWriteCacheEnabled = 1050;
+  optional bool IsSourceSharedWithOs = 1060;
+  optional bool IsSourceSolidState = 1070;
+}
+
+message TDriveModelList {
+  repeated TDriveModel DriveModel = 10;
+}
+
+message TError {
+  message TDebug {
+    optional uint32 TransactionStatusCode = 1;
+    optional bytes MiniKQLErrors = 2;
+    optional bytes DataShardErrors = 3;
+  }
+  optional uint32 Status = 1;
+  optional string Message = 2;
+  optional string ErrorCode = 4;
+  optional TDebug Debug = 3;
+}
+
+message TExtension {
+  required int32 tag = 1;
+  required bytes data = 2;
+}
+
+message TLogoBlobID {
+  optional fixed64 RawX1 = 1;
+  optional fixed64 RawX2 = 2;
+  optional fixed64 RawX3 = 3;
+}
+
+message TMemoryStats {
+  reserved 10;
+  reserved 11;
+  reserved 12;
+  optional uint64 AnonRss = 1;
+  optional uint64 CGroupLimit = 2;
+  optional uint64 MemTotal = 3;
+  optional uint64 MemAvailable = 4;
+  optional uint64 AllocatedMemory = 5;
+  optional uint64 AllocatorCachesMemory = 6;
+  optional uint64 HardLimit = 7;
+  optional uint64 SoftLimit = 8;
+  optional uint64 TargetUtilization = 9;
+  optional uint64 ExternalConsumption = 13;
+  optional uint64 SharedCacheConsumption = 14;
+  optional uint64 SharedCacheLimit = 15;
+  optional uint64 MemTableConsumption = 16;
+  optional uint64 MemTableLimit = 17;
+  optional uint64 QueryExecutionConsumption = 18;
+  optional uint64 QueryExecutionLimit = 19;
+  optional uint64 CompactionConsumption = 22;
+  optional uint64 CompactionLimit = 23;
+}
+
+message TMessageWithPayload {
+  optional string Meta = 1;
+  repeated uint32 PayloadId = 2;
+  repeated bytes SomeData = 3;
+}
+
+message TNamedSimpleMessage {
+  required int32 X = 1;
+  required bytes Name = 2;
+}
+
+message TNbdDisk {
+  optional int64 data_node_rpc_timeout = 1;
+  optional string data_node_address = 2;
+  optional int64 master_rpc_timeout = 3;
+  optional int32 min_data_node_count = 4;
+  optional int32 max_data_node_count = 5;
+  optional int64 data_node_nbd_service_rpc_timeout = 6;
+  optional int64 data_node_nbd_service_make_timeout = 7;
+}
+
+message TNetData {
+  repeated TSubnet Subnets = 1;
+}
+
+message TOlapProgram {
+  reserved 4;
+  optional bytes Program = 1;
+  optional bytes ParametersSchema = 2;
+  optional bytes Parameters = 3;
+}
+
+message TOperationConfig {
+  optional string SpecPatch = 1;
+}
+
+message TPathLeaf {
+  optional string Text = 1;
+  optional uint64 SetAt = 2;
+  optional TPathLeaf PreviousValue = 3;
+  optional EColor Color = 4;
+}
+
+message TPathNode {
+  optional TRaw Raw = 1;
+  repeated TPathNode Children = 2;
+  optional TPathLeaf Leaf = 3;
+}
+
+message TRaw {
+  optional string Text = 1;
+  optional uint64 Data = 2;
+}
+
+message TReqTestCall {
+  required int32 a = 1;
+}
+
+message TReqTestFailedCall {
+}
+
+message TRspExecutorPrepared {
+}
+
+message TRspTestCall {
+  required int32 b = 1;
+}
+
+message TRspTestFailedCall {
+}
+
+message TRspThrottle {
+}
+
+message TSerializedSignal {
+  optional uint32 Type = 1;
+  optional string Signal = 2;
+}
+
+message TSharedCacheConfig {
+  reserved 5;
+  reserved 7;
+  optional uint64 MemoryLimit = 1;
+  optional uint64 ScanQueueInFlyLimit = 2;
+  optional uint64 AsyncQueueInFlyLimit = 3;
+  optional uint32 ActivePagesReservationPercent = 4;
+  optional TReplacementPolicy ReplacementPolicy = 6;
+}
+
+message TStorageRoom {
+  optional uint32 RoomId = 1;
+  repeated TChannelPurpose Explanation = 2 [deprecated = true];
+  repeated TChannelPurpose Channels = 3;
+}
+
+message TSubnet {
+  optional string Mask = 1;
+  optional string Label = 2;
+}
+
+message TTestMessage {
+  optional int32 int32_field = 1;
+  optional string string_field = 2;
+}
+
+message TTraceID {
+  optional fixed64 CreationTime = 1;
+  optional fixed64 RandomID = 2;
+}
+
+message TTraceSignal {
+  optional uint32 Type = 1;
+  optional TTraceID SelfID = 2;
+  optional TTraceID ParentID = 3;
+  optional TTraceID RootID = 4;
+  repeated TSerializedSignal Signals = 5;
+}
+
+message TVersionedReadOptions {
+  required int32 read_mode = 1;
+}
+
+message TYtPipelineConfig {
+  required string Cluster = 1;
+  required string WorkingDir = 2;
+  optional string Pool = 3;
+  optional string TransactionId = 4;
+  map<string, TOperationConfig> OperatinonConfig = 6;
+  optional int32 ConcurrencyLimit = 7;
+  optional bool EnableProtoFormatForIntermediates = 8;
+  optional bool CheckNoHangingNodes = 9;
+}
+
+message Table_ColorFilter {
+  optional ColorTable table_a = 1;
+  optional ColorTable table_r = 2;
+  optional ColorTable table_g = 3;
+  optional ColorTable table_b = 4;
+}
+
+message TemporalIRLSSmoothing {
+  optional float weight_sum = 1;
+  optional float value_sum = 2;
+}
+
+message TensorParameter {
+  repeated float data = 1 [packed = true];
+  repeated int32 shape = 2;
+}
+
+message TensorShape {
+  repeated int64 dims = 1;
+}
+
+message TestConflictingSymbolNamesExtension {
+}
+
+message TestField {
+  optional int32 a = 3;
+  optional int32 b = 4;
+  optional int32 c = 1;
+  repeated int32 rc = 2;
+  optional TestField m = 5;
+}
+
+message TestMapFields {
+  map<string, string> map_string_string = 1;
+  map<string, int32> map_string_int32 = 2;
+  map<string, int64> map_string_int64 = 3;
+  map<string, bool> map_string_bool = 4;
+  map<string, double> map_string_double = 5;
+  map<string, MapValueEnum> map_string_enum = 6;
+  map<string, MapValueMessage> map_string_msg = 7;
+  map<int32, string> map_int32_string = 8;
+  map<int64, string> map_int64_string = 9;
+  map<bool, string> map_bool_string = 10;
+  optional TestMapFields test_map_fields = 11;
+  map<string, TestMapFields> map_string_testmapfields = 12;
+}
+
+message TestMessage {
+  optional int32 i32 = 1;
+  repeated int32 r_i32 = 2;
+  optional string str = 3;
+  repeated string r_str = 4;
+  optional TestMessage msg = 5;
+  repeated TestMessage r_msg = 6;
+}
+
+message TestMessage2 {
+  optional string test = 1;
+}
+
+message TestRecursion {
+  optional int32 value = 1;
+  optional TestRecursion child = 2;
+}
+
+message TestRequiredFields {
+  required EmptyMessage required_message = 1;
+  optional TestRequiredFields optional_message = 2;
+  repeated HasRequiredField repeated_message = 3;
+  map<int32, HasRequiredField> map_int32_message = 4;
+  map<int64, HasRequiredField> map_int64_message = 5;
+  map<uint32, HasRequiredField> map_uint32_message = 6;
+  map<uint64, HasRequiredField> map_uint64_message = 7;
+  map<bool, HasRequiredField> map_bool_message = 8;
+  map<string, HasRequiredField> map_string_message = 9;
+}
+
+message TestUtf8 {
+  optional string optional_string = 1;
+  repeated string repeated_string = 2;
+  map<string, string> map_string_string = 3;
+}
+
+message TestUtf8Proto2Bytes {
+  optional bytes data = 1;
+}
+
+message ThreeByFour {
+  required float val1 = 1;
+  required float val2 = 2;
+  required float val3 = 3;
+  required float val4 = 4;
+  required float val5 = 5;
+  required float val6 = 6;
+  required float val7 = 7;
+  required float val8 = 8;
+  required float val9 = 9;
+  required float val10 = 10;
+  required float val11 = 11;
+  required float val12 = 12;
+}
+
+message TimestampStatistics {
+  optional sint64 minimum = 1;
+  optional sint64 maximum = 2;
+  optional sint64 minimumUtc = 3;
+  optional sint64 maximumUtc = 4;
+  optional int32 minimumNanos = 5;
+  optional int32 maximumNanos = 6;
+}
+
+message TimingMetrics {
+  optional int64 audio_start_epoch_usec = 1;
+  optional int64 audio_start_time_usec = 2;
+  optional int64 elapsed_wall_time_usec = 3;
+  optional int64 event_end_time_usec = 4;
+}
+
+message TopTracks {
+  optional string country = 1;
+  repeated Track track = 2;
+}
+
+message TopicCache {
+  optional uint64 message_number = 1;
+  optional string name = 2;
+  optional string message_type = 3;
+  optional bytes proto_desc = 4;
+}
+
+message Track {
+  optional bytes gid = 1;
+  optional string name = 2;
+  optional Album album = 3;
+  repeated Artist artist = 4;
+  optional sint32 number = 5;
+  optional sint32 disc_number = 6;
+  optional sint32 duration = 7;
+  optional sint32 popularity = 8;
+  optional bool explicit = 9;
+  repeated ExternalId external_id = 10;
+  repeated Restriction restriction = 11;
+  repeated AudioFile file = 12;
+  repeated Track alternative = 13;
+  repeated SalePeriod sale_period = 14;
+  repeated AudioFile preview = 15;
+  repeated string tags = 16;
+  optional int64 earliest_live_timestamp = 17;
+  optional bool has_lyrics = 18;
+  repeated Availability availability = 19;
+  optional Licensor licensor = 21;
+  repeated string language_of_performance = 22;
+  optional Audio original_audio = 24;
+  repeated ContentRating content_rating = 25;
+  optional string original_title = 27;
+  optional string version_title = 28;
+  repeated ArtistWithRole artist_with_role = 32;
+  optional string canonical_uri = 36;
+  repeated Video original_video = 38;
+}
+
+message TransferFn {
+  required Named named = 1;
+  required float a = 2;
+  required float b = 3;
+  required float c = 4;
+  required float d = 5;
+  required float e = 6;
+  required float f = 7;
+  required float g = 8;
+  required ThreeByFour three_by_four = 9;
+}
+
+message Trigger {
+  optional string trigger_name = 1;
+  optional bool enabled = 2;
+  optional double backward_time = 3;
+  optional double forward_time = 4;
+  optional string description = 5;
+}
+
+message TypedUrlSpecifics {
+  reserved 3;
+  reserved 5;
+  reserved 6;
+  reserved "typed_count", "visit", "visited_count";
+  optional string url = 1;
+  optional string title = 2;
+  optional bool hidden = 4;
+  repeated int64 visits = 7 [packed = true];
+  repeated int32 visit_transitions = 8 [packed = true];
+}
+
+message UrlInfo {
+  optional string url = 1;
+  optional int32 previous_url_count = 2;
+}
+
+message UserActionEventProto {
+  optional fixed64 name_hash = 1;
+  optional int64 time_sec = 2;
+}
+
+message Uvec2 {
+  optional uint32 first = 1;
+  optional uint32 second = 2;
+}
+
+message Uvec3 {
+  optional uint32 first = 1;
+  optional uint32 second = 2;
+  optional uint32 third = 3;
+}
+
+message Uvec4 {
+  optional uint32 first = 1;
+  optional uint32 second = 2;
+  optional uint32 third = 3;
+  optional uint32 fourth = 4;
+}
+
+message ValueInfo {
+  optional string name = 1;
+  optional DataType dtype = 2;
+  optional string doc_string = 3;
+  optional int32 level = 4;
+  optional InputType input_type = 5;
+  optional string feature_name = 6;
+  optional TensorShape tensor_shape = 7;
+}
+
+message Vec2 {
+  optional float first = 1;
+  optional float second = 2;
+}
+
+message Vec3 {
+  optional float first = 1;
+  optional float second = 2;
+  optional float third = 3;
+}
+
+message Vec4 {
+  optional float first = 1;
+  optional float second = 2;
+  optional float third = 3;
+  optional float fourth = 4;
+}
+
+message Video {
+  optional bytes gid = 1;
+}
+
+message WebApkResponse {
+  reserved 3;
+  reserved 4;
+  reserved 5;
+  reserved 7;
+  reserved 9;
+  optional string package_name = 1;
+  optional string version = 2;
+  optional string token = 6;
+  optional bool relax_updates = 8;
+}
+
+message WhoAmIResponse {
+  optional string username = 1;
+  optional string auth_method = 2;
+}
+
+message XSurfaceContent {
+  optional bytes xsurface_output = 1;
+  optional int32 id = 2;
+}
+
+service EmbeddedClient {
+  rpc AuthorizeCurrentDevice(CEmbeddedClient_AuthorizeCurrentDevice_Request) returns (CEmbeddedClient_AuthorizeDevice_Response);
+}
+
+service FovasVideo {
+  rpc ClientGetOPFSettings(CFovasVideo_ClientGetOPFSettings_Request) returns (CFovasVideo_ClientGetOPFSettings_Response);
+}
+
+service MobileAuth {
+  rpc MigrateMobileSession(CMobileAuth_MigrateMobileSession_Request) returns (CMobileAuth_MigrateMobileSession_Response);
+}
+
+service MobilePerAccount {
+  rpc GetSettings(CMobilePerAccount_GetSettings_Request) returns (CMobilePerAccount_GetSettings_Response);
+  rpc SetSettings(CMobilePerAccount_SetSettings_Request) returns (CMobilePerAccount_SetSettings_Response);
+}
+
+service PartnerMeetSteam {
+  rpc EmailInvitees(CPartnerMeetSteam_EmailInvitees_Request) returns (CPartnerMeetSteam_EmailInvitees_Response);
+  rpc GetAvailability(CPartnerMeetSteam_GetAvailability_Request) returns (CPartnerMeetSteam_GetAvailability_Response);
+  rpc GetBatchPartnerEmailAndName(CPartnerMeetSteam_GetBatchPartnerEmailAndName_Request) returns (CPartnerMeetSteam_GetBatchPartnerEmailAndName_Response);
+  rpc GetRegistrations(CPartnerMeetSteam_GetRegistrations_Request) returns (CPartnerMeetSteam_GetRegistrations_Response);
+  rpc GetSaleEventOrganizers(CPartnerMeetSteam_GetSaleEventOrganizers_Request) returns (CPartnerMeetSteam_GetSaleEventOrganizers_Response);
+  rpc TestFireEmails(CParterMeetSteam_TestFireEmails_Request) returns (CParterMeetSteam_TestFireEmails_Response);
+  rpc UpdateRegistration(CPartnerMeetSteam_UpdateRegistration_Request) returns (CPartnerMeetSteam_UpdateRegistration_Response);
+}
+
+service PhysicalGoods {
+  rpc CheckInventoryAvailableByPackage(CPhysicalGoods_CheckInventoryAvailableByPackage_Request) returns (CPhysicalGoods_CheckInventoryAvailableByPackage_Response);
+}
+
+service SharedJSContext {
+  rpc GetDesiredSteamUIWindows(CSharedJSContext_GetDesiredSteamUIWindows_Request) returns (CSharedJSContext_GetDesiredSteamUIWindows_Response);
+}
+
+service ShellExecService {
+  rpc shell_exec(ShellExecRequest) returns (ShellExecResponse);
+}
+
+service TestService {
+  rpc TestCall(TReqTestCall) returns (TRspTestCall);
+  rpc TestFailedCall(TReqTestFailedCall) returns (TRspTestFailedCall);
+}
+
+service UserAccount {
+  rpc CancelLicenseForApp(CUserAccount_CancelLicenseForApp_Request) returns (CUserAccount_CancelLicenseForApp_Response);
+  rpc CreateFriendInviteToken(CUserAccount_CreateFriendInviteToken_Request) returns (CUserAccount_CreateFriendInviteToken_Response);
+  rpc GetAccountLinkStatus(CUserAccount_GetAccountLinkStatus_Request) returns (CUserAccount_GetAccountLinkStatus_Response);
+  rpc GetAvailableValveDiscountPromotions(CUserAccount_GetAvailableValveDiscountPromotions_Request) returns (CUserAccount_GetAvailableValveDiscountPromotions_Response);
+  rpc GetClientWalletDetails(CUserAccount_GetClientWalletDetails_Request) returns (CUserAccount_GetWalletDetails_Response);
+  rpc GetFriendInviteTokens(CUserAccount_GetFriendInviteTokens_Request) returns (CUserAccount_GetFriendInviteTokens_Response);
+  rpc GetUserCountry(CUserAccount_GetUserCountry_Request) returns (CUserAccount_GetUserCountry_Response);
+  rpc RedeemFriendInviteToken(CUserAccount_RedeemFriendInviteToken_Request) returns (CUserAccount_RedeemFriendInviteToken_Response);
+  rpc RegisterCompatTool(CUserAccount_RegisterCompatTool_Request) returns (CUserAccount_RegisterCompatTool_Response);
+  rpc RevokeFriendInviteToken(CUserAccount_RevokeFriendInviteToken_Request) returns (CUserAccount_RevokeFriendInviteToken_Response);
+  rpc ViewFriendInviteToken(CUserAccount_ViewFriendInviteToken_Request) returns (CUserAccount_ViewFriendInviteToken_Response);
+}

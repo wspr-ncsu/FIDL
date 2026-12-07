@@ -1,0 +1,14 @@
+// Feature test: Well-known type - FieldMask
+// Tests compiler support for google.protobuf.FieldMask, which represents
+// a set of field paths used in partial-update (PATCH) operations.
+syntax = "proto3";
+
+package feature_wkt_fieldmask;
+
+import "google/protobuf/field_mask.proto";
+
+message FieldMaskMessage {
+  google.protobuf.FieldMask update_mask   = 1;
+  string                    resource_name = 2;
+  google.protobuf.FieldMask read_mask     = 3;
+}

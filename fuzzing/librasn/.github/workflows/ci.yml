@@ -1,0 +1,177 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  test-rasn:
+    name: Test rasn
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rust:
+          - stable
+          - beta
+          - nightly
+      fail-fast: false
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Rust ${{ matrix.rust }}
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: ${{ matrix.rust }}
+        components: rustfmt, clippy
+        cache: false
+
+    - name: Cache cargo registry
+      uses: actions/cache@v4
+      with:
+        path: ~/.cargo/registry
+        key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+
+    - name: Cache cargo index
+      uses: actions/cache@v4
+      with:
+        path: ~/.cargo/git
+        key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
+
+    - name: Cache cargo build
+      uses: actions/cache@v4
+      with:
+        path: rasn/target
+        key: ${{ runner.os }}-cargo-build-target-${{ matrix.rust }}-${{ hashFiles('**/Cargo.lock') }}
+
+    - name: Build rasn (default features with bytes)
+      working-directory: rasn
+      run: cargo build --verbose
+
+    - name: Run rasn tests (default features with bytes)
+      working-directory: rasn
+      run: cargo test --verbose
+
+    - name: Run rasn tests (with arc-slice feature)
+      working-directory: rasn
+      run: cargo test --verbose --no-default-features --features "f32,f64,arc-slice"
+
+    - name: Run rasn doc tests
+      working-directory: rasn
+      run: cargo test --doc --verbose
+
+  test-compiler:
+    name: Test compiler
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rust:
+          - stable
+          - beta
+          - nightly
+      fail-fast: false
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Rust ${{ matrix.rust }}
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: ${{ matrix.rust }}
+        components: rustfmt, clippy
+        cache: false
+
+    - name: Cache cargo registry
+      uses: actions/cache@v4
+      with:
+        path: ~/.cargo/registry
+        key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+
+    - name: Cache cargo index
+      uses: actions/cache@v4
+      with:
+        path: ~/.cargo/git
+        key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
+
+    - name: Cache cargo build
+      uses: actions/cache@v4
+      with:
+        path: compiler/target
+        key: ${{ runner.os }}-cargo-build-target-compiler-${{ matrix.rust }}-${{ hashFiles('**/Cargo.lock') }}
+
+    - name: Build compiler
+      working-directory: compiler
+      run: cargo build --verbose --all-features
+
+    - name: Run compiler tests
+      working-directory: compiler
+      run: cargo test --verbose --all-features
+
+    - name: Run compiler doc tests
+      working-directory: compiler
+      run: cargo test --doc --verbose
+
+  check-warnings:
+    name: Check for compiler warnings
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Rust stable
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: stable
+        components: rustfmt, clippy
+        cache: false
+
+    - name: Build rasn (default features) and check for warnings
+      working-directory: rasn
+      run: |
+        cargo build 2>&1 | tee build.log
+        if grep -q "warning:" build.log | grep -v "Compiler CLI not found" | grep -v "Build it with"; then
+          echo "Build produced warnings"
+          exit 1
+        fi
+
+    - name: Build rasn (arc-slice) and check for warnings
+      working-directory: rasn
+      run: |
+        cargo build --no-default-features --features "f32,f64,arc-slice" 2>&1 | tee build.log
+        if grep -q "warning:" build.log | grep -v "Compiler CLI not found" | grep -v "Build it with"; then
+          echo "Build produced warnings"
+          exit 1
+        fi
+
+    - name: Build compiler and check for warnings
+      working-directory: compiler
+      run: |
+        cargo build --all-features 2>&1 | tee build.log
+        if grep -q "warning:" build.log | grep -v "Compiler CLI not found" | grep -v "Build it with"; then
+          echo "Build produced warnings"
+          exit 1
+        fi
+
+  # This job will be used as the required status check
+  all-tests-pass:
+    name: All tests pass
+    runs-on: ubuntu-latest
+    needs: [test-rasn, test-compiler, check-warnings]
+    if: always()
+
+    steps:
+    - name: Check if all tests passed
+      run: |
+        if [ "${{ needs.test-rasn.result }}" != "success" ] || \
+           [ "${{ needs.test-compiler.result }}" != "success" ] || \
+           [ "${{ needs.check-warnings.result }}" != "success" ]; then
+          echo "One or more test jobs failed"
+          exit 1
+        fi
+        echo "All tests passed successfully!"

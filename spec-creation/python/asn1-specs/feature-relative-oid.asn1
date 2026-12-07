@@ -1,0 +1,12 @@
+RelativeOidTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- RELATIVE-OID TYPE
+-- Tests RELATIVE-OID (X.680 33, universal tag 13)
+-- Encodes an object identifier fragment relative to some base
+-- ========================================
+
+TestRelativeOid ::= RELATIVE-OID
+testRelativeOid RELATIVE-OID ::= { 4 1 }
+
+END

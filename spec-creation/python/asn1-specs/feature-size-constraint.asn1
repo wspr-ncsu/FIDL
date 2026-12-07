@@ -1,0 +1,10 @@
+SizeConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SIZE CONSTRAINT TESTING
+-- Tests size constraint functionality
+-- ========================================
+
+TestSizeConstraint ::= OCTET STRING (SIZE(16))
+
+END

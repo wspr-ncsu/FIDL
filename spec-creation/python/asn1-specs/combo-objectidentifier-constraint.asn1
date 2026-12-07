@@ -1,0 +1,13 @@
+ObjectIdentifierConstraintComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OBJECT IDENTIFIER WITH VALUE CONSTRAINT COMBINATION
+-- Tests subtyping an OBJECT IDENTIFIER to an enumerated set of values
+-- ========================================
+
+id-rsa    OBJECT IDENTIFIER ::= { 1 2 840 113549 1 1 1 }
+id-sha256 OBJECT IDENTIFIER ::= { 2 16 840 1 101 3 4 2 1 }
+
+TestObjectIdentifierConstraint ::= OBJECT IDENTIFIER (id-rsa | id-sha256)
+
+END

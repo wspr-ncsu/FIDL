@@ -1,0 +1,13 @@
+// Test message for Protobuf integration testing (proto3)
+syntax = "proto3";
+
+package test;
+
+// Simple test message with various field types
+message TestMessage {
+  int32 id = 1;
+  string name = 2;
+  bool active = 3;
+  repeated int32 scores = 4;
+  map<string, string> metadata = 5;
+}

@@ -1,0 +1,58 @@
+TestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+SimpleInt ::= INTEGER (0..100)
+
+ExtInt ::= INTEGER (0..100, ...)
+
+FixedSize ::= UTF8String (SIZE(10))
+
+Email ::= UTF8String (PATTERN "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
+
+Prime ::= INTEGER (PRIME) -- User-defined constraint
+
+Status ::= ENUMERATED {
+    active(0),
+    inactive(1),
+    pending(2),
+    ...
+}
+
+Person ::= SEQUENCE {
+    name UTF8String (SIZE(1..10)),
+    age INTEGER (0..100),
+    email UTF8String OPTIONAL
+}
+
+PersonWithDefaults ::= SEQUENCE {
+    age INTEGER (0..100) DEFAULT 42,
+    active BOOLEAN DEFAULT TRUE,
+    status Status DEFAULT active
+}
+
+ContactMethod ::= CHOICE {
+    email UTF8String,
+    phone UTF8String,
+    address Address
+}
+
+Address ::= SEQUENCE {
+    street UTF8String,
+    city UTF8String,
+    zipCode UTF8String (SIZE(5))
+}
+
+Temperature ::= SEQUENCE {
+    value INTEGER,
+    unit UTF8String (SIZE(1..10))
+}
+
+Employee ::= SEQUENCE {
+    person Person,
+    address Address OPTIONAL,
+    salary INTEGER DEFAULT 50000,
+    department UTF8String
+}
+
+Encoded ::= OCTET STRING (CONTAINING Person)
+
+END

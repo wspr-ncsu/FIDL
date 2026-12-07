@@ -1,0 +1,10 @@
+PrintableStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PrintableString WITH VALUE CONSTRAINT COMBINATION
+-- Tests PrintableString with character set value constraint combination
+-- ========================================
+
+TestPrintableStringWithValue ::= PrintableString (FROM("A".."Z" | "a".."z" | "0".."9"))
+
+END

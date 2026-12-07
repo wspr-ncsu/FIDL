@@ -1,0 +1,10 @@
+// Feature test: String type
+// Tests protobuf string fields (length-delimited, UTF-8).
+syntax = "proto3";
+
+package feature_string;
+
+message StringMessage {
+  string single_string = 1;
+  repeated string string_list = 2;
+}

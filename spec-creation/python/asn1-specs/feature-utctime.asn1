@@ -1,0 +1,10 @@
+UTCTimeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UTCTime TYPE TESTING
+-- Tests UTC time functionality
+-- ========================================
+
+TestUTCTime ::= UTCTime
+
+END

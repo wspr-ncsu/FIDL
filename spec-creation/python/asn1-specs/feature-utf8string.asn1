@@ -1,0 +1,10 @@
+UTF8StringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UTF8String TYPE TESTING
+-- Tests UTF-8 string functionality
+-- ========================================
+
+TestUTF8String ::= UTF8String
+
+END

@@ -1,0 +1,10 @@
+TimeOfDayTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TIME-OF-DAY TYPE
+-- Tests TIME-OF-DAY (X.680:2015 clause 38, useful time type, universal tag 32)
+-- ========================================
+
+TestTimeOfDay ::= TIME-OF-DAY
+
+END

@@ -1,0 +1,4 @@
+click>=8.0.0
+pystache>=0.6.0
+python-afl
+PyGithub>=2.1.0

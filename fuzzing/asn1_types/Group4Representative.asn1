@@ -1,0 +1,8 @@
+Group4Representative DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- Generated representative ASN.1 specification
+-- Compatible compilers: asn1c, asn1scc, asn1tools, rasn
+-- Total features: ['feature-real-range.asn1', 'feature-type-parameter.asn1', 'combo-integer-extensible.asn1', 'combo-real-multirange.asn1', 'combo-real-range.asn1']
+
+DirectoryString {INTEGER:maxSize} ::= CHOICE { teletexString TeletexString(SIZE (1..maxSize)), printableString PrintableString(SIZE (1..maxSize)), bmpString BMPString(SIZE (1..maxSize)), universalString UniversalString(SIZE (1..maxSize)), uTF8String UTF8String(SIZE (1..maxSize)) } -- Dependent of ext-FreshestCRL, at-x520CommonName
+END

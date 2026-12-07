@@ -1,0 +1,10 @@
+VideotexStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VIDEOTEX STRING WITH VALUE CONSTRAINT COMBINATION
+-- Tests VideotexString with character set restrictions
+-- ========================================
+
+TestVideotexStringValue ::= VideotexString (FROM("A".."Z" | "a".."z" | "0".."9"))
+
+END

@@ -1,0 +1,14 @@
+OctetStringDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DEFAULT VALUE OF OCTET STRING
+-- Tests DEFAULT using hexadecimal and binary string value notation
+-- ========================================
+
+TestOctetStringDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    hexField        OCTET STRING DEFAULT '0A0B'H,
+    binField        OCTET STRING DEFAULT '00001111'B
+}
+
+END

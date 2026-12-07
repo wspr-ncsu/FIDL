@@ -1,0 +1,21 @@
+ExtensionAdditionGroupVersionedComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VERSION-NUMBERED EXTENSION ADDITION GROUPS
+-- Tests the [[n: ... ]] form, where the group carries an explicit version
+-- number (X.680 25.1, VersionNumber production)
+-- ========================================
+
+TestVersionedExtensionAdditionGroup ::= SEQUENCE {
+    a   INTEGER,
+    ...,
+    [[2:
+    b   BOOLEAN
+    ]],
+    [[3:
+    c   UTF8String OPTIONAL
+    ]],
+    ...
+}
+
+END

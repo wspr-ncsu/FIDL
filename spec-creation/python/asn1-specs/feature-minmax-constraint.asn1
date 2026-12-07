@@ -1,0 +1,14 @@
+MinMaxConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- MIN AND MAX CONSTRAINT BOUNDS
+-- Tests MIN/MAX as constraint endpoints (X.680 51.4).
+-- 66 occurrences across the real-world corpus
+-- ========================================
+
+TestIntegerMinMax     ::= INTEGER (MIN..MAX)
+TestIntegerUpperMax   ::= INTEGER (0..MAX)
+TestIntegerLowerMin   ::= INTEGER (MIN..0)
+TestOctetStringSizeMax ::= OCTET STRING (SIZE(1..MAX))
+
+END

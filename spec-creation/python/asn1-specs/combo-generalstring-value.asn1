@@ -1,0 +1,10 @@
+GeneralStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GeneralString WITH VALUE CONSTRAINT COMBINATION
+-- Tests GeneralString with character set value constraint combination
+-- ========================================
+
+TestGeneralStringWithValue ::= GeneralString (FROM("A".."Z" | "a".."z" | "0".."9" | " " | "-"))
+
+END

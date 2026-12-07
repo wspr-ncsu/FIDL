@@ -1,0 +1,16 @@
+[package]
+name = "metadata_inspector"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rasn = { path = "../../rasn" }
+rasn-derive = { path = "../../rasn/macros" }
+inventory = "0.3"
+
+[build-dependencies]
+rasn-compiler = { path = "../../compiler/rasn-compiler" }
+
+[[bin]]
+name = "metadata_inspector"
+path = "src/main.rs"

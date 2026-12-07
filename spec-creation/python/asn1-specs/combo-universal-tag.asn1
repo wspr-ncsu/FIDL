@@ -1,0 +1,11 @@
+UniversalTagComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UNIVERSAL TAG CLASS
+-- Tests an explicit [UNIVERSAL n] tag. The UNIVERSAL class is reserved to
+-- the standard, so compilers legitimately differ on whether to accept it
+-- ========================================
+
+TestUniversalTag ::= [UNIVERSAL 20] IMPLICIT OCTET STRING
+
+END

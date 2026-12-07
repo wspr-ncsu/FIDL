@@ -1,0 +1,14 @@
+SequenceOptionalConstraintComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE WITH OPTIONAL CONSTRAINED FIELDS COMBINATION
+-- Tests SEQUENCE with optional fields that have constraints
+-- ========================================
+
+TestSequenceOptionalConstraint ::= SEQUENCE {
+    id      INTEGER (1..1000),
+    name    UTF8String (SIZE(1..100)) OPTIONAL,
+    count   INTEGER (0..255) OPTIONAL
+}
+
+END

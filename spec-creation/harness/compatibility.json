@@ -1,0 +1,32 @@
+{
+	"asn1c": {
+		"encoding_types": ["uper", "ber", "aper", "oer", "xer", "jer"],
+		"language": "c"
+	},
+	"asn1scc": {
+		"encoding_types": ["uper"],
+		"language": "c"
+	},
+	"esnaccng": {
+		"encoding_types": ["ber"],
+		"language": "c"
+	},
+	"rasn": {
+		"encoding_types": ["uper", "ber", "aper", "oer", "xer", "jer"],
+		"language": "rs"
+	},
+	"asn1tools": {
+		"encoding_types": [
+			"uper",
+			"ber",
+			"xer",
+			"aper",
+			"oer",
+			"jer"
+		],
+		"language": "py"
+	},
+	"CMakeLists": {
+		"language": "txt"
+	}
+}

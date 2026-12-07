@@ -1,0 +1,10 @@
+NumericStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- NumericString TYPE TESTING
+-- Tests numeric string (digits and space only)
+-- ========================================
+
+TestNumericString ::= NumericString
+
+END

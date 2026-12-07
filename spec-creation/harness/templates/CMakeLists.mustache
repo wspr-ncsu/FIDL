@@ -1,0 +1,153 @@
+cmake_minimum_required(VERSION 3.10)
+project(idldiff C)
+
+
+# Set C standard
+set(CMAKE_C_STANDARD 99)
+
+# Use afl-clang as the C compiler
+set(CMAKE_C_COMPILER "afl-clang-fast")
+
+# Set compiler flags
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -O0 -fsanitize=address -fsanitize=undefined -fsanitize=shadow-call-stack -fcf-protection=full -fno-omit-frame-pointer")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address -fsanitize=undefined -fsanitize=shadow-call-stack -fcf-protection=full -ldl")
+
+# AFL++ coverage is handled automatically by afl-clang-fast compiler
+# No special linker configuration needed
+{{#has_asn1c_encodings}}
+# Add custom target to clone and build asn1c
+add_custom_target(setup_asn1c
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/asn1c
+    COMMAND git clone https://github.com/mouse07410/asn1c ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c || true
+    COMMAND git -C ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c checkout 4179c2d79354309773b3b270cb9793ab06773769
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/asn1c
+    COMMENT "Setting up asn1c repository"
+)
+
+# Note: You may need to install dependencies manually:
+# sudo apt update && sudo apt install -y automake libtool bison flex
+
+# Add custom target to build asn1c
+add_custom_target(build_asn1c
+    COMMAND test -f ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c/asn1c/asn1c || (test -f configure || autoreconf -iv)
+    COMMAND test -f ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c/asn1c/asn1c || (./configure || true)
+    COMMAND test -f ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c/asn1c/asn1c || make
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c
+    DEPENDS setup_asn1c
+    COMMENT "Building asn1c compiler"
+)
+{{/has_asn1c_encodings}}
+
+{{#has_rasn_encodings}}
+# Add custom target to build Rust program
+add_custom_target(build_rust
+    COMMAND SPEC_PATH={{specification_full_path}} cargo build && cargo build --release
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/rasn
+    COMMENT "Building Rust program in rasn/"
+)
+{{/has_rasn_encodings}}
+
+{{#has_asn1tools_encodings}}
+# Add custom target to setup asn1tools files
+add_custom_target(setup_asn1tools
+    # Copy the asn1tools directory to build directory
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/asn1tools ${CMAKE_CURRENT_BINARY_DIR}/asn1tools
+    # Make the Python script executable
+    COMMAND chmod +x ${CMAKE_CURRENT_BINARY_DIR}/asn1tools/secondary_asn1tools.py
+    COMMENT "Setting up Python asn1tools files"
+)
+{{/has_asn1tools_encodings}}
+
+# Main coordinator executable
+add_executable(idldiff coordinator.c)
+target_compile_definitions(idldiff PRIVATE SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+
+# Process each structure and create build targets
+{{#structures}}
+# Build targets for structure: {{original_structure_name}} from {{specification_file_name}}
+
+{{#asn1c_encodings}}
+# ASN1C target for {{original_structure_name}} with {{encoding_type}}
+add_custom_target(generate_asn1c_{{sanitized_structure_name}}_{{encoding_type}}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated/{{specification_file_name_with_extension}}
+    COMMENT "Creating directory ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated/{{specification_file_name_with_extension}} for generated ASN.1 C code"
+    COMMAND test -d ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated/{{specification_file_name_with_extension}} && ls ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated/{{specification_file_name_with_extension}}/*.c > /dev/null 2>&1 || ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c/asn1c/asn1c -fcompound-names -no-gen-example -S ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/asn1c/skeletons/ -D ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated/{{specification_file_name_with_extension}} {{specification_full_path}}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/asn1c/generated/{{specification_file_name_with_extension}}
+    DEPENDS build_asn1c
+    COMMENT "Generating ASN.1 C code for {{original_structure_name}} with {{encoding_type}}"
+)
+
+file(GLOB ASN1C_SOURCES_{{sanitized_structure_name}}_{{encoding_type}} asn1c/generated/{{specification_file_name_with_extension}}/*.c)
+
+add_executable(asn1c_derecode_{{sanitized_structure_name}}_{{encoding_type}}
+    {{compiler_name}}/{{compiler_name}}_{{original_structure_name}}_{{encoding_type}}.{{language}}
+    ${ASN1C_SOURCES_{{sanitized_structure_name}}_{{encoding_type}}}
+)
+
+target_include_directories(asn1c_derecode_{{sanitized_structure_name}}_{{encoding_type}} PRIVATE
+    asn1c/asn1c/skeletons
+    asn1c/generated/{{specification_file_name_with_extension}}
+)
+
+target_link_libraries(asn1c_derecode_{{sanitized_structure_name}}_{{encoding_type}} PRIVATE m dl)
+
+add_dependencies(asn1c_derecode_{{sanitized_structure_name}}_{{encoding_type}} generate_asn1c_{{sanitized_structure_name}}_{{encoding_type}})
+
+{{/asn1c_encodings}}
+
+{{#esnaccng_encodings}}
+# ESNACCNG target for {{original_structure_name}} with {{encoding_type}}
+
+# Use try_compile to check if sources compile before creating executable
+try_compile(ESNACCNG_{{sanitized_structure_name}}_{{encoding_type}}_COMPILES
+    ${CMAKE_CURRENT_BINARY_DIR}/try_compile_esnaccng_{{sanitized_structure_name}}_{{encoding_type}}
+    SOURCES
+        ${CMAKE_CURRENT_SOURCE_DIR}/{{compiler_name}}/{{specification_file_name}}.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/{{compiler_name}}/{{compiler_name}}_{{original_structure_name}}_{{encoding_type}}.{{language}}
+    LINK_LIBRARIES casn1 dl
+)
+
+# Only create executable if compilation succeeds
+if(ESNACCNG_{{sanitized_structure_name}}_{{encoding_type}}_COMPILES)
+    add_executable(esnaccng_derecode_{{sanitized_structure_name}}_{{encoding_type}}
+        {{compiler_name}}/{{specification_file_name}}.c
+        {{compiler_name}}/{{compiler_name}}_{{original_structure_name}}_{{encoding_type}}.{{language}}
+    )
+
+    target_link_libraries(esnaccng_derecode_{{sanitized_structure_name}}_{{encoding_type}} PRIVATE casn1 dl)
+else()
+    message(WARNING "ESNACCNG compilation failed for {{original_structure_name}} with {{encoding_type}}, skipping target")
+endif()
+
+{{/esnaccng_encodings}}
+
+{{#asn1scc_encodings}}
+# ASN1SCC target for {{original_structure_name}} with {{encoding_type}}
+
+# asn1scc emits a runtime file per encoding, so the source list follows
+# {{encoding_type}} rather than assuming uPER.
+add_executable(asn1scc_derecode_{{sanitized_structure_name}}_{{encoding_type}}
+    {{compiler_name}}/{{compiler_name}}_{{original_structure_name}}_{{encoding_type}}.{{language}}
+    {{compiler_name}}/asn1crt_encoding_{{encoding_type}}.c
+    {{compiler_name}}/asn1crt_encoding.c
+    {{compiler_name}}/asn1crt.c
+    {{compiler_name}}/{{specification_file_name}}.c
+)
+
+target_link_libraries(asn1scc_derecode_{{sanitized_structure_name}}_{{encoding_type}} PRIVATE m dl)
+
+{{/asn1scc_encodings}}
+
+{{/structures}}
+
+# Dependencies for idldiff
+{{#has_rasn_encodings}}
+add_dependencies(idldiff build_rust)
+{{/has_rasn_encodings}}
+
+{{#has_asn1tools_encodings}}
+add_dependencies(idldiff setup_asn1tools)
+{{/has_asn1tools_encodings}}
+
+# To run, use `afl-fuzz -t 5000 -i <input-dir> -o <output-dir> -- ./idldiff`

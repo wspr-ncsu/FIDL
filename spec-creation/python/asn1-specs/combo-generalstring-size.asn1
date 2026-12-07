@@ -1,0 +1,10 @@
+GeneralStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GeneralString WITH SIZE CONSTRAINT COMBINATION
+-- Tests GeneralString with size constraint combination
+-- ========================================
+
+TestGeneralStringWithSize ::= GeneralString (SIZE(1..200))
+
+END

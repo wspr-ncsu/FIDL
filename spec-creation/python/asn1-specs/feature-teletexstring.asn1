@@ -1,0 +1,12 @@
+TeletexStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TELETEXSTRING TYPE
+-- Tests TeletexString (X.680 41.4, universal tag 20)
+-- T61String is the ASN.1 synonym; see feature-t61string.asn1
+-- Appears 41 times across the real-world corpus
+-- ========================================
+
+TestTeletexString ::= TeletexString
+
+END

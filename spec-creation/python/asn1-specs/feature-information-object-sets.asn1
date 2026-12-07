@@ -1,0 +1,43 @@
+InformationObjectSetTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INFORMATION OBJECT SET TESTING
+-- Tests information object classes, objects, and sets
+-- ========================================
+
+-- Define an information object class
+ALGORITHM ::= CLASS {
+    &id OBJECT IDENTIFIER UNIQUE,
+    &Type OPTIONAL,
+    &Parameters OPTIONAL
+}
+WITH SYNTAX {
+    IDENTIFIER &id
+    [TYPE &Type]
+    [PARAMETERS &Parameters]
+}
+
+-- Define some information objects
+sha256 ALGORITHM ::= {
+    IDENTIFIER {2 16 840 1 101 3 4 2 1}
+    TYPE NULL
+}
+
+rsa ALGORITHM ::= {
+    IDENTIFIER {1 2 840 113549 1 1 1}
+    TYPE NULL
+}
+
+aes128 ALGORITHM ::= {
+    IDENTIFIER {2 16 840 1 101 3 4 1 2}
+    PARAMETERS INTEGER
+}
+
+-- Define an information object set
+AlgorithmSet ALGORITHM ::= {
+    sha256 | rsa | aes128
+}
+
+Extensions ALGORITHM ::= { ... }
+
+END

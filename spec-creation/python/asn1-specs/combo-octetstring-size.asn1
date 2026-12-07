@@ -1,0 +1,10 @@
+OctetStringSizeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OCTET STRING WITH SIZE CONSTRAINTS
+-- Tests octet string with fixed size
+-- ========================================
+
+TestOctetStringSize ::= OCTET STRING (SIZE(16))
+
+END

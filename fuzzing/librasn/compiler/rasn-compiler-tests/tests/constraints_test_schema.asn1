@@ -1,0 +1,324 @@
+-- Comprehensive test schema for constraint metadata generation
+-- Tests all major constraint types supported by ASN.1
+
+ConstraintsTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- =============================================================================
+-- VALUE CONSTRAINTS (Integer and Enumerated)
+-- =============================================================================
+
+-- Single value
+SingleValueInt ::= INTEGER (42)
+
+-- Value range
+RangedInt ::= INTEGER (0..255)
+
+-- Open-ended ranges
+MinBoundInt ::= INTEGER (100..MAX)
+MaxBoundInt ::= INTEGER (MIN..100)
+
+-- Multiple ranges (union)
+UnionInt ::= INTEGER (0..10 | 20..30 | 100)
+
+-- Extensible value constraint
+ExtensibleInt ::= INTEGER (0..100, ...)
+
+-- Negative ranges
+SignedInt ::= INTEGER (-128..127)
+
+-- =============================================================================
+-- SIZE CONSTRAINTS (Strings, OCTET STRING, BIT STRING, SEQUENCE OF)
+-- =============================================================================
+
+-- Fixed size
+FixedSizeString ::= UTF8String (SIZE(10))
+
+-- Size range
+VariableSizeString ::= UTF8String (SIZE(1..100))
+
+-- Open-ended size
+MinSizeString ::= UTF8String (SIZE(1..MAX))
+
+-- Extensible size
+ExtensibleSizeString ::= UTF8String (SIZE(1..10, ...))
+
+-- OCTET STRING with size
+FixedOctetString ::= OCTET STRING (SIZE(16))
+VariableOctetString ::= OCTET STRING (SIZE(1..1024))
+
+-- BIT STRING with size
+FixedBitString ::= BIT STRING (SIZE(8))
+VariableBitString ::= BIT STRING (SIZE(8..64))
+
+-- SEQUENCE OF with size
+BoundedList ::= SEQUENCE (SIZE(1..100)) OF INTEGER
+
+-- =============================================================================
+-- PATTERN CONSTRAINTS (Regular Expressions)
+-- =============================================================================
+
+-- Simple pattern
+ZipCode ::= UTF8String (PATTERN "[0-9]{5}")
+
+-- Extended pattern
+ZipCodeExtended ::= UTF8String (PATTERN "[0-9]{5}(-[0-9]{4})?")
+
+-- Email pattern
+EmailAddress ::= UTF8String (
+    PATTERN "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+)
+
+-- Phone number pattern
+PhoneNumber ::= UTF8String (PATTERN "\+?[0-9]{1,4}?[-.\s]?\(?[0-9]{1,3}?\)?[-.\s]?[0-9]{1,4}[-.\s]?[0-9]{1,9}")
+
+-- Alphanumeric pattern
+AlphaNumeric ::= UTF8String (PATTERN "[A-Za-z0-9]+")
+
+-- =============================================================================
+-- COMBINED CONSTRAINTS (Intersection)
+-- =============================================================================
+
+-- Size AND pattern
+RestrictedZipCode ::= UTF8String (SIZE(5..10) ^ PATTERN "[0-9]{5}(-[0-9]{4})?")
+
+-- Size AND value (for integers represented as strings)
+ShortNumericString ::= UTF8String (SIZE(1..10) ^ PATTERN "[0-9]+")
+
+-- =============================================================================
+-- PERMITTED ALPHABET CONSTRAINTS (FROM)
+-- =============================================================================
+
+-- Restricted alphabet
+NumericString ::= UTF8String (FROM("0123456789"))
+
+-- Range-based alphabet
+UpperCaseOnly ::= UTF8String (FROM("A".."Z"))
+
+-- Combined alphabet ranges
+AlphaOnly ::= UTF8String (FROM("A".."Z" | "a".."z"))
+
+-- =============================================================================
+-- ENUMERATED (Always has value constraints)
+-- =============================================================================
+
+Status ::= ENUMERATED {
+    active(0),
+    inactive(1),
+    pending(2)
+}
+
+-- Extensible enumerated
+ExtensibleStatus ::= ENUMERATED {
+    ok(0),
+    error(1),
+    ...
+}
+
+-- =============================================================================
+-- SEQUENCE with various field constraints
+-- =============================================================================
+
+Person ::= SEQUENCE {
+    -- String with size constraint
+    name UTF8String (SIZE(1..100)),
+
+    -- Integer with range constraint
+    age INTEGER (0..150),
+
+    -- Optional field with constraint
+    email UTF8String (PATTERN ".*@.*") OPTIONAL,
+
+    -- Field with default value and constraint
+    country UTF8String (SIZE(2..3)) DEFAULT "US",
+
+    -- Numeric field with default
+    score INTEGER (0..100) DEFAULT 0
+}
+
+-- =============================================================================
+-- CHOICE with constrained options
+-- =============================================================================
+
+Identifier ::= CHOICE {
+    ssn UTF8String (PATTERN "[0-9]{3}-[0-9]{2}-[0-9]{4}"),
+    ein UTF8String (PATTERN "[0-9]{2}-[0-9]{7}"),
+    passport UTF8String (SIZE(6..9))
+}
+
+-- =============================================================================
+-- NESTED TYPES with constraints
+-- =============================================================================
+
+Address ::= SEQUENCE {
+    street UTF8String (SIZE(1..100)),
+    city UTF8String (SIZE(1..50)),
+    state UTF8String (SIZE(2)),
+    zipCode UTF8String (PATTERN "[0-9]{5}(-[0-9]{4})?")
+}
+
+Employee ::= SEQUENCE {
+    id INTEGER (1..999999),
+    name UTF8String (SIZE(1..100)),
+    email UTF8String (PATTERN ".*@company\.com"),
+    homeAddress Address,
+    workAddress Address OPTIONAL
+}
+
+-- =============================================================================
+-- EXTENSIBLE TYPES
+-- =============================================================================
+
+ExtensibleSequence ::= SEQUENCE {
+    version INTEGER (1..10),
+    ...,
+    extendedField UTF8String OPTIONAL
+}
+
+ExtensibleChoice ::= CHOICE {
+    option1 INTEGER,
+    option2 UTF8String,
+    ...
+}
+
+-- =============================================================================
+-- COMPLEX DEFAULT VALUES
+-- =============================================================================
+
+-- Sequence with default
+DefaultConfig ::= SEQUENCE {
+    timeout INTEGER (1..3600) DEFAULT 30,
+    maxRetries INTEGER (0..10) DEFAULT 3,
+    serverAddress UTF8String DEFAULT "localhost"
+}
+
+-- Nested default values
+NestedDefaults ::= SEQUENCE {
+    config DefaultConfig DEFAULT {
+        timeout 60,
+        maxRetries 5,
+        serverAddress "server.example.com"
+    }
+}
+
+-- Choice with default
+ModeSelection ::= SEQUENCE {
+    mode CHOICE {
+        auto NULL,
+        manual INTEGER (1..10)
+    } DEFAULT auto : NULL
+}
+
+-- =============================================================================
+-- INFORMATION OBJECT SETS (Table Constraints)
+-- =============================================================================
+
+ALGORITHM ::= CLASS {
+    &id OBJECT IDENTIFIER UNIQUE,
+    &Type OPTIONAL
+}
+WITH SYNTAX {
+    OID &id
+    [TYPE &Type]
+}
+
+sha256 ALGORITHM ::= {
+    OID { 2 16 840 1 101 3 4 2 1 }
+}
+
+rsa ALGORITHM ::= {
+    OID { 1 2 840 113549 1 1 1 }
+}
+
+AlgorithmSet ALGORITHM ::= {
+    sha256 | rsa,
+    ...
+}
+
+AlgorithmIdentifier ::= SEQUENCE {
+    algorithm ALGORITHM.&id({AlgorithmSet}),
+    parameters ALGORITHM.&Type({AlgorithmSet}{@algorithm}) OPTIONAL
+}
+
+-- =============================================================================
+-- CONTAINING CONSTRAINTS
+-- =============================================================================
+
+-- OCTET STRING containing another type
+SignedData ::= SEQUENCE {
+    data OCTET STRING (CONTAINING UTF8String),
+    signature BIT STRING
+}
+
+-- BIT STRING containing
+EncapsulatedData ::= BIT STRING (CONTAINING Person)
+
+-- =============================================================================
+-- RECURSIVE TYPES (Should not cause infinite metadata expansion)
+-- =============================================================================
+
+LinkedListNode ::= SEQUENCE {
+    value INTEGER,
+    next LinkedListNode OPTIONAL
+}
+
+TreeNode ::= SEQUENCE {
+    value INTEGER,
+    left TreeNode OPTIONAL,
+    right TreeNode OPTIONAL
+}
+
+-- =============================================================================
+-- MULTIPLE CONSTRAINTS ON DERIVED TYPES
+-- =============================================================================
+
+BaseString ::= UTF8String (SIZE(1..100))
+
+-- Further restricted derived type
+RestrictedString ::= BaseString (SIZE(1..50))
+
+-- Pattern added to sized type
+EmailString ::= RestrictedString (PATTERN ".*@.*")
+
+-- =============================================================================
+-- REAL NUMBER CONSTRAINTS
+-- =============================================================================
+
+Temperature ::= REAL (-273.15..1000.0)
+
+Percentage ::= REAL (0.0..100.0)
+
+-- =============================================================================
+-- COMBINATION OF ALL FEATURES
+-- =============================================================================
+
+CompleteExample ::= SEQUENCE {
+    -- ID with multiple constraints
+    id INTEGER (1..999999),
+
+    -- Name with size and pattern
+    name UTF8String (SIZE(1..50) ^ PATTERN "[A-Za-z ]+"),
+
+    -- Email with pattern
+    email UTF8String (PATTERN "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),
+
+    -- Status enumeration
+    status Status,
+
+    -- Nested type with constraints
+    address Address OPTIONAL,
+
+    -- Choice with constrained options
+    identifier Identifier,
+
+    -- List with size constraint
+    tags SEQUENCE (SIZE(0..10)) OF UTF8String (SIZE(1..20)),
+
+    -- Extensibility marker
+    ...,
+
+    -- Extension fields
+    metadata UTF8String OPTIONAL,
+    version INTEGER (1..MAX) DEFAULT 1
+}
+
+END

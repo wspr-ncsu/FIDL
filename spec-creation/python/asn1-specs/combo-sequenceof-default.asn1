@@ -1,0 +1,13 @@
+SequenceOfDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DEFAULT VALUE OF SEQUENCE OF
+-- Tests a DEFAULT whose value is a list of elements
+-- ========================================
+
+TestSequenceOfDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    listField       SEQUENCE OF INTEGER DEFAULT { 1, 2, 3 }
+}
+
+END

@@ -1,0 +1,18 @@
+// Feature test: Base file for cross-file import tests
+// Defines a reusable message that is imported by feature-import.proto
+// and re-exported by feature-import-public.proto.
+// This file is also a valid standalone spec tested on its own.
+syntax = "proto3";
+
+package feature_import_base;
+
+message BaseMessage {
+  string id    = 1;
+  int32  value = 2;
+  bool   flag  = 3;
+}
+
+message BaseResponse {
+  BaseMessage payload = 1;
+  string      status  = 2;
+}

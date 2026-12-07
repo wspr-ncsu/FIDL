@@ -1,0 +1,10 @@
+OctetStringContentComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OCTET STRING WITH CONTENT AND SIZE CONSTRAINT COMBINATION
+-- Tests OCTET STRING with both content and size constraints
+-- ========================================
+
+TestOctetStringContentSize ::= OCTET STRING (SIZE(16) CONTAINING INTEGER)
+
+END

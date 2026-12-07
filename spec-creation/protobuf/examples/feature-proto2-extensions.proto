@@ -1,0 +1,32 @@
+// Feature test: Proto2 extensions and extend keyword
+// Tests the proto2 extension mechanism, which allows adding fields to a
+// message outside its original definition. Extensions occupy a reserved
+// field number range declared in the base message.
+// Extensions are not supported in proto3.
+syntax = "proto2";
+
+package feature_proto2_extensions;
+
+message ExtendableMessage {
+  required string base_field  = 1;
+  optional int32  base_count  = 2;
+  extensions 100 to 199;
+  extensions 1000 to 1099;
+}
+
+message ExtensionHolder {
+  required string ext_value = 1;
+  optional bool   ext_flag  = 2;
+}
+
+extend ExtendableMessage {
+  optional ExtensionHolder extended_data  = 100;
+  optional int32           extra_count    = 101;
+  optional string          extra_label    = 102;
+  optional bool            extra_flag     = 1000;
+}
+
+message ContainerMessage {
+  required ExtendableMessage base    = 1;
+  optional string            wrapper = 2;
+}

@@ -1,0 +1,40 @@
+// Feature test: Enums nested inside messages
+// Tests that compilers handle enum definitions declared within a message scope.
+// Nested enums have a scoped name (Outer.EnumName) and are distinct from
+// top-level enums.
+syntax = "proto3";
+
+package feature_nested_enum;
+
+message OuterMessage {
+  enum InnerStatus {
+    INNER_STATUS_UNKNOWN = 0;
+    INNER_STATUS_PENDING = 1;
+    INNER_STATUS_ACTIVE  = 2;
+    INNER_STATUS_DONE    = 3;
+  }
+
+  enum Priority {
+    PRIORITY_LOW    = 0;
+    PRIORITY_MEDIUM = 1;
+    PRIORITY_HIGH   = 2;
+    PRIORITY_URGENT = 3;
+  }
+
+  // Nested message also containing an enum
+  message InnerMessage {
+    enum InnerInnerKind {
+      KIND_UNKNOWN = 0;
+      KIND_A       = 1;
+      KIND_B       = 2;
+    }
+
+    InnerInnerKind kind  = 1;
+    string         label = 2;
+  }
+
+  InnerStatus  status   = 1;
+  Priority     priority = 2;
+  string       label    = 3;
+  InnerMessage detail   = 4;
+}

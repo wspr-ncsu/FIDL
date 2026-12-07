@@ -1,0 +1,16 @@
+WithComponentTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INNER SUBTYPING: WITH COMPONENT
+-- Tests the singular WITH COMPONENT inner subtype constraint, which applies
+-- to the element type of a SEQUENCE OF / SET OF (X.680 clause 51.7).
+-- Note combo-set-withcomponent.asn1 is misnamed and contains no such constraint
+-- ========================================
+
+IntegerList ::= SEQUENCE OF INTEGER
+StringSet   ::= SET OF UTF8String
+
+TestWithComponent      ::= IntegerList (WITH COMPONENT (0..100))
+TestSetOfWithComponent ::= StringSet (WITH COMPONENT (SIZE(1..20)))
+
+END

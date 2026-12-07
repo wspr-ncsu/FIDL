@@ -1,0 +1,207 @@
+package main
+
+// Coordinator for protobuf-go (google.golang.org/protobuf) — generated from mustache template.
+// Implements the idldiff shared-memory round-trip protocol for {{structure_name}}.
+
+/*
+#define _GNU_SOURCE
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/shm.h>
+
+static uint8_t *g_afl_area = NULL;
+static size_t   g_afl_map_size = 65536;
+static uint8_t *g_counters_start = NULL;
+static uint8_t *g_counters_stop  = NULL;
+
+// Called by the Go libFuzzer runtime at startup to register its 8-bit
+// counter region. Built in by -gcflags=all=-d=libfuzzer.
+void __sanitizer_cov_8bit_counters_init(uint8_t *start, uint8_t *stop) {
+    g_counters_start = start;
+    g_counters_stop  = stop;
+}
+
+// PC table init: required by the sancov ABI, unused for AFL edge coverage.
+void __sanitizer_cov_pcs_init(const uintptr_t *b, const uintptr_t *e) {
+    (void)b; (void)e;
+}
+
+// libFuzzer cmp-trace hooks the Go runtime references when built with
+// -tags=libfuzzer. AFL classic does not consume these; provide no-op stubs
+// so the link succeeds. (If CMPLOG support is added later, route these into
+// AFL_CMP_MAP_SHM_ID instead.)
+void __sanitizer_cov_trace_cmp1(uint8_t a, uint8_t b)       { (void)a; (void)b; }
+void __sanitizer_cov_trace_cmp2(uint16_t a, uint16_t b)     { (void)a; (void)b; }
+void __sanitizer_cov_trace_cmp4(uint32_t a, uint32_t b)     { (void)a; (void)b; }
+void __sanitizer_cov_trace_cmp8(uint64_t a, uint64_t b)     { (void)a; (void)b; }
+void __sanitizer_cov_trace_const_cmp1(uint8_t a, uint8_t b) { (void)a; (void)b; }
+void __sanitizer_cov_trace_const_cmp2(uint16_t a, uint16_t b){(void)a; (void)b; }
+void __sanitizer_cov_trace_const_cmp4(uint32_t a, uint32_t b){(void)a; (void)b; }
+void __sanitizer_cov_trace_const_cmp8(uint64_t a, uint64_t b){(void)a; (void)b; }
+void __sanitizer_weak_hook_strcmp(void *pc, const char *s1, const char *s2, int r) {
+    (void)pc; (void)s1; (void)s2; (void)r;
+}
+
+static void afl_sancov_attach(void) {
+    const char *shm_id_str = getenv("__AFL_SHM_ID");
+    const char *map_size_str = getenv("__AFL_MAP_SIZE");
+    if (map_size_str) {
+        long v = strtol(map_size_str, NULL, 10);
+        if (v > 0) g_afl_map_size = (size_t)v;
+    }
+    if (!shm_id_str) return;
+    void *area = shmat(atoi(shm_id_str), NULL, 0);
+    if (area == (void *)-1) { perror("[go-afl] shmat"); return; }
+    g_afl_area = (uint8_t *)area;
+}
+
+static void afl_sancov_flush(void) {
+    if (!g_afl_area || !g_counters_start || !g_counters_stop) return;
+    size_t n = (size_t)(g_counters_stop - g_counters_start);
+    for (size_t i = 0; i < n; i++) {
+        uint8_t c = g_counters_start[i];
+        if (c) {
+            g_afl_area[i % g_afl_map_size] |= c;
+            g_counters_start[i] = 0;
+        }
+    }
+}
+*/
+import "C"
+
+import (
+	"encoding/binary"
+	"fmt"
+	"io"
+	"os"
+	"strconv"
+	"syscall"
+
+	"google.golang.org/protobuf/proto"
+	pb "{{go_import_path}}"
+)
+
+// Communication protocol constants (must match coordinator.c)
+const (
+	beginDecode     byte = 0x00
+	reencodeSuccess byte = 0x01
+	decodeFail      byte = 0x02
+	reencodeFail    byte = 0x03
+
+	shmemBufLen = 1_000_000
+)
+
+// writeStatus reports a status byte to the parent. Returns false if the write
+// failed; callers should break the main loop because the parent harness is
+// no longer responding.
+func writeStatus(notifyFile *os.File, status byte) bool {
+	if _, err := notifyFile.Write([]byte{status}); err != nil {
+		fmt.Fprintf(os.Stderr, "[go] socket write failed (status=0x%02x): %v; harness gone, exiting\n", status, err)
+		return false
+	}
+	return true
+}
+
+func main() {
+	defer func() {
+		if r := recover(); r != nil {
+			// A panic reached main despite the bounds checks. Log it so
+			// the parent harness sees something in stderr instead of a
+			// silent abort. main() returns normally afterward; we cannot
+			// resume the loop from a panic point, but bounds checks make
+			// this path effectively unreachable.
+			fmt.Fprintf(os.Stderr, "[go] panic recovered in main: %v\n", r)
+		}
+	}()
+
+	debug := os.Getenv("IDLDIFF_GO_DEBUG") == "1"
+
+	shmemFDStr := os.Getenv("IDLDIFF_SHMEM")
+	notifyFDStr := os.Getenv("IDLDIFF_NOTIFY")
+
+	if debug {
+		fmt.Fprintf(os.Stderr, "shmem_fd_str: %s\n", shmemFDStr)
+		fmt.Fprintf(os.Stderr, "notify_fd_str: %s\n", notifyFDStr)
+	}
+
+	if shmemFDStr == "" || notifyFDStr == "" {
+		fmt.Fprintln(os.Stderr, "[go] required env vars IDLDIFF_SHMEM/IDLDIFF_NOTIFY not set; cannot start")
+		return
+	}
+
+	shmemFD, err := strconv.Atoi(shmemFDStr)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "[go] invalid IDLDIFF_SHMEM: %v; cannot start\n", err)
+		return
+	}
+	notifyFD, err := strconv.Atoi(notifyFDStr)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "[go] invalid IDLDIFF_NOTIFY: %v; cannot start\n", err)
+		return
+	}
+
+	mm, err := syscall.Mmap(shmemFD, 0, shmemBufLen+8, syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_SHARED)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "[go] mmap failed: %v; cannot start\n", err)
+		return
+	}
+	defer syscall.Munmap(mm)
+
+	notifyFile := os.NewFile(uintptr(notifyFD), "notify")
+
+	C.afl_sancov_attach()
+
+	buf := make([]byte, 1)
+
+	for {
+		if _, err := io.ReadFull(notifyFile, buf); err != nil {
+			// EOF or socket error: parent harness is no longer responding,
+			// so exit cleanly.
+			fmt.Fprintf(os.Stderr, "[go] notify socket read failed: %v; harness gone, exiting\n", err)
+			break
+		}
+
+		switch buf[0] {
+		case beginDecode:
+			payloadLen := binary.LittleEndian.Uint64(mm[:8])
+			if payloadLen > shmemBufLen {
+				fmt.Fprintf(os.Stderr, "[go] BEGIN_DECODE: payload_len %d > shmemBufLen (%d), reporting decodeFail\n", payloadLen, shmemBufLen)
+				C.afl_sancov_flush()
+				if !writeStatus(notifyFile, decodeFail) { return }
+				continue
+			}
+			payloadData := mm[8 : 8+payloadLen]
+
+			decoded := &pb.{{go_type_name}}{}
+			if err := proto.Unmarshal(payloadData, decoded); err != nil {
+				if debug {
+					fmt.Fprintf(os.Stderr, "[go] decode error: %v\n", err)
+				}
+				C.afl_sancov_flush()
+				if !writeStatus(notifyFile, decodeFail) { return }
+				continue
+			}
+
+			encoded, err := proto.Marshal(decoded)
+			if err != nil || len(encoded) > shmemBufLen {
+				if debug {
+					fmt.Fprintf(os.Stderr, "[go] re-encode error: %v (len=%d)\n", err, len(encoded))
+				}
+				C.afl_sancov_flush()
+				if !writeStatus(notifyFile, reencodeFail) { return }
+				continue
+			}
+
+			binary.LittleEndian.PutUint64(mm[:8], uint64(len(encoded)))
+			copy(mm[8:], encoded)
+			C.afl_sancov_flush()
+			if !writeStatus(notifyFile, reencodeSuccess) { return }
+
+		default:
+			// Unknown command: log and wait for the next byte.
+			fmt.Fprintf(os.Stderr, "[go] unrecognized notification value: 0x%02x; ignoring\n", buf[0])
+			continue
+		}
+	}
+}

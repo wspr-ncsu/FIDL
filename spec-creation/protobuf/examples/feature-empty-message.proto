@@ -1,0 +1,18 @@
+// Feature test: Messages with no fields
+// Tests how compilers handle the zero-field (empty) message case.
+// Empty messages are valid in both proto2 and proto3 and are used as
+// sentinels, unit-type values, and as bases for extension.
+syntax = "proto3";
+
+package feature_empty_message;
+
+message EmptyMessage {}
+
+message AlsoEmpty {}
+
+// A non-empty message that holds a reference to the empty ones
+message MessageWithEmpties {
+  EmptyMessage empty1    = 1;
+  AlsoEmpty    empty2    = 2;
+  string       label     = 3;
+}

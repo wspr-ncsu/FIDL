@@ -1,0 +1,12 @@
+services:
+  ngap-relay:
+    environment:
+      OAI_HANDOVER_DELAY_MS: "${OAI_HANDOVER_DELAY_MS:-60000}"
+    command:
+      - 192.168.71.149
+      - --handover-fill
+      - "1"
+      - "1"
+      - "00"
+      - "${OAI_DIRECT_ADDRESS_SIZE:-64}"
+      - "${OAI_DIRECT_ADDRESS_BYTE:-65}"

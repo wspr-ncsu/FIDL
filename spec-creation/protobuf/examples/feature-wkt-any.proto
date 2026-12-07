@@ -1,0 +1,14 @@
+// Feature test: Well-known type - Any
+// Tests compiler support for google.protobuf.Any, which allows embedding
+// an arbitrary serialized message alongside its type URL.
+syntax = "proto3";
+
+package feature_wkt_any;
+
+import "google/protobuf/any.proto";
+
+message AnyMessage {
+  google.protobuf.Any payload   = 1;
+  string              type_hint = 2;
+  repeated google.protobuf.Any extra_payloads = 3;
+}

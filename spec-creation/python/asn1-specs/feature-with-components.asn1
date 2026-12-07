@@ -1,0 +1,19 @@
+WithComponentsTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INNER SUBTYPING: WITH COMPONENTS
+-- Tests WITH COMPONENTS inner subtyping with PRESENT/ABSENT/OPTIONAL
+-- presence constraints (X.680 clause 51.8). 6 real-world corpus files use it
+-- ========================================
+
+BaseRecord ::= SEQUENCE {
+    a  INTEGER OPTIONAL,
+    b  BOOLEAN OPTIONAL,
+    c  UTF8String OPTIONAL
+}
+
+TestWithComponents      ::= BaseRecord (WITH COMPONENTS { ..., a PRESENT, b ABSENT })
+TestWithComponentsValue ::= BaseRecord (WITH COMPONENTS { ..., a (0..100) PRESENT })
+TestWithComponentsFull  ::= BaseRecord (WITH COMPONENTS { a, b ABSENT, c OPTIONAL })
+
+END

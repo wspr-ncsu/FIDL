@@ -1,0 +1,10 @@
+IntegerRangeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH RANGE CONSTRAINTS
+-- Tests integer value constraints
+-- ========================================
+
+TestIntegerRange ::= INTEGER (0..255)
+
+END

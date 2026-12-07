@@ -1,0 +1,11 @@
+VideotexStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VIDEOTEXSTRING TYPE
+-- Tests unconstrained VideotexString (X.680 41.4, universal tag 21)
+-- Baseline for combo-videotexstring-size / combo-videotexstring-value
+-- ========================================
+
+TestVideotexString ::= VideotexString
+
+END

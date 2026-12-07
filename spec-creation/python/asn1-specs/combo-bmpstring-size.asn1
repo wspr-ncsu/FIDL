@@ -1,0 +1,10 @@
+BMPStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BMPString WITH SIZE CONSTRAINT COMBINATION
+-- Tests BMPString with size constraint combination
+-- ========================================
+
+TestBMPStringWithSize ::= BMPString (SIZE(1..80))
+
+END

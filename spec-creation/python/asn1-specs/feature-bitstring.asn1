@@ -1,0 +1,10 @@
+BitStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BIT STRING TYPE TESTING
+-- Tests basic bit string functionality
+-- ========================================
+
+TestBitString ::= BIT STRING
+
+END

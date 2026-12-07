@@ -1,0 +1,222 @@
+#include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+#include <iostream>
+#include <fstream>
+
+#include <google/protobuf/message.h>
+#include "{{specification_file_name}}.pb.h"
+
+// Communication protocol constants
+#define BEGIN_DECODE 0x00
+#define REENCODE_SUCCESS 0x01
+#define DECODE_FAIL 0x02
+#define REENCODE_FAIL 0x03
+
+#define SHMEM_BUF_LEN 1000000
+
+using namespace std;
+
+int main(int argc, char *argv[]) {
+
+    // Verify that the version of the library that we linked against is
+    // compatible with the version of the headers we compiled against.
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // Check if example mode is requested via CLI argument
+    if (argc > 1 && strcmp(argv[1], "--example") == 0) {
+        // Example encoding mode - create sample message and write to file
+        {{cpp_qualified_name}} decoded;
+
+        {{#fields}}
+        // decoded.set_{{name}}({{&value}});
+        {{/fields}}
+
+        // Encode the example message
+        string serialized_data;
+        if (!decoded.SerializeToString(&serialized_data)) {
+            cerr << "Error encoding example message" << endl;
+            return 1;
+        }
+
+        // Write to file
+        ofstream output_file("example_message.bin", ios::binary);
+        if (!output_file) {
+            cerr << "Failed to open output file" << endl;
+            return 1;
+        }
+
+        output_file.write(serialized_data.data(), serialized_data.size());
+        output_file.close();
+
+        // Print the encoded payload
+        // cerr << "Created example message (" << serialized_data.size() << " bytes) in example_message.bin: ";
+        // for (size_t i = 0; i < serialized_data.size(); i++) {
+        //     fprintf(stderr, "%02x ", (unsigned char)serialized_data[i]);
+        // }
+        // cerr << endl;
+
+        // Clean up
+        google::protobuf::ShutdownProtobufLibrary();
+        return 0;
+    }
+
+    // Default shared memory mode
+    // Get environment variables set by coordinator
+    char *shmem_fd_str = getenv("IDLDIFF_SHMEM");
+    char *notify_fd_str = getenv("IDLDIFF_NOTIFY");
+
+    fprintf(stderr, "shmem_fd_str: %s\n", shmem_fd_str);
+    fprintf(stderr, "notify_fd_str: %s\n", notify_fd_str);
+
+    if (!shmem_fd_str || !notify_fd_str) {
+        fprintf(stderr, "Required environment variables not set\n");
+        return 1;
+    }
+
+    int shmem_fd = atoi(shmem_fd_str);
+    int notify_fd = atoi(notify_fd_str);
+
+    // Map shared memory (8 bytes for length + buffer)
+    void *mm = mmap(NULL, SHMEM_BUF_LEN + 8, PROT_READ | PROT_WRITE, MAP_SHARED, shmem_fd, 0);
+    if (mm == MAP_FAILED) {
+        fprintf(stderr, "mmap failed: %s\n", strerror(errno));
+        return 1;
+    }
+
+    uint64_t *payload_len = (uint64_t *)mm;
+    unsigned char *payload_data = ((unsigned char *)mm) + 8;
+
+    {{cpp_qualified_name}} decoded;
+
+    // Main communication loop
+    while (1) {
+        unsigned char notify_val;
+        ssize_t read_ret = read(notify_fd, &notify_val, 1);
+
+        if (read_ret == 0) {
+            // EOF - parent process died
+            break;
+        }
+        if (read_ret < 0) {
+            fprintf(stderr, "read from notify_fd failed: %s\n", strerror(errno));
+            break;
+        }
+
+        switch (notify_val) {
+            case BEGIN_DECODE: {
+
+                // Clear any previous decoded message
+                decoded.Clear();
+
+                // Decode the protobuf message
+                if (!decoded.ParseFromArray(payload_data, *payload_len)) {
+                    fprintf(stderr, "Error decoding protobuf payload\n");
+                    notify_val = DECODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                // Re-encode the message
+                string serialized_data;
+                if (!decoded.SerializeToString(&serialized_data)) {
+                    fprintf(stderr, "Error re-encoding protobuf payload\n");
+                    notify_val = REENCODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                if (serialized_data.size() > SHMEM_BUF_LEN) {
+                    fprintf(stderr, "Re-encoded payload too large for shared memory\n");
+                    notify_val = REENCODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                // Copy re-encoded data back to shared memory
+                memcpy(payload_data, serialized_data.data(), serialized_data.size());
+                *payload_len = serialized_data.size();
+
+                // Print the encoded payload
+                // fprintf(stderr, "Encoded payload (%zu bytes): ", serialized_data.size());
+                // for (size_t i = 0; i < serialized_data.size(); i++) {
+                //     fprintf(stderr, "%02x ", (unsigned char)serialized_data[i]);
+                // }
+                // fprintf(stderr, "\n");
+
+                notify_val = REENCODE_SUCCESS;
+                write(notify_fd, &notify_val, 1);
+                break;
+            }
+
+            default:
+                fprintf(stderr, "Unrecognized notification value: %d\n", notify_val);
+                goto cleanup;
+        }
+    }
+
+cleanup:
+    munmap(mm, SHMEM_BUF_LEN + 8);
+
+    // Clean up protobuf library
+    google::protobuf::ShutdownProtobufLibrary();
+    return 0;
+}
+
+// Standalone LLVMFuzzerTestOneInput for direct AFL++ fuzzing without coordinator
+
+extern "C" int LLVMFuzzerInitialize(int *argc, char ***argv) {
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+    return 0;
+}
+
+extern "C" int LLVMFuzzerTestOneInput(const unsigned char *data, size_t size) {
+    // Skip empty or oversized inputs
+    if (size == 0 || size > SHMEM_BUF_LEN) {
+        return 0;
+    }
+
+    {{cpp_qualified_name}} decoded;
+    if (!decoded.ParseFromArray(data, size)) {
+        return 0; // Decode failed - this is expected for many fuzzing inputs
+    }
+
+    // Successfully decoded, now try to re-encode to detect inconsistencies
+    string serialized_data;
+    if (!decoded.SerializeToString(&serialized_data)) {
+        // Re-encode failed - this might indicate an issue worth investigating
+        fprintf(stderr, "Re-encode failed for valid input (size: %zu)\n", size);
+        abort(); // Crash to signal interesting case to AFL++
+    }
+
+    // Optional: Compare original input with re-encoded output for round-trip consistency
+    if (serialized_data.size() != size ||
+        memcmp(data, serialized_data.data(), size) != 0) {
+        // Round-trip failed - potentially interesting
+        fprintf(stderr, "Round-trip mismatch: original %zu bytes, re-encoded %zu bytes\n",
+                size, serialized_data.size());
+
+        #ifdef DEBUG_OUTPUT
+        fprintf(stderr, "Original: ");
+        for (size_t i = 0; i < size; i++) {
+            fprintf(stderr, "%02x", data[i]);
+        }
+        fprintf(stderr, "\nRe-encoded: ");
+        for (size_t i = 0; i < serialized_data.size(); i++) {
+            fprintf(stderr, "%02x", (unsigned char)serialized_data[i]);
+        }
+        fprintf(stderr, "\n");
+        #endif
+
+        abort(); // Signal interesting case to AFL++
+    }
+
+    return 0;
+}

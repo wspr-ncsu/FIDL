@@ -1,0 +1,147 @@
+use std::{env, ptr, slice};
+use std::os::fd::FromRawFd;
+use std::io::{Read, Write};
+use std::os::unix::net::UnixStream;
+
+use prost::Message as _;
+
+// Include the generated protobuf module
+pub mod proto {
+    include!(concat!(env!("OUT_DIR"), "/{{module_name}}.rs"));
+}
+
+use {{prost_use_path}};
+
+// Conditional debug macro - only prints if DEBUG_PRINT feature is enabled
+macro_rules! debug_println {
+    ($($arg:tt)*) => {
+        #[cfg(feature = "debug_print")]
+        {
+            println!($($arg)*);
+        }
+    };
+}
+
+const BEGIN_DECODE: u8 = 0x00;
+const REENCODE_SUCCESS: u8 = 0x01;
+const DECODE_FAIL: u8 = 0x02;
+const REENCODE_FAIL: u8 = 0x03;
+
+const SHMEM_BUF_LEN: usize = 1000000;
+
+/// Returns true if the status byte was written successfully. On failure logs
+/// and returns false; the caller should break the main loop because the
+/// parent harness is no longer responding.
+fn write_status(sock: &mut UnixStream, status: u8) -> bool {
+    if let Err(e) = sock.write_all(slice::from_ref(&status)) {
+        eprintln!("[prost] socket write_all failed (status=0x{status:02x}): {e}; harness gone, exiting");
+        return false;
+    }
+    true
+}
+
+fn main() {
+    let shmem_fd: i32 = match env::var("IDLDIFF_SHMEM").ok().and_then(|s| s.parse().ok()) {
+        Some(fd) => fd,
+        None => {
+            eprintln!("[prost] IDLDIFF_SHMEM missing or invalid; cannot start");
+            return;
+        }
+    };
+    let notify_fd: i32 = match env::var("IDLDIFF_NOTIFY").ok().and_then(|s| s.parse().ok()) {
+        Some(fd) => fd,
+        None => {
+            eprintln!("[prost] IDLDIFF_NOTIFY missing or invalid; cannot start");
+            return;
+        }
+    };
+
+    let mm = unsafe {
+        libc::mmap(ptr::null_mut(), SHMEM_BUF_LEN + 8, libc::PROT_READ | libc::PROT_WRITE, libc::MAP_SHARED, shmem_fd, 0)
+    };
+
+    if mm == libc::MAP_FAILED {
+        eprintln!("[prost] mmap failed: errno={}; cannot start", std::io::Error::last_os_error());
+        return;
+    }
+
+    let payload_len = mm.cast::<u64>();
+    let payload_data = unsafe { mm.cast::<u8>().add(8) };
+
+    let mut sock = unsafe { UnixStream::from_raw_fd(notify_fd) };
+
+    loop {
+        let mut notify_val = 0u8;
+        let read = match sock.read(slice::from_mut(&mut notify_val)) {
+            Ok(n) => n,
+            Err(e) => {
+                eprintln!("[prost] socket read failed: {e}; harness gone, exiting");
+                break;
+            }
+        };
+        if read == 0 {
+            // EOF: parent closed the socket. Harness is no longer
+            // responding, so exit cleanly.
+            eprintln!("[prost] notify socket EOF; harness gone, exiting");
+            break;
+        }
+
+        match notify_val {
+            BEGIN_DECODE => {
+                let raw_len = unsafe { *payload_len };
+                if raw_len > SHMEM_BUF_LEN as u64 {
+                    eprintln!("[prost] BEGIN_DECODE: payload_len {raw_len} > SHMEM_BUF_LEN ({SHMEM_BUF_LEN}), reporting DECODE_FAIL");
+                    if !write_status(&mut sock, DECODE_FAIL) { break; }
+                    continue;
+                }
+                let len = raw_len as usize;
+
+                let decoded = {
+                    let payload = unsafe {
+                        slice::from_raw_parts(payload_data.cast_const(), len)
+                    };
+
+                    match {{prost_type_name}}::decode(payload) {
+                        Ok(decoded_value) => decoded_value,
+                        Err(error_value) => {
+                            #[cfg(not(feature = "debug_print"))]
+                            let _ = error_value;
+
+                            if !write_status(&mut sock, DECODE_FAIL) { break; }
+                            debug_println!("Error decoding payload: {}", error_value);
+
+                            continue
+                        }
+                    }
+                };
+
+                let payload = unsafe {
+                    slice::from_raw_parts_mut(payload_data, SHMEM_BUF_LEN)
+                };
+
+                let encoded = decoded.encode_to_vec();
+                let len = encoded.len();
+
+                if len > SHMEM_BUF_LEN {
+                    if !write_status(&mut sock, REENCODE_FAIL) { break; }
+                    debug_println!("Error re-encoding payload: payload too big for shared memory");
+                    continue
+                }
+
+                payload[..len].fill(0);
+                payload[..len].copy_from_slice(&encoded);
+                unsafe {
+                    *payload_len = len as u64;
+                }
+
+                if !write_status(&mut sock, REENCODE_SUCCESS) { break; }
+                debug_println!("Re-encoded Payload bytes: {:02x?}", &payload[..len]);
+            }
+            other => {
+                // Unknown command: log and wait for the next byte.
+                eprintln!("[prost] unrecognized notification value 0x{other:02x}; ignoring");
+                continue;
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+ExceptConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SET ARITHMETIC: EXCEPT AND ALL EXCEPT
+-- Tests constraint set subtraction (X.680 clause 50.2).
+-- Union (|) and intersection (^) are already covered by
+-- combo-integer-multirange.asn1 and combo-string-size-value.asn1
+-- ========================================
+
+TestExcept       ::= INTEGER (0..100 EXCEPT 50)
+TestExceptRange  ::= INTEGER (0..100 EXCEPT (40..60))
+TestAllExcept    ::= INTEGER (ALL EXCEPT (0..10))
+TestStringExcept ::= IA5String (FROM("A".."Z" EXCEPT "Q"))
+
+END

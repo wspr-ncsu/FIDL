@@ -1,0 +1,131 @@
+#include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+
+#include "{{specification_file_name}}.h"
+#define BEGIN_DECODE 0x00
+#define REENCODE_SUCCESS 0x01
+#define DECODE_FAIL 0x02
+#define REENCODE_FAIL 0x03
+#define BEGIN_ORACLE 0x04
+#define ORACLE_CMP_UNKNOWN 0x05
+#define ORACLE_DECODE_FAIL 0x06
+#define ORACLE_CMP_FAIL 0x07
+#define ORACLE_SUCCESS 0x08
+
+#define DEBUG 0
+
+#define SHMEM_BUF_LEN 1000000
+
+int main(int argc, char **argv) {
+
+	char *shmem_fd_str = getenv("IDLDIFF_SHMEM");
+	char *notify_fd_str = getenv("IDLDIFF_NOTIFY");
+
+	#if DEBUG == 1
+	fprintf(stderr, "shmem_fd_str: %s\n", shmem_fd_str);
+	fprintf(stderr, "notify_fd_str: %s\n", notify_fd_str);
+	#endif
+
+	if (!shmem_fd_str || !notify_fd_str)
+	{
+		#if DEBUG == 1
+		fprintf(stderr, "Required environment variables not set\n");
+		#endif
+		return 1;
+	}
+
+	int shmem_fd = atoi(shmem_fd_str);
+	int notify_fd = atoi(notify_fd_str);
+
+	// Map shared memory (8 bytes for length + buffer)
+	void *mm = mmap(NULL, SHMEM_BUF_LEN + 8, PROT_READ | PROT_WRITE, MAP_SHARED, shmem_fd, 0);
+	if (mm == MAP_FAILED)
+	{
+		#if DEBUG == 1
+		fprintf(stderr, "mmap failed: %s\n", strerror(errno));
+		#endif
+		return 1;
+	}
+
+	uint64_t *payload_len = (uint64_t *)mm;
+	unsigned char *payload_data = ((unsigned char *)mm) + 8;
+
+	#if DEBUG == 1
+	// FILE *debug_file = fopen("debug.log", "a");
+	// if (debug_file) {
+	//     fprintf(debug_file, "Input payload (%lu bytes): ", *payload_len);
+	//     for (uint64_t i = 0; i < *payload_len; i++) {
+	//         fprintf(debug_file, "%02x ", payload_data[i]);
+	//     }
+	//     fprintf(debug_file, "\n");
+	//     fclose(debug_file);
+	// }
+	#endif
+
+	{{structure_name}} decodedMessage;
+
+	// Main communication loop
+	while (1)
+	{
+		unsigned char notify_val;
+		ssize_t read_ret = read(notify_fd, &notify_val, 1);
+
+		if (read_ret == 0)
+		{
+			// EOF - parent process died
+			break;
+		}
+		if (read_ret < 0)
+		{
+			#if DEBUG == 1
+			fprintf(stderr, "read from notify_fd failed: %s\n", strerror(errno));
+			#endif
+			break;
+		}
+
+		switch (notify_val)
+		{
+			case BEGIN_DECODE:
+			{
+				BitStream decodedStream;
+				memset(&decodedStream, 0, sizeof(BitStream));
+				BitStream_AttachBuffer(&decodedStream, payload_data, *payload_len);
+				memset(&decodedMessage, 0, sizeof({{structure_name}}));
+				int errCode;
+				int asn1scc_success = {{structure_name}}_Decode(&decodedMessage, &decodedStream, &errCode);
+				if (!asn1scc_success) {
+					notify_val = DECODE_FAIL;
+					write(notify_fd, &notify_val, 1);
+					break;
+				}
+
+				BitStream encodedStream;
+				memset(&encodedStream, 0, sizeof(BitStream));
+				memset(payload_data, 0, SHMEM_BUF_LEN);
+				BitStream_AttachBuffer(&encodedStream, payload_data, SHMEM_BUF_LEN);
+				int reencode_success = {{structure_name}}_Encode(&decodedMessage, &encodedStream, &errCode, 1);
+				if (!reencode_success) {
+					notify_val = REENCODE_FAIL;
+					write(notify_fd, &notify_val, 1);
+					break;
+				}
+
+				*payload_len = (unsigned long)BitStream_GetLength(&encodedStream);
+
+				notify_val = REENCODE_SUCCESS;
+				write(notify_fd, &notify_val, 1);
+				break;
+			}
+		}
+	}
+
+	return 0;
+}

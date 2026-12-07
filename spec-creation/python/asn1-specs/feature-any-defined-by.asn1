@@ -1,0 +1,8 @@
+AnyDefinedByTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+Message ::= SEQUENCE {
+    msgType INTEGER,
+    content ANY DEFINED BY msgType
+}
+
+END

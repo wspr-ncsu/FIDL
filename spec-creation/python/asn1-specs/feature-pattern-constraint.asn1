@@ -1,0 +1,12 @@
+PatternConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PATTERN CONSTRAINT
+-- Tests the PATTERN subtype constraint over restricted character strings
+-- (X.680 clause 51.10)
+-- ========================================
+
+TestPattern       ::= IA5String (PATTERN "[a-z]#(1,8)")
+TestPatternDigits ::= NumericString (PATTERN "[0-9]#5")
+
+END

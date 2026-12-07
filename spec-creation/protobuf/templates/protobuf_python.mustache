@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+
+import mmap
+import os
+import sys
+import struct
+
+import afl
+
+# Add generated directory to Python path to find protobuf modules
+generated_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'generated')
+if os.path.exists(generated_dir) and generated_dir not in sys.path:
+    sys.path.insert(0, generated_dir)
+
+# Import the generated protobuf module
+try:
+    from {{specification_file_name}}_pb2 import {{structure_name}}
+except ImportError as e:
+    print(f"Error importing protobuf module: {e}", file=sys.stderr)
+    print(f"Generated directory: {generated_dir}", file=sys.stderr)
+    print(f"Current working directory: {os.getcwd()}", file=sys.stderr)
+    print(f"Python path: {sys.path}", file=sys.stderr)
+    sys.exit(1)
+
+# Communication protocol constants
+BEGIN_DECODE = b'\x00'
+REENCODE_SUCCESS = b'\x01'
+DECODE_FAIL = b'\x02'
+REENCODE_FAIL = b'\x03'
+BEGIN_ORACLE = b'\x04'
+ORACLE_CMP_UNKNOWN = b'\x05'
+ORACLE_DECODE_FAIL = b'\x06'
+ORACLE_CMP_FAIL = b'\x07'
+ORACLE_SUCCESS = b'\x08'
+
+SHMEM_BUF_LEN = 1000000
+
+
+def main():
+    # Check if example mode is requested via CLI argument
+    if len(sys.argv) > 1 and sys.argv[1] == "--example":
+        # Example encoding mode - create sample message and write to file
+        decoded = {{structure_name}}()
+
+        # Set example field values
+        {{#fields}}
+        # decoded.{{name}} = {{&value}}
+        {{/fields}}
+
+        # Encode the example message
+        try:
+            serialized_data = decoded.SerializeToString()
+        except Exception as e:
+            print(f"Error encoding example message: {e}", file=sys.stderr)
+            return 1
+
+        # Write to file
+        try:
+            with open("example_message.bin", "wb") as output_file:
+                output_file.write(serialized_data)
+        except Exception as e:
+            print(f"Failed to write output file: {e}", file=sys.stderr)
+            return 1
+
+        # Print the encoded payload
+        print(f"Created example message ({len(serialized_data)} bytes) in example_message.bin: ",
+              end="", file=sys.stderr)
+        for byte in serialized_data:
+            print(f"{byte:02x} ", end="", file=sys.stderr)
+        print(file=sys.stderr)
+
+        return 0
+
+    # Default shared memory mode
+    # Get environment variables set by coordinator
+    shmem_fd_str = os.getenv("IDLDIFF_SHMEM")
+    notify_fd_str = os.getenv("IDLDIFF_NOTIFY")
+
+    print(f"shmem_fd_str: {shmem_fd_str}", file=sys.stderr)
+    print(f"notify_fd_str: {notify_fd_str}", file=sys.stderr)
+
+    if not shmem_fd_str or not notify_fd_str:
+        print("Required environment variables not set", file=sys.stderr)
+        return 1
+
+    shmem_fd = int(shmem_fd_str)
+    notify_fd = int(notify_fd_str)
+
+    afl.init()
+
+    # Map shared memory (8 bytes for length + buffer)
+    try:
+        mm = mmap.mmap(shmem_fd, SHMEM_BUF_LEN + 8, mmap.MAP_SHARED, mmap.PROT_READ | mmap.PROT_WRITE)
+    except Exception as e:
+        print(f"mmap failed: {e}", file=sys.stderr)
+        return 1
+
+    decoded = None
+    notify_file = os.fdopen(notify_fd, 'rb+', buffering=0)
+
+    # Main communication loop
+    try:
+        while True:
+            # Read notification byte
+            notify_val = notify_file.read(1)
+
+            if len(notify_val) == 0:
+                # EOF - parent process died
+                break
+
+            if notify_val == BEGIN_DECODE:
+                # Read payload length from shared memory
+                mm.seek(0)
+                payload_len_bytes = mm.read(8)
+                payload_len = struct.unpack('<Q', payload_len_bytes)[0]
+
+                # Read payload data
+                payload_data = mm.read(payload_len)
+
+                # Decode the protobuf message
+                decoded = {{structure_name}}()
+                try:
+                    decoded.ParseFromString(payload_data)
+                except Exception as e:
+                    print(f"Error decoding protobuf payload: {e}", file=sys.stderr)
+                    notify_file.write(DECODE_FAIL)
+                    continue
+
+                # Re-encode the message
+                try:
+                    serialized_data = decoded.SerializeToString()
+                except Exception as e:
+                    print(f"Error re-encoding protobuf payload: {e}", file=sys.stderr)
+                    notify_file.write(REENCODE_FAIL)
+                    continue
+
+                if len(serialized_data) > SHMEM_BUF_LEN:
+                    print("Re-encoded payload too large for shared memory", file=sys.stderr)
+                    notify_file.write(REENCODE_FAIL)
+                    continue
+
+                # Write re-encoded data back to shared memory
+                mm.seek(0)
+                mm.write(struct.pack('<Q', len(serialized_data)))
+                mm.write(serialized_data)
+
+                # Print the encoded payload
+                #print(f"Encoded payload ({len(serialized_data)} bytes): ", end="", file=sys.stderr)
+                #for byte in serialized_data:
+                #    print(f"{byte:02x} ", end="", file=sys.stderr)
+                #print(file=sys.stderr)
+
+                notify_file.write(REENCODE_SUCCESS)
+
+            elif notify_val == BEGIN_ORACLE:
+                if decoded is None:
+                    notify_file.write(ORACLE_CMP_UNKNOWN)
+                    continue
+
+                # Read payload length from shared memory
+                mm.seek(0)
+                payload_len_bytes = mm.read(8)
+                payload_len = struct.unpack('<Q', payload_len_bytes)[0]
+
+                # Read payload data
+                payload_data = mm.read(payload_len)
+
+                # Decode the new payload for comparison
+                new_decoded = {{structure_name}}()
+                try:
+                    new_decoded.ParseFromString(payload_data)
+                except Exception as e:
+                    print(f"Error decoding payload for oracle: {e}", file=sys.stderr)
+                    notify_file.write(ORACLE_DECODE_FAIL)
+                    continue
+
+                # Compare the two decoded messages
+                if decoded.SerializeToString() == new_decoded.SerializeToString():
+                    notify_file.write(ORACLE_SUCCESS)
+                else:
+                    notify_file.write(ORACLE_CMP_FAIL)
+
+            else:
+                print(f"Unrecognized notification value: {notify_val[0]:02x}", file=sys.stderr)
+                break
+
+    except Exception as e:
+        print(f"Error in main loop: {e}", file=sys.stderr)
+        return 1
+
+    finally:
+        try:
+            mm.close()
+            notify_file.close()
+        except:
+            pass
+
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

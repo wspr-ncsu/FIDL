@@ -1,0 +1,10 @@
+TaggedConstraintComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TAGGED TYPE WITH CONSTRAINT COMBINATION
+-- Tests tagged types with constraints
+-- ========================================
+
+TestTaggedConstraint ::= [APPLICATION 1] IMPLICIT INTEGER (0..255)
+
+END

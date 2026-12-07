@@ -1,0 +1,22 @@
+// Feature test: Proto2 group fields
+// Tests the proto2 "group" field type, which is a legacy feature that
+// simultaneously defines an inline nested message and a field using it.
+// Groups use start-group/end-group wire types (3 and 4) instead of
+// length-delimited encoding. Support is deprecated and varies by compiler.
+syntax = "proto2";
+
+package feature_proto2_group;
+
+message Proto2GroupMessage {
+  optional string name = 1;
+  optional group Details = 2 {
+    required string kind    = 3;
+    optional int32  value   = 4;
+    optional bool   enabled = 5;
+  }
+  optional group Metadata = 6 {
+    optional string key   = 7;
+    optional string value = 8;
+  }
+  repeated int32 scores = 9;
+}

@@ -1,0 +1,9 @@
+TypeParamTest DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+SetupRelease { ElementTypeParam } ::= CHOICE {
+    setup           ElementTypeParam
+}
+TestParamSizeConstraint {INTEGER:maxSize} ::= SEQUENCE { test IA5String (SIZE(0..maxSize)) }
+TestParamSizeConstraint2 {INTEGER:maxSize} ::= CHOICE { test2 IA5String (SIZE(0..maxSize)) }
+
+END

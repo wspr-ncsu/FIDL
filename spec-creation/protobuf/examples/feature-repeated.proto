@@ -1,0 +1,12 @@
+// Feature test: Repeated fields (arrays/lists)
+// Tests protobuf repeated fields with various types.
+syntax = "proto3";
+
+package feature_repeated;
+
+message RepeatedMessage {
+  repeated int32 int_list = 1;
+  repeated string string_list = 2;
+  repeated double double_list = 3;
+  repeated bool bool_list = 4;
+}

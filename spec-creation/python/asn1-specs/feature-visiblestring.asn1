@@ -1,0 +1,10 @@
+VisibleStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VisibleString TYPE TESTING
+-- Tests visible string functionality
+-- ========================================
+
+TestVisibleString ::= VisibleString
+
+END

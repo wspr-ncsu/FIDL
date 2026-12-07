@@ -1,0 +1,27 @@
+ComponentRelationConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- COMPONENT RELATION CONSTRAINT
+-- Tests a component relation constraint ({ObjectSet}{@field}), which ties
+-- an open type field to the value of a sibling component (X.682 clause 10.7).
+-- ~165 occurrences across the real-world corpus (3GPP protocolIEs idiom)
+-- ========================================
+
+MESSAGE ::= CLASS {
+    &id      INTEGER UNIQUE,
+    &Value
+} WITH SYNTAX {
+    ID &id VALUE &Value
+}
+
+intMessage  MESSAGE ::= { ID 1 VALUE INTEGER }
+boolMessage MESSAGE ::= { ID 2 VALUE BOOLEAN }
+
+MessageSet MESSAGE ::= { intMessage | boolMessage }
+
+TestComponentRelationConstraint ::= SEQUENCE {
+    id       MESSAGE.&id    ({MessageSet}),
+    value    MESSAGE.&Value ({MessageSet}{@id})
+}
+
+END

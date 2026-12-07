@@ -1,0 +1,11 @@
+TimeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TIME TYPE
+-- Tests TIME (X.680:2015 clause 38, universal tag 14)
+-- The general time type superseding UTCTime / GeneralizedTime
+-- ========================================
+
+TestTime ::= TIME
+
+END

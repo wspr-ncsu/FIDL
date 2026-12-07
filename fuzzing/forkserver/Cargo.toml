@@ -1,0 +1,40 @@
+[package]
+name = "differential_harness"
+version = "0.15.4"
+edition = "2021"
+
+[dependencies]
+libafl = { version = "0.15.4", features = ["regex", "statsd_monitor"] }
+libafl_bolts = "0.15.4"
+log = { version = "0.4.29", features = ["release_max_level_info"] }
+libc = "0.2"
+clap = { version = "4.5", features = ["derive"] }
+rasn = { path = "../librasn/rasn" }
+inventory = "0.3"
+asn1_types = { path = "../asn1_types" }
+protobuf_types = { path = "../protobuf_types" }
+chrono = { version = "0.4.43", default-features = false, features = ["alloc"] }
+
+# Protobuf support
+prost = "0.13"
+prost-types = "0.13"
+prost-reflect = "0.14"
+
+# Bandit serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+csv = "1.3"
+
+# Enum utilities
+num_enum = "0.7"
+num-bigint = { version = "0.4", features = ["rand"] }
+regex = "1"
+blake3 = "1"
+
+[dev-dependencies]
+tempfile = "3"
+serial_test = "3.3"
+
+[build-dependencies]
+prost = "0.13"
+prost-types = "0.13"

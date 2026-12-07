@@ -1,0 +1,36 @@
+// Feature test: Multiple top-level messages and enums in one file
+// Tests that compilers handle files with several peer-level messages and
+// enum types, including cross-references between them within one file.
+syntax = "proto3";
+
+package feature_multi_message;
+
+enum GlobalStatus {
+  GLOBAL_STATUS_UNKNOWN  = 0;
+  GLOBAL_STATUS_ACTIVE   = 1;
+  GLOBAL_STATUS_INACTIVE = 2;
+  GLOBAL_STATUS_ARCHIVED = 3;
+}
+
+message FirstMessage {
+  string name  = 1;
+  int32  count = 2;
+}
+
+message SecondMessage {
+  FirstMessage  first  = 1;
+  GlobalStatus  status = 2;
+  repeated string tags = 3;
+}
+
+message ThirdMessage {
+  repeated SecondMessage items  = 1;
+  bool                   flag   = 2;
+  GlobalStatus           status = 3;
+}
+
+message FourthMessage {
+  FirstMessage   first  = 1;
+  SecondMessage  second = 2;
+  ThirdMessage   third  = 3;
+}

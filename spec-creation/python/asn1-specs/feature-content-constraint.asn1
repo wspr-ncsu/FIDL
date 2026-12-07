@@ -1,0 +1,10 @@
+ContentConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CONTENT CONSTRAINT TESTING
+-- Tests content constraint functionality
+-- ========================================
+
+TestContentConstraint ::= OCTET STRING (CONTAINING INTEGER)
+
+END

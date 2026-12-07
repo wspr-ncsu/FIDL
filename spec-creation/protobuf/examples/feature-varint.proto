@@ -1,0 +1,15 @@
+// Feature test: Varint-encoded integer types
+// Tests all protobuf integer types that use variable-length encoding.
+syntax = "proto3";
+
+package feature_varint;
+
+message VarintMessage {
+  int32 val_int32 = 1;
+  int64 val_int64 = 2;
+  uint32 val_uint32 = 3;
+  uint64 val_uint64 = 4;
+  sint32 val_sint32 = 5;
+  sint64 val_sint64 = 6;
+  bool val_bool = 7;
+}

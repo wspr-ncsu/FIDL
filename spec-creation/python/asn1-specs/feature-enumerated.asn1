@@ -1,0 +1,10 @@
+EnumeratedTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- ENUMERATED TYPE TESTING
+-- Tests basic enumerated functionality
+-- ========================================
+
+TestEnumerated ::= ENUMERATED { red(0), green(1), blue(2) }
+
+END

@@ -1,0 +1,14 @@
+SequenceTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE TYPE TESTING
+-- Tests basic sequence functionality
+-- ========================================
+
+TestSequence ::= SEQUENCE {
+    field1 INTEGER,
+    field2 BOOLEAN,
+    field3 UTF8String
+}
+
+END

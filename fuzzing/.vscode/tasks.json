@@ -1,0 +1,119 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "command": "cargo",
+            "args": ["build"],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "label": "rust: cargo build"
+        },
+        {
+            "type": "shell",
+            "command": "cargo",
+            "args": ["build", "--release"],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": "build",
+            "label": "rust: cargo build --release"
+        },
+        {
+            "type": "shell",
+            "command": "cargo",
+            "args": ["test"],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": "test",
+            "label": "rust: cargo test"
+        },
+        {
+            "type": "shell",
+            "command": "cargo",
+            "args": ["check"],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": "build",
+            "label": "rust: cargo check"
+        },
+        {
+            "type": "shell",
+            "command": "cargo",
+            "args": ["clippy"],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": "build",
+            "label": "rust: cargo clippy"
+        },
+        {
+            "type": "shell",
+            "label": "Run Fuzzer (3 secondaries)",
+            "command": "cargo",
+            "args": [
+                "run",
+                "--release",
+                "--",
+                "/data/git/idl-diff/harness/build/asn1c_derecode_FANSAirwayIdentifier_uper",
+                "--",
+                "/data/git/idl-diff/harness/build/asn1scc_derecode_FANSAirwayIdentifier_uper",
+                "--",
+                "/data/git/idl-diff/harness/rasn/target/debug/rasn_FANSAirwayIdentifier_uper"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "type": "shell",
+            "label": "Run Fuzzer (2 secondaries)",
+            "command": "cargo",
+            "args": [
+                "run",
+                "--release",
+                "--",
+                "/data/git/idl-diff/harness/build/asn1c_derecode_FANSAirwayIdentifier_uper",
+                "--",
+                "/data/git/idl-diff/harness/build/asn1scc_derecode_FANSAirwayIdentifier_uper"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/forkserver"
+            },
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

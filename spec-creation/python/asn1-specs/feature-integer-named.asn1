@@ -1,0 +1,10 @@
+IntegerNamedTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH NAMED VALUES
+-- Tests integer with named constants
+-- ========================================
+
+TestIntegerNamed ::= INTEGER { zero(0), one(1), maximum(255) }
+
+END

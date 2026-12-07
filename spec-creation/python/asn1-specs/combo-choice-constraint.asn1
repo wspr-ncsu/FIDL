@@ -1,0 +1,14 @@
+ChoiceConstraintComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CHOICE WITH CONSTRAINED ALTERNATIVES COMBINATION
+-- Tests CHOICE with constraints on alternatives
+-- ========================================
+
+TestChoiceConstraint ::= CHOICE {
+    number INTEGER (0..100),
+    testGeneralStringWithSize GeneralString (SIZE(1..200)),
+    flag   BOOLEAN
+}
+
+END

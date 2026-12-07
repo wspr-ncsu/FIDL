@@ -1,0 +1,25 @@
+[fuzzing]
+max_executions = 500000
+fuzzer_path = "/data/git/differential_harness/forkserver/target/release/differential_harness"
+seeds_dir = "/data/git/differential_harness/forkserver/seeds"
+protobuf_specs_dir = "/data/git/idl-diff/protobuf/simplified_specs"
+
+[[secondaries]]
+name = "protobuf_c"
+path = "/data/git/idl-diff/protobuf/build/build/protobuf_c_derecode_{type}"
+format = "protobuf"
+
+# [[secondaries]]
+# name = "protobuf_cpp"
+# path = "/data/git/idl-diff/protobuf/build/build/protobuf_cpp_derecode_{type}"
+# format = "protobuf"
+
+[[secondaries]]
+name = "protobuf_prost"
+path = "/data/git/idl-diff/protobuf/build/prost/target/release/protobuf_prost_{type}"
+format = "protobuf"
+
+[[secondaries]]
+name = "protobuf_go"
+path = "/data/git/idl-diff/protobuf/build/go/{type}"
+format = "protobuf"

@@ -1,0 +1,32 @@
+ImportsTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- IMPORTS AND EXPORTS ACROSS MODULES
+-- Tests cross-module IMPORTS/EXPORTS (X.680 clause 13).
+-- 90 of the 142 real-world corpus files use IMPORTS, but every spec in
+-- this folder is single-module
+-- ========================================
+
+IMPORTS
+    BaseInteger, BaseRecord
+        FROM ImportsBaseTestModule;
+
+TestImports ::= SEQUENCE {
+    value   BaseInteger,
+    record  BaseRecord
+}
+
+END
+
+ImportsBaseTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+EXPORTS BaseInteger, BaseRecord;
+
+BaseInteger ::= INTEGER (0..255)
+
+BaseRecord ::= SEQUENCE {
+    id    BaseInteger,
+    name  UTF8String (SIZE(1..32))
+}
+
+END

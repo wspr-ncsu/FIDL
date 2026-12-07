@@ -1,0 +1,11 @@
+IntegerSingleValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH SINGLE VALUE CONSTRAINT
+-- Tests a single value constraint, which pins the type to one value
+-- ========================================
+
+TestIntegerSingleValue      ::= INTEGER (5)
+TestIntegerSingleValueUnion ::= INTEGER (5 | 10 | 15)
+
+END

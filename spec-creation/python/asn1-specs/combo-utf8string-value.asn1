@@ -1,0 +1,10 @@
+UTF8StringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UTF8String WITH VALUE CONSTRAINT COMBINATION
+-- Tests UTF8String with pattern-like value constraint combination
+-- ========================================
+
+TestUTF8StringWithValue ::= UTF8String (FROM("A".."Z" | "a".."z" | "0".."9" | " "))
+
+END

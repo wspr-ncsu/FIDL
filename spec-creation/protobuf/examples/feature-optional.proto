@@ -1,0 +1,13 @@
+// Feature test: Optional fields (proto3 explicit optional)
+// Tests proto3 explicit optional keyword for field presence tracking.
+syntax = "proto3";
+
+package feature_optional;
+
+message OptionalMessage {
+  optional int32 opt_int = 1;
+  optional string opt_string = 2;
+  optional bool opt_bool = 3;
+  optional double opt_double = 4;
+  int32 required_int = 5;
+}

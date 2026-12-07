@@ -1,0 +1,10 @@
+UniversalStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UniversalString WITH SIZE CONSTRAINT COMBINATION
+-- Tests UniversalString with size constraint combination
+-- ========================================
+
+TestUniversalStringWithSize ::= UniversalString (SIZE(1..100))
+
+END

@@ -1,0 +1,13 @@
+IntegerLargeRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH LARGE RANGE CONSTRAINTS
+-- Tests range endpoints at and beyond 32- and 64-bit boundaries, where
+-- compiler backends must widen their generated integer representation
+-- ========================================
+
+TestInteger32       ::= INTEGER (0..4294967295)
+TestInteger64       ::= INTEGER (0..18446744073709551615)
+TestIntegerSigned64 ::= INTEGER (-9223372036854775808..9223372036854775807)
+
+END

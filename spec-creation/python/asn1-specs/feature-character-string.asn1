@@ -1,0 +1,11 @@
+CharacterStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CHARACTER STRING TYPE
+-- Tests unrestricted CHARACTER STRING (X.680 44, universal tag 29)
+-- Distinct from the restricted character string types
+-- ========================================
+
+TestCharacterString ::= CHARACTER STRING
+
+END

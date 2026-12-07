@@ -1,0 +1,33 @@
+# Evaluation Configuration: Custom Mutator (structure-aware mutations)
+# 2-hour per-type budget for evaluation comparison
+
+[fuzzing]
+max_executions = 500000
+max_restart_attempts = 3
+max_time_secs = 7200
+disable_custom_mutator = false
+
+fuzzer_path = "/data/git/differential_harness/forkserver/target/release/differential_harness"
+asn1_specs_dir = "/data/git/idl-diff/python/simplified_specs"
+seeds_dir = "/data/git/differential_harness/forkserver/seeds"
+python_path = "/data/git/idl-diff/harness/venv/bin/python"
+
+[[secondaries]]
+name = "asn1c"
+path = "/data/git/idl-diff/harness/build/asn1c_derecode_{type}_{encoding}"
+encodings = ["uper", "ber", "oer", "aper", "xer", "jer"]
+
+[[secondaries]]
+name = "rasn"
+path = "/data/git/idl-diff/harness/rasn/target/release/rasn_{type}_{encoding}"
+encodings = ["uper", "ber", "oer", "aper", "xer", "jer"]
+
+[[secondaries]]
+name = "asn1scc"
+path = "/data/git/idl-diff/harness/build/asn1scc_derecode_{type}_{encoding}"
+encodings = ["uper"]
+
+[[secondaries]]
+name = "asn1tools"
+path = "python /data/git/idl-diff/harness/asn1tools/secondary_asn1tools.py {asn1_file} {encoding} {type}"
+encodings = ["uper", "ber", "oer", "xer", "jer"]

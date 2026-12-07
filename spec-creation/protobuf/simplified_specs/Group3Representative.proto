@@ -1,0 +1,369 @@
+syntax = "proto3";
+
+package group3_representative;
+
+// Generated representative protobuf specification
+// Compatible compilers: protobuf_c, protobuf_cpp, protobuf_python
+// Features: import, import-public
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+enum ListType {
+  REMINDERS = 0;
+  CHECKLIST = 1;
+}
+
+enum TreeEnsemblePostEvaluationTransform {
+  NoTransform = 0;
+  Classification_SoftMax = 1;
+  Regression_Logistic = 2;
+  Classification_SoftMaxWithZeroClassReference = 3;
+}
+
+message AccountDeletionComplete {
+  string undelete_token = 1;
+  uint32 undelete_days = 2;
+}
+
+message AcoshLayerParams {
+}
+
+message AddItemRequest {
+  int64 list_id = 1;
+  string title = 2;
+  bool completed = 3;
+}
+
+message AddItemResponse {
+  Item item = 1;
+}
+
+message Amount {
+  string denom = 1;
+  string amount = 2;
+}
+
+message ArrayFeatureType {
+  enum ArrayDataType {
+    INVALID_ARRAY_DATA_TYPE = 0;
+    FLOAT32 = 65568;
+    DOUBLE = 65600;
+    INT32 = 131104;
+    FLOAT16 = 65552;
+  }
+  message Shape {
+    repeated int64 shape = 1;
+  }
+  message EnumeratedShapes {
+    repeated Shape shapes = 1;
+  }
+  message ShapeRange {
+    repeated SizeRange sizeRanges = 1;
+  }
+  repeated int64 shape = 1;
+  ArrayDataType dataType = 2;
+  oneof ShapeFlexibility {
+    EnumeratedShapes enumeratedShapes = 21;
+    ShapeRange shapeRange = 31;
+  }
+  oneof defaultOptionalValue {
+    int32 intDefaultValue = 41;
+    float floatDefaultValue = 51;
+    double doubleDefaultValue = 61;
+  }
+}
+
+message BoolParameter {
+  bool defaultValue = 1;
+}
+
+message CallMetricData {
+  string metric_name = 1;
+  int64 num_calls_finished_with_metric = 2;
+  double total_metric_value = 3;
+}
+
+message CreateListRequest {
+  string name = 1;
+}
+
+message CreateListResponse {
+  message Status {
+    sint32 code = 1;
+  }
+  List list = 1;
+  Status status = 2;
+}
+
+message DateTime {
+  int32 year = 1;
+  int32 month = 2;
+  int32 day = 3;
+  int32 hours = 4;
+  int32 minutes = 5;
+  int32 seconds = 6;
+  int32 nanos = 7;
+  oneof time_offset {
+    google.protobuf.Duration utc_offset = 8;
+    TimeZone time_zone = 9;
+  }
+}
+
+message DictionaryFeatureType {
+  oneof KeyType {
+    Int64FeatureType int64KeyType = 1;
+    StringFeatureType stringKeyType = 2;
+  }
+}
+
+message DoubleFeatureType {
+}
+
+message DoubleVector {
+  repeated double vector = 1;
+}
+
+message FeatureDescription {
+  string name = 1;
+  string shortDescription = 2;
+  FeatureType type = 3;
+}
+
+message FeatureType {
+  bool isOptional = 1000;
+  oneof Type {
+    Int64FeatureType int64Type = 1;
+    DoubleFeatureType doubleType = 2;
+    StringFeatureType stringType = 3;
+    ImageFeatureType imageType = 4;
+    ArrayFeatureType multiArrayType = 5;
+    DictionaryFeatureType dictionaryType = 6;
+    SequenceFeatureType sequenceType = 7;
+    StateFeatureType stateType = 8;
+  }
+}
+
+message FollowedUsersRequest {
+  bool force_reload = 1;
+}
+
+message FullReadStatsView {
+  ReadIterationStats read_iteration_stats = 1;
+  RequestLatencyStats request_latency_stats = 2;
+}
+
+message FunctionDescription {
+  string name = 1;
+  repeated FeatureDescription input = 2;
+  repeated FeatureDescription output = 3;
+  repeated FeatureDescription state = 6;
+  string predictedFeatureName = 4;
+  string predictedProbabilitiesName = 5;
+}
+
+message ImageFeatureType {
+  enum ColorSpace {
+    INVALID_COLOR_SPACE = 0;
+    GRAYSCALE = 10;
+    RGB = 20;
+    BGR = 30;
+    GRAYSCALE_FLOAT16 = 40;
+  }
+  message ImageSize {
+    uint64 width = 1;
+    uint64 height = 2;
+  }
+  message EnumeratedImageSizes {
+    repeated ImageSize sizes = 1;
+  }
+  message ImageSizeRange {
+    SizeRange widthRange = 1;
+    SizeRange heightRange = 2;
+  }
+  int64 width = 1;
+  int64 height = 2;
+  ColorSpace colorSpace = 3;
+  oneof SizeFlexibility {
+    EnumeratedImageSizes enumeratedSizes = 21;
+    ImageSizeRange imageSizeRange = 31;
+  }
+}
+
+message ImportMessage {
+  int32 d = 1;
+}
+
+message Int64FeatureType {
+}
+
+message InverseDistanceWeighting {
+}
+
+message Item {
+  enum Status {
+    PENDING = 0;
+    COMPLETED = 1;
+  }
+  int64 id = 1;
+  string title = 2;
+  Status completed = 3;
+  google.protobuf.Timestamp created_at = 4;
+  ListItemDetails details = 5;
+}
+
+message LightStatus {
+  int32 brake_visible_probability = 1;
+  int32 brake_switch_on_probability = 2;
+  int32 left_turn_visible_probability = 3;
+  int32 left_turn_switch_on_probability = 4;
+  int32 right_turn_visible_probability = 5;
+  int32 right_turn_switch_on_probability = 6;
+}
+
+message List {
+  int64 id = 1;
+  string name = 2;
+  ListType type = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Any details = 5;
+}
+
+message ListItemDetails {
+  string notes = 1;
+}
+
+message Metadata {
+  string shortDescription = 1;
+  string versionString = 2;
+  string author = 3;
+  string license = 4;
+  map<string, string> userDefined = 100;
+}
+
+message ModelDescription {
+  repeated FunctionDescription functions = 20;
+  string defaultFunctionName = 21;
+  Metadata metadata = 100;
+  repeated FeatureDescription input = 1;
+  repeated FeatureDescription output = 10;
+  repeated FeatureDescription state = 13;
+  string predictedFeatureName = 11;
+  string predictedProbabilitiesName = 12;
+  repeated FeatureDescription trainingInput = 50;
+}
+
+message ReadIterationStats {
+  int64 rows_seen_count = 1;
+  int64 rows_returned_count = 2;
+  int64 cells_seen_count = 3;
+  int64 cells_returned_count = 4;
+}
+
+message RequestLatencyStats {
+  google.protobuf.Duration frontend_server_latency = 1;
+}
+
+message SequenceFeatureType {
+  SizeRange sizeRange = 101;
+  oneof Type {
+    Int64FeatureType int64Type = 1;
+    StringFeatureType stringType = 3;
+  }
+}
+
+message SetRouteFilterConfig {
+  string cluster_override = 1;
+  google.protobuf.Duration idle_timeout_override = 2;
+}
+
+message SizeRange {
+  uint64 lowerBound = 1;
+  int64 upperBound = 2;
+}
+
+message SparseNode {
+  int32 index = 1;
+  double value = 2;
+}
+
+message StateFeatureType {
+  oneof Type {
+    ArrayFeatureType arrayType = 1;
+  }
+}
+
+message StringFeatureType {
+}
+
+message TimeZone {
+  string id = 1;
+  string version = 2;
+}
+
+message TreeEnsembleParameters {
+  message TreeNode {
+    enum TreeNodeBehavior {
+      BranchOnValueLessThanEqual = 0;
+      BranchOnValueLessThan = 1;
+      BranchOnValueGreaterThanEqual = 2;
+      BranchOnValueGreaterThan = 3;
+      BranchOnValueEqual = 4;
+      BranchOnValueNotEqual = 5;
+      LeafNode = 6;
+    }
+    message EvaluationInfo {
+      uint64 evaluationIndex = 1;
+      double evaluationValue = 2;
+    }
+    uint64 treeId = 1;
+    uint64 nodeId = 2;
+    TreeNodeBehavior nodeBehavior = 3;
+    uint64 branchFeatureIndex = 10;
+    double branchFeatureValue = 11;
+    uint64 trueChildNodeId = 12;
+    uint64 falseChildNodeId = 13;
+    bool missingValueTracksTrueChild = 14;
+    repeated EvaluationInfo evaluationInfo = 20;
+    double relativeHitRate = 30;
+  }
+  repeated TreeNode nodes = 1;
+  uint64 numPredictionDimensions = 2;
+  repeated double basePredictionValue = 3;
+}
+
+message TreeEnsembleRegressor {
+  TreeEnsembleParameters treeEnsemble = 1;
+  TreeEnsemblePostEvaluationTransform postEvaluationTransform = 2;
+}
+
+message Txs {
+  string to = 1;
+  string token_id = 2;
+  string amount = 3;
+}
+
+message WordEmbedding {
+  uint32 revision = 1;
+  string language = 10;
+  bytes modelParameterData = 100;
+}
+
+message Workflow {
+  string name = 1;
+  repeated WorkflowStep steps = 2;
+}
+
+message WorkflowCommand {
+  repeated string args = 1;
+}
+
+message WorkflowStep {
+  WorkflowCommand command = 1;
+}
+
+service Todo {
+  rpc CreateList(CreateListRequest) returns (CreateListResponse);
+  rpc AddItem(AddItemRequest) returns (AddItemResponse);
+}

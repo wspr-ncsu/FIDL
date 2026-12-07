@@ -1,0 +1,59 @@
+// Feature test: Service and RPC definitions
+// Tests protobuf service definitions with all four RPC streaming modes:
+// unary, server-streaming, client-streaming, and bidirectional streaming.
+// Service definitions do not affect message serialization; the message types
+// are the primary compile target.
+syntax = "proto3";
+
+package feature_service;
+
+message ServiceRequest {
+  string query   = 1;
+  int32  limit   = 2;
+  string cursor  = 3;
+}
+
+message ServiceResponse {
+  repeated string results      = 1;
+  int32           total_count  = 2;
+  string          next_cursor  = 3;
+}
+
+message StreamRequest {
+  string topic   = 1;
+  int64  seq_num = 2;
+}
+
+message StreamResponse {
+  string event     = 1;
+  int64  timestamp = 2;
+  bytes  payload   = 3;
+}
+
+message HealthRequest {
+  string service = 1;
+}
+
+message HealthResponse {
+  bool   healthy  = 1;
+  string message  = 2;
+}
+
+service ExampleService {
+  // Unary: single request, single response
+  rpc UnaryCall (ServiceRequest) returns (ServiceResponse);
+
+  // Server-streaming: single request, stream of responses
+  rpc ServerStream (ServiceRequest) returns (stream ServiceResponse);
+
+  // Client-streaming: stream of requests, single response
+  rpc ClientStream (stream StreamRequest) returns (StreamResponse);
+
+  // Bidirectional streaming: stream of requests, stream of responses
+  rpc BidiStream (stream StreamRequest) returns (stream StreamResponse);
+}
+
+service HealthService {
+  rpc Check (HealthRequest) returns (HealthResponse);
+  rpc Watch (HealthRequest) returns (stream HealthResponse);
+}

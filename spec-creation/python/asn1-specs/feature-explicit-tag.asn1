@@ -1,0 +1,10 @@
+ExplicitTagTestModule DEFINITIONS EXPLICIT TAGS ::= BEGIN
+
+-- ========================================
+-- EXPLICIT TAGGING TESTING
+-- Tests explicit tag functionality
+-- ========================================
+
+TestExplicitTag ::= [0] EXPLICIT INTEGER
+
+END

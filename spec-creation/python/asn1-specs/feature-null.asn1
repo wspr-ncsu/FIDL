@@ -1,0 +1,10 @@
+NullTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- NULL TYPE TESTING
+-- Tests basic null functionality
+-- ========================================
+
+TestNull ::= NULL
+
+END

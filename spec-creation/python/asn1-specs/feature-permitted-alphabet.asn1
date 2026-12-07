@@ -1,0 +1,11 @@
+PermittedAlphabetTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PERMITTED ALPHABET CONSTRAINT
+-- Tests the FROM permitted alphabet constraint (X.680 clause 51.6).
+-- Baseline for the numerous combo-*string-value.asn1 specs
+-- ========================================
+
+TestPermittedAlphabet ::= IA5String (FROM("A".."Z"))
+
+END

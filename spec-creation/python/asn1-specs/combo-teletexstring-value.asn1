@@ -1,0 +1,10 @@
+TeletexStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TELETEXSTRING WITH PERMITTED ALPHABET COMBINATION
+-- Tests TeletexString with permitted alphabet constraint
+-- ========================================
+
+TestTeletexStringValue ::= TeletexString (FROM("A".."Z" | "a".."z" | "0".."9" | " "))
+
+END

@@ -1,0 +1,11 @@
+// Proto2 schema with a required field, used by the RequiredFieldViolation
+// schema-aware mutator test.
+syntax = "proto2";
+
+package p2;
+
+message RequiredMessage {
+  required int32 id = 1;
+  optional string name = 2;
+  repeated int32 tags = 3;
+}

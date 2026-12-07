@@ -1,0 +1,15 @@
+SequenceDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE WITH DEFAULT VALUES COMBINATION
+-- Tests SEQUENCE with default value assignments
+-- ========================================
+
+TestSequenceDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    defaultField    INTEGER DEFAULT 42,
+    anotherDefault  BOOLEAN DEFAULT TRUE,
+    stringDefault   UTF8String DEFAULT "test"
+}
+
+END

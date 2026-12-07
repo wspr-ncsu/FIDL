@@ -1,0 +1,11 @@
+ISO646StringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- ISO646STRING TYPE
+-- Tests ISO646String, the ASN.1 synonym for VisibleString
+-- Compilers may or may not accept the alternate spelling
+-- ========================================
+
+TestISO646String ::= ISO646String
+
+END

@@ -1,0 +1,10 @@
+GraphicStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GRAPHIC STRING WITH VALUE CONSTRAINT COMBINATION
+-- Tests GraphicString with character set restrictions
+-- ========================================
+
+TestGraphicStringValue ::= GraphicString (FROM("A".."Z" | "a".."z" | "0".."9" | " " | "." | ","))
+
+END

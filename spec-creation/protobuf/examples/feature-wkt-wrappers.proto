@@ -1,0 +1,20 @@
+// Feature test: Well-known types - Scalar wrappers
+// Tests all nine google.protobuf wrapper types that make scalar fields
+// nullable (distinguishable from their zero/default value).
+syntax = "proto3";
+
+package feature_wkt_wrappers;
+
+import "google/protobuf/wrappers.proto";
+
+message WrappersMessage {
+  google.protobuf.DoubleValue dbl_val  = 1;
+  google.protobuf.FloatValue  flt_val  = 2;
+  google.protobuf.Int64Value  i64_val  = 3;
+  google.protobuf.UInt64Value u64_val  = 4;
+  google.protobuf.Int32Value  i32_val  = 5;
+  google.protobuf.UInt32Value u32_val  = 6;
+  google.protobuf.BoolValue   bool_val = 7;
+  google.protobuf.StringValue str_val  = 8;
+  google.protobuf.BytesValue  byt_val  = 9;
+}

@@ -1,0 +1,10 @@
+Group0Representative DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- Generated representative ASN.1 specification
+-- Compatible compilers: asn1c, asn1tools, esnacc
+-- Total features: ['feature-any-defined-by.asn1', 'feature-any.asn1']
+
+AlgorithmIdentifier ::= SEQUENCE { algorithm OBJECT IDENTIFIER, parameters ANY DEFINED BY algorithm OPTIONAL } -- from ASN.1 module PKIX1Explicit88 feature feature-any-defined-by.asn1
+PrivateExtension ::= SEQUENCE { extId OBJECT IDENTIFIER, extType ANY OPTIONAL } -- from ASN.1 module MAP-ExtensionDataTypes feature feature-any.asn1
+AnotherName ::= SEQUENCE { type-id OBJECT IDENTIFIER, value [0] EXPLICIT ANY DEFINED BY type-id } -- from ASN.1 module PKIX1Implicit88 feature feature-any-defined-by.asn1
+END

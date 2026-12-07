@@ -1,0 +1,10 @@
+VisibleStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VisibleString WITH VALUE CONSTRAINT COMBINATION
+-- Tests VisibleString with printable character value constraint combination
+-- ========================================
+
+TestVisibleStringWithValue ::= VisibleString (FROM(" ".."~"))
+
+END

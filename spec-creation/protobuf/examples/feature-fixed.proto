@@ -1,0 +1,14 @@
+// Feature test: Fixed-width numeric types
+// Tests all protobuf fixed-width integer and floating-point types.
+syntax = "proto3";
+
+package feature_fixed;
+
+message FixedMessage {
+  fixed32 val_fixed32 = 1;
+  fixed64 val_fixed64 = 2;
+  sfixed32 val_sfixed32 = 3;
+  sfixed64 val_sfixed64 = 4;
+  float val_float = 5;
+  double val_double = 6;
+}

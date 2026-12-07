@@ -1,0 +1,10 @@
+StringSizeValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- STRING WITH BOTH SIZE AND VALUE CONSTRAINTS COMBINATION
+-- Tests string with both size and character set constraints
+-- ========================================
+
+TestStringSizeValue ::= UTF8String ((SIZE(5..20)) ^ (FROM("A".."Z" | "a".."z" | "0".."9")))
+
+END

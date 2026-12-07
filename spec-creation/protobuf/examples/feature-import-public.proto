@@ -1,0 +1,21 @@
+// Feature test: Public (re-exported) import
+// Tests the "import public" directive, which re-exports an imported file's
+// symbols so that any file importing THIS file also transitively sees the
+// base file's types without a direct import statement.
+syntax = "proto3";
+
+package feature_import_public;
+
+import public "feature-import-base.proto";
+
+// Uses the publicly re-exported type
+message PublicReexportMessage {
+  feature_import_base.BaseMessage base  = 1;
+  string                          extra = 2;
+}
+
+// Another message to verify transitive access works at this level
+message PublicReexportContainer {
+  repeated PublicReexportMessage          entries  = 1;
+  feature_import_base.BaseResponse        response = 2;
+}

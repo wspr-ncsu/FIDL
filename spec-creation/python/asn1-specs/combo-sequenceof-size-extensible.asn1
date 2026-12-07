@@ -1,0 +1,11 @@
+SequenceOfSizeExtensibleComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE OF / SET OF WITH EXTENSIBLE SIZE COMBINATION
+-- Tests an extensible size constraint on the container types
+-- ========================================
+
+TestSequenceOfSizeExtensible ::= SEQUENCE (SIZE(1..10, ...)) OF INTEGER
+TestSetOfSizeExtensible      ::= SET (SIZE(1..5, ...)) OF PrintableString
+
+END

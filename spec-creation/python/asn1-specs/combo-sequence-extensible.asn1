@@ -1,0 +1,31 @@
+SequenceExtensibleComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE WITH EXTENSIBLE CONSTRAINT COMBINATION
+-- Tests SEQUENCE with extensible syntax for future alternatives
+-- ========================================
+
+TestSequenceExtensible ::= SEQUENCE {
+    number INTEGER,
+    ...
+}
+
+TestSequenceExtensible2 ::= SEQUENCE {
+    id       INTEGER,
+    id2      INTEGER (1..1000),
+    ...
+}
+TestSequenceExtensible3 ::= SEQUENCE {
+    id3      BIT STRING (SIZE (1..1000)),
+    id4      BIT STRING,
+    ...
+}
+
+TestSequenceExtensible4 ::= SEQUENCE {
+    id5       INTEGER,
+    id7       INTEGER (1..1000),
+    id8       BIT STRING (SIZE (1..1000)),
+    ...
+}
+
+END

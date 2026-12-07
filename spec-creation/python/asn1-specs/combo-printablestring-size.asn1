@@ -1,0 +1,10 @@
+PrintableStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PrintableString WITH SIZE CONSTRAINT COMBINATION
+-- Tests PrintableString with size constraint combination
+-- ========================================
+
+TestPrintableStringWithSize ::= PrintableString (SIZE(1..64))
+
+END

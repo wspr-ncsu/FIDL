@@ -1,0 +1,10 @@
+VideotexStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VideotexString WITH SIZE CONSTRAINT COMBINATION
+-- Tests VideotexString with size constraint combination
+-- ========================================
+
+TestVideotexStringWithSize ::= VideotexString (SIZE(1..48))
+
+END

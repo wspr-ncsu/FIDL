@@ -1,0 +1,14 @@
+BitStringSizeNamedComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BIT STRING WITH SIZE AND NAMED BITS COMBINATION
+-- Tests BIT STRING with both size constraints and named bits
+-- ========================================
+
+TestBitStringSizeNamed ::= BIT STRING {
+    flag1(0),
+    flag2(1),
+    flag3(2)
+} (SIZE(8))
+
+END

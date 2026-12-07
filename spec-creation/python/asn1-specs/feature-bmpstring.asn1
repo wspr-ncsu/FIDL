@@ -1,0 +1,10 @@
+BMPStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BMPString TYPE TESTING
+-- Tests Basic Multilingual Plane string functionality
+-- ========================================
+
+TestBMPString ::= BMPString
+
+END

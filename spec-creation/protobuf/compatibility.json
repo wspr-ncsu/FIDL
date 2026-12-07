@@ -1,0 +1,25 @@
+{
+	"protobuf_c": {
+		"encoding_types": ["protobuf"],
+		"language": "c"
+	},
+	"protobuf_cpp": {
+		"encoding_types": ["protobuf"],
+		"language": "cpp"
+	},
+	"protobuf_python": {
+		"encoding_types": ["protobuf"],
+		"language": "py"
+	},
+	"protobuf_prost": {
+		"encoding_types": ["protobuf"],
+		"language": "rs"
+	},
+	"protobuf_go": {
+		"encoding_types": ["protobuf"],
+		"language": "go"
+	},
+	"CMakeLists": {
+		"language": "txt"
+	}
+}

@@ -1,0 +1,10 @@
+UniversalStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UNIVERSAL STRING WITH VALUE CONSTRAINT COMBINATION
+-- Tests UniversalString with character set restrictions
+-- ========================================
+
+TestUniversalStringValue ::= UniversalString (FROM("A".."Z" | "a".."z" | "0".."9" | " "))
+
+END

@@ -1,0 +1,16 @@
+ChoiceExtensibleAdditionalComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CHOICE WITH EXTENSION ADDITIONS COMBINATION
+-- Tests an extensible CHOICE carrying alternatives after the marker
+-- ========================================
+
+TestChoiceExtensibleAdditional ::= CHOICE {
+    number  INTEGER,
+    flag    BOOLEAN,
+    ...,
+    text    UTF8String,
+    bits    BIT STRING
+}
+
+END

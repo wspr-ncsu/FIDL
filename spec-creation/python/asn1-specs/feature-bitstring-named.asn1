@@ -1,0 +1,10 @@
+BitStringNamedTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BIT STRING WITH NAMED BITS
+-- Tests bit string with named bit positions
+-- ========================================
+
+TestBitStringNamed ::= BIT STRING { bit0(0), bit1(1), bit7(7) }
+
+END

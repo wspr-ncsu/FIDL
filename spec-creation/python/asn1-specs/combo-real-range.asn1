@@ -1,0 +1,10 @@
+RealRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- REAL WITH RANGE CONSTRAINT COMBINATION
+-- Tests REAL with value range constraints
+-- ========================================
+
+TestRealRange ::= REAL (0.0..100.0)
+
+END

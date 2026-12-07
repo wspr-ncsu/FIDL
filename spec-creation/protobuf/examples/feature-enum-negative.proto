@@ -1,0 +1,29 @@
+// Feature test: Negative enum values
+// Tests that compilers handle enum values less than zero.
+// Proto3 allows negative enum values (they are encoded as varint with sign
+// extension, effectively as int32). The first value MUST be 0 per proto3 rules;
+// negative values may appear after that.
+syntax = "proto3";
+
+package feature_enum_negative;
+
+enum SignedEnum {
+  SIGNED_ENUM_ZERO        = 0;   // required: first value must be 0
+  SIGNED_ENUM_ONE         = 1;
+  SIGNED_ENUM_TWO         = 2;
+  SIGNED_ENUM_MINUS_ONE   = -1;
+  SIGNED_ENUM_MINUS_TWO   = -2;
+  SIGNED_ENUM_MINUS_THREE = -3;
+}
+
+enum Temperature {
+  TEMPERATURE_FREEZING      = 0;   // required: first value must be 0
+  TEMPERATURE_BOILING       = 100;
+  TEMPERATURE_ABSOLUTE_ZERO = -273;
+}
+
+message NegativeEnumMessage {
+  SignedEnum  value       = 1;
+  Temperature temperature = 2;
+  string      label       = 3;
+}

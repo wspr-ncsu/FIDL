@@ -1,0 +1,10 @@
+RealMultiRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- REAL WITH MULTIPLE RANGE CONSTRAINTS COMBINATION
+-- Tests REAL with complex multi-range value constraints
+-- ========================================
+
+TestRealMultiRange ::= REAL (0.0..10.0 | 50.0..100.0)
+
+END

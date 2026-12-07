@@ -1,0 +1,122 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Differential Fuzzer (3 secondaries)",
+			"program": "${workspaceFolder}/forkserver/target/debug/differential_harness",
+			"args": [
+				"--asn1-type",
+				"AMFRegionID",
+				"--timeout-seconds",
+				"60",
+				"--codec",
+				"uper",
+				"--seeds-dir",
+				"/data/git/differential_harness/forkserver/seeds",
+				"--",
+				"/data/git/idl-diff/harness/build/asn1c_derecode_AMFRegionID_uper",
+				"--",
+				"/data/git/idl-diff/harness/build/asn1scc_derecode_AMFRegionID_uper",
+				"--",
+				"/data/git/idl-diff/harness/rasn/target/debug/rasn_AMFRegionID_uper"
+			],
+			"cwd": "${workspaceFolder}/forkserver",
+			"preLaunchTask": "rust: cargo build",
+			"env": {
+				"RUST_BACKTRACE": "1"
+			},
+			"sourceLanguages": [
+				"rust"
+			],
+			"terminal": "integrated"
+		},
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Fuzzer (2 secondaries)",
+			"program": "${workspaceFolder}/forkserver/target/debug/differential_harness",
+			"args": [
+				"--asn1-type",
+				"RouteSectionType",
+				"--codec",
+				"uper",
+				"--seeds-dir",
+				"/data/git/differential_harness/forkserver/seeds",
+				"--",
+				"/data/git/idl-diff/harness/build/asn1c_derecode_RouteSectionType_uper",
+				"--",
+				"/data/git/idl-diff/harness/rasn/target/debug/rasn_RouteSectionType_uper"
+			],
+			"cwd": "${workspaceFolder}/forkserver",
+			"preLaunchTask": "rust: cargo build",
+			"env": {
+				"RUST_BACKTRACE": "1",
+				"RUST_LOG": "info"
+			},
+			"sourceLanguages": [
+				"rust"
+			],
+			"terminal": "integrated"
+		},
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Fuzzer (custom args)",
+			"program": "${workspaceFolder}/forkserver/target/debug/differential_harness",
+			"args": [],
+			"cwd": "${workspaceFolder}/forkserver",
+			"preLaunchTask": "rust: cargo build",
+			"env": {
+				"RUST_BACKTRACE": "1"
+			},
+			"sourceLanguages": [
+				"rust"
+			],
+			"terminal": "integrated"
+		},
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Release Build",
+			"program": "${workspaceFolder}/forkserver/target/release/differential_harness",
+			"args": [
+				"--seeds-dir",
+				"/data/git/differential_harness/forkserver/seeds",
+				"--",
+				"/data/git/idl-diff/harness/build/asn1c_derecode_FANSAirwayIdentifier_uper",
+				"--",
+				"/data/git/idl-diff/harness/build/asn1scc_derecode_FANSAirwayIdentifier_uper"
+			],
+			"cwd": "${workspaceFolder}/forkserver",
+			"preLaunchTask": "rust: cargo build --release",
+			"env": {
+				"RUST_BACKTRACE": "1"
+			},
+			"sourceLanguages": [
+				"rust"
+			],
+			"terminal": "integrated"
+		},
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Harness Automation",
+			"program": "${workspaceFolder}/harness_automation/target/debug/harness_automation",
+			"args": [
+				"--config",
+				"${workspaceFolder}/harness_automation/harness_config.toml"
+			],
+			"cwd": "${workspaceFolder}/harness_automation",
+			"preLaunchTask": "rust: cargo build",
+			"env": {
+				"RUST_BACKTRACE": "1"
+			},
+			"sourceLanguages": [
+				"rust"
+			],
+			"terminal": "integrated"
+		}
+	]
+}

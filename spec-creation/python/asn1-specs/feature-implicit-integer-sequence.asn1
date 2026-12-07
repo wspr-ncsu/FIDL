@@ -1,0 +1,10 @@
+ImplicitTagTestModule DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+-- ========================================
+-- IMPLICIT TAGGING TESTING
+-- Tests implicit tag functionality
+-- ========================================
+
+ExtensionAttribute ::= SEQUENCE { extension-attribute-type [0] IMPLICIT INTEGER }
+
+END

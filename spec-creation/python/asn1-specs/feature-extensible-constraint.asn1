@@ -1,0 +1,22 @@
+SizeConstraintExtensibleTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SIZE CONSTRAINT TESTING
+-- Tests size constraint functionality
+-- ========================================
+
+TestSizeConstraintExtensible ::= OCTET STRING (SIZE(16, ...))
+TestSizeConstraintExtensible2 ::= BIT STRING (SIZE(16, ...))
+TestSequence ::= SEQUENCE {
+	myBits BIT STRING (SIZE(1..160, ...)),
+	test INTEGER,
+	test2 INTEGER(100..200, ...),
+	...
+}
+TestSequence2 ::= SEQUENCE {
+	myBits2 BIT STRING (SIZE(1..160, ...)),
+	test3 INTEGER,
+	test4 INTEGER(100..200, ...)
+}
+
+END

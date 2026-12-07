@@ -1,0 +1,10 @@
+TelexStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TELEX STRING WITH VALUE CONSTRAINT COMBINATION
+-- Tests TelexString with character set restrictions
+-- ========================================
+
+TestTelexStringValue ::= TelexString (FROM("A".."Z" | "0".."9" | " "))
+
+END

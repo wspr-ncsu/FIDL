@@ -1,0 +1,30 @@
+// Feature test: Enum with allow_alias option
+// Tests the allow_alias = true enum option, which permits multiple enum
+// values to share the same numeric value (creating aliases).
+syntax = "proto3";
+
+package feature_enum_alias;
+
+enum AliasedStatus {
+  option allow_alias = true;
+  ALIASED_STATUS_UNKNOWN  = 0;
+  ALIASED_STATUS_STARTING = 1;
+  ALIASED_STATUS_RUNNING  = 1;  // alias for STARTING
+  ALIASED_STATUS_STOPPED  = 2;
+  ALIASED_STATUS_FINISHED = 2;  // alias for STOPPED
+  ALIASED_STATUS_ERROR    = 3;
+}
+
+enum ConnectionState {
+  option allow_alias = true;
+  CONNECTION_STATE_UNSET      = 0;
+  CONNECTION_STATE_OPEN       = 1;
+  CONNECTION_STATE_CONNECTED  = 1;  // alias
+  CONNECTION_STATE_CLOSED     = 2;
+}
+
+message AliasMessage {
+  AliasedStatus   status = 1;
+  ConnectionState conn   = 2;
+  string          label  = 3;
+}

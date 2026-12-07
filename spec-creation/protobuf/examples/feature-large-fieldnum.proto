@@ -1,0 +1,22 @@
+// Feature test: Large and boundary field numbers
+// Tests protobuf field number ranges.
+// Valid field numbers: 1 to 536,870,911 (2^29 - 1).
+// Field numbers 19000-19999 are reserved by the protobuf implementation
+// and must not be used; this file deliberately avoids that range.
+syntax = "proto3";
+
+package feature_large_fieldnum;
+
+message LargeFieldNumMessage {
+  // Small common numbers
+  int32  field_one      = 1;
+  string field_fifteen  = 15;
+  // Mid-range numbers (efficient multi-byte varint encoding)
+  int64  field_2047     = 2047;
+  bytes  field_16383    = 16383;
+  // Large numbers (outside 19000-19999 reserved range)
+  uint32 field_20000    = 20000;
+  uint64 field_1048575  = 1048575;
+  // Near-maximum field number (2^29 - 1 = 536870911)
+  bool   field_max      = 536870911;
+}

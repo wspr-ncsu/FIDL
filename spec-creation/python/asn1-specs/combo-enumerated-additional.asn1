@@ -1,0 +1,17 @@
+EnumeratedAdditionalComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- ENUMERATED WITH ADDITIONAL VALUES COMBINATION
+-- Tests ENUMERATED with extension additions (not just extensible)
+-- ========================================
+
+TestEnumeratedAdditional ::= ENUMERATED { 
+    red(0), 
+    green(1), 
+    blue(2),
+    ...,
+    yellow(3),
+    purple(4)
+}
+
+END

@@ -1,0 +1,12 @@
+EnumeratedConstraintComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- ENUMERATED WITH VALUE CONSTRAINT COMBINATION
+-- Tests subtyping an ENUMERATED down to a subset of its enumerations
+-- ========================================
+
+Colour ::= ENUMERATED { red(0), green(1), blue(2), yellow(3) }
+
+TestEnumeratedConstraint ::= Colour (red | green)
+
+END

@@ -1,0 +1,10 @@
+BMPStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BMP STRING WITH VALUE CONSTRAINT COMBINATION
+-- Tests BMPString with character set restrictions
+-- ========================================
+
+TestBMPStringValue ::= BMPString (FROM("A".."Z"))
+
+END

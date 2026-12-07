@@ -1,0 +1,10 @@
+TeletexStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TELETEXSTRING WITH SIZE CONSTRAINT COMBINATION
+-- Tests TeletexString with size constraint
+-- ========================================
+
+TestTeletexStringWithSize ::= TeletexString (SIZE(1..64))
+
+END

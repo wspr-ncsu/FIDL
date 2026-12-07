@@ -1,0 +1,10 @@
+PrivateTagTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- PRIVATE TAG TESTING
+-- Tests private use tagging
+-- ========================================
+
+TestPrivateTag ::= [PRIVATE 1] INTEGER
+
+END

@@ -1,0 +1,31 @@
+[package]
+name = "rasn-compiler-tests"
+workspace = ".."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[lib]
+
+[dependencies]
+rasn-compiler-derive = { path = "../rasn-compiler-derive" }
+rasn-compiler = { path = "../rasn-compiler" }
+rasn = { path = "../../rasn" }
+inventory = "0.3"
+rasn-derive = { path = "../../rasn/macros" }
+
+[dev-dependencies]
+tempfile = "3.8"
+bitvec = { version = "1" }
+bitvec-nom = { version = "0.2" }
+rasn-kerberos = { path = "../../rasn/standards/kerberos" }
+bytes = "1.10.0"
+num-bigint = "0.4.6"
+
+[build-dependencies]
+rasn-compiler = { path = "../rasn-compiler" }

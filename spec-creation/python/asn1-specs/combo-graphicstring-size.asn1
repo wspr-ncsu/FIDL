@@ -1,0 +1,10 @@
+GraphicStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GraphicString WITH SIZE CONSTRAINT COMBINATION
+-- Tests GraphicString with size constraint combination
+-- ========================================
+
+TestGraphicStringWithSize ::= GraphicString (SIZE(1..64))
+
+END

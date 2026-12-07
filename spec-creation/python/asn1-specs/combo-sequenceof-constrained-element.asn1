@@ -1,0 +1,12 @@
+SequenceOfConstrainedElementComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE OF WITH SIZE AND CONSTRAINED ELEMENT COMBINATION
+-- Tests a size-constrained SEQUENCE OF whose element type is itself
+-- constrained, so both outer and inner bounds must be honoured
+-- ========================================
+
+TestSequenceOfConstrainedElement ::= SEQUENCE (SIZE(1..10)) OF INTEGER (0..255)
+TestSetOfConstrainedElement      ::= SET (SIZE(1..5)) OF IA5String (SIZE(1..16))
+
+END

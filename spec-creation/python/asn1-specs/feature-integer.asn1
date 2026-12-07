@@ -1,0 +1,10 @@
+IntegerTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER TYPE TESTING
+-- Tests basic integer functionality
+-- ========================================
+
+TestInteger ::= INTEGER
+
+END

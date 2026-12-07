@@ -1,0 +1,20 @@
+// Feature test: Custom JSON field names via json_name option
+// Tests the [json_name = "..."] field option, which overrides the default
+// lowerCamelCase JSON key derived from the proto field name.
+syntax = "proto3";
+
+package feature_json_name;
+
+message JsonNameMessage {
+  string user_name     = 1 [json_name = "userName"];
+  int32  user_age      = 2 [json_name = "age"];
+  string email_address = 3 [json_name = "email"];
+  bool   is_active     = 4 [json_name = "active"];
+  bytes  profile_pic   = 5 [json_name = "profilePicture"];
+}
+
+message JsonNameNested {
+  JsonNameMessage  user         = 1 [json_name = "userRecord"];
+  repeated string  phone_nums   = 2 [json_name = "phones"];
+  int64            created_unix = 3 [json_name = "createdAt"];
+}

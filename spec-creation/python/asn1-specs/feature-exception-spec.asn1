@@ -1,0 +1,14 @@
+ExceptionSpecTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- EXCEPTION SPECIFICATION ON A CONSTRAINT
+-- Tests the exception marker ! trailing a ConstraintSpec
+-- (X.680 clause 49.1: Constraint ::= "(" ConstraintSpec ExceptionSpec ")").
+-- The extension-marker form lives in combo-extension-exception.asn1
+-- ========================================
+
+TestExceptionSpecConstraint   ::= INTEGER (0..100 ! 42)
+TestExceptionSpecTyped        ::= INTEGER (0..100 ! INTEGER : 42)
+TestExceptionSpecExtensible   ::= INTEGER (0..100, ... ! 42)
+
+END

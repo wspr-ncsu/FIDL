@@ -1,0 +1,10 @@
+SequenceOfSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE OF WITH SIZE CONSTRAINT COMBINATION
+-- Tests SEQUENCE OF with size constraints
+-- ========================================
+
+TestSequenceOfSize ::= SEQUENCE (SIZE(1..10)) OF INTEGER
+
+END

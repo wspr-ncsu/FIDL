@@ -1,0 +1,17 @@
+// Feature test: Self-referential (recursive) message
+// Tests that compilers handle messages that reference themselves.
+// This is the standard tree/linked-list pattern in protobuf.
+syntax = "proto3";
+
+package feature_recursive;
+
+message TreeNode {
+  string            value    = 1;
+  int32             weight   = 2;
+  repeated TreeNode children = 3;
+}
+
+message LinkedList {
+  string     data = 1;
+  LinkedList next = 2;
+}

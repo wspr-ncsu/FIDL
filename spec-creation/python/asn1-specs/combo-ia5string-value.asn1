@@ -1,0 +1,10 @@
+IA5StringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- IA5String WITH VALUE CONSTRAINT COMBINATION
+-- Tests IA5String with character set value constraint combination
+-- ========================================
+
+TestIA5StringWithValue ::= IA5String (FROM("a".."z" | "A".."Z" | "0".."9" | "@" | "."))
+
+END

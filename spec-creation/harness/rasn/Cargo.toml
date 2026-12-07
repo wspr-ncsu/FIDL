@@ -1,0 +1,4739 @@
+[package]
+name = "secondary-rasn"
+version = "0.1.0"
+edition = "2024"
+
+#[[bin]]
+#name = "example_encoder"
+#path = "src/example_encoder.rs"
+
+#name = "rasn_FANSAirport_uper"
+#path = "src/rasn_FANSAirport_uper.rs"
+
+[dependencies]
+lazy_static = "1.5.0"
+libc = "0.2.171"
+rasn = "0.28.0"
+rasn-compiler = "0.14"
+afl = "0.18"
+inventory = "0.3.21"
+
+[build-dependencies]
+rasn-compiler = "0.14"
+
+[features]
+debug_print = []
+default = []
+#default = ["debug_print"]
+
+# TODO: include dependency of actual file here
+
+
+
+
+
+
+
+[[bin]]
+name = "rasn_AerialUEsubscriptionInformation_aper"
+path = "src/bin/rasn_AerialUEsubscriptionInformation_aper.rs"
+
+[[bin]]
+name = "rasn_AerialUEsubscriptionInformation_ber"
+path = "src/bin/rasn_AerialUEsubscriptionInformation_ber.rs"
+
+[[bin]]
+name = "rasn_AerialUEsubscriptionInformation_jer"
+path = "src/bin/rasn_AerialUEsubscriptionInformation_jer.rs"
+
+[[bin]]
+name = "rasn_AerialUEsubscriptionInformation_oer"
+path = "src/bin/rasn_AerialUEsubscriptionInformation_oer.rs"
+
+[[bin]]
+name = "rasn_AerialUEsubscriptionInformation_uper"
+path = "src/bin/rasn_AerialUEsubscriptionInformation_uper.rs"
+
+[[bin]]
+name = "rasn_AerialUEsubscriptionInformation_xer"
+path = "src/bin/rasn_AerialUEsubscriptionInformation_xer.rs"
+
+[[bin]]
+name = "rasn_Alpha_aper"
+path = "src/bin/rasn_Alpha_aper.rs"
+
+[[bin]]
+name = "rasn_Alpha_ber"
+path = "src/bin/rasn_Alpha_ber.rs"
+
+[[bin]]
+name = "rasn_Alpha_jer"
+path = "src/bin/rasn_Alpha_jer.rs"
+
+[[bin]]
+name = "rasn_Alpha_oer"
+path = "src/bin/rasn_Alpha_oer.rs"
+
+[[bin]]
+name = "rasn_Alpha_uper"
+path = "src/bin/rasn_Alpha_uper.rs"
+
+[[bin]]
+name = "rasn_Alpha_xer"
+path = "src/bin/rasn_Alpha_xer.rs"
+
+[[bin]]
+name = "rasn_AMFRegionID_aper"
+path = "src/bin/rasn_AMFRegionID_aper.rs"
+
+[[bin]]
+name = "rasn_AMFRegionID_ber"
+path = "src/bin/rasn_AMFRegionID_ber.rs"
+
+[[bin]]
+name = "rasn_AMFRegionID_jer"
+path = "src/bin/rasn_AMFRegionID_jer.rs"
+
+[[bin]]
+name = "rasn_AMFRegionID_oer"
+path = "src/bin/rasn_AMFRegionID_oer.rs"
+
+[[bin]]
+name = "rasn_AMFRegionID_uper"
+path = "src/bin/rasn_AMFRegionID_uper.rs"
+
+[[bin]]
+name = "rasn_AMFRegionID_xer"
+path = "src/bin/rasn_AMFRegionID_xer.rs"
+
+[[bin]]
+name = "rasn_ANSI-41-NAS-Parameter_aper"
+path = "src/bin/rasn_ANSI-41-NAS-Parameter_aper.rs"
+
+[[bin]]
+name = "rasn_ANSI-41-NAS-Parameter_ber"
+path = "src/bin/rasn_ANSI-41-NAS-Parameter_ber.rs"
+
+[[bin]]
+name = "rasn_ANSI-41-NAS-Parameter_jer"
+path = "src/bin/rasn_ANSI-41-NAS-Parameter_jer.rs"
+
+[[bin]]
+name = "rasn_ANSI-41-NAS-Parameter_oer"
+path = "src/bin/rasn_ANSI-41-NAS-Parameter_oer.rs"
+
+[[bin]]
+name = "rasn_ANSI-41-NAS-Parameter_uper"
+path = "src/bin/rasn_ANSI-41-NAS-Parameter_uper.rs"
+
+[[bin]]
+name = "rasn_ANSI-41-NAS-Parameter_xer"
+path = "src/bin/rasn_ANSI-41-NAS-Parameter_xer.rs"
+
+[[bin]]
+name = "rasn_AreaEventType_aper"
+path = "src/bin/rasn_AreaEventType_aper.rs"
+
+[[bin]]
+name = "rasn_AreaEventType_ber"
+path = "src/bin/rasn_AreaEventType_ber.rs"
+
+[[bin]]
+name = "rasn_AreaEventType_jer"
+path = "src/bin/rasn_AreaEventType_jer.rs"
+
+[[bin]]
+name = "rasn_AreaEventType_oer"
+path = "src/bin/rasn_AreaEventType_oer.rs"
+
+[[bin]]
+name = "rasn_AreaEventType_uper"
+path = "src/bin/rasn_AreaEventType_uper.rs"
+
+[[bin]]
+name = "rasn_AreaEventType_xer"
+path = "src/bin/rasn_AreaEventType_xer.rs"
+
+[[bin]]
+name = "rasn_ATR_aper"
+path = "src/bin/rasn_ATR_aper.rs"
+
+[[bin]]
+name = "rasn_ATR_ber"
+path = "src/bin/rasn_ATR_ber.rs"
+
+[[bin]]
+name = "rasn_ATR_jer"
+path = "src/bin/rasn_ATR_jer.rs"
+
+[[bin]]
+name = "rasn_ATR_oer"
+path = "src/bin/rasn_ATR_oer.rs"
+
+[[bin]]
+name = "rasn_ATR_uper"
+path = "src/bin/rasn_ATR_uper.rs"
+
+[[bin]]
+name = "rasn_ATR_xer"
+path = "src/bin/rasn_ATR_xer.rs"
+
+[[bin]]
+name = "rasn_BasicConstraints_aper"
+path = "src/bin/rasn_BasicConstraints_aper.rs"
+
+[[bin]]
+name = "rasn_BasicConstraints_ber"
+path = "src/bin/rasn_BasicConstraints_ber.rs"
+
+[[bin]]
+name = "rasn_BasicConstraints_jer"
+path = "src/bin/rasn_BasicConstraints_jer.rs"
+
+[[bin]]
+name = "rasn_BasicConstraints_oer"
+path = "src/bin/rasn_BasicConstraints_oer.rs"
+
+[[bin]]
+name = "rasn_BasicConstraints_uper"
+path = "src/bin/rasn_BasicConstraints_uper.rs"
+
+[[bin]]
+name = "rasn_BasicConstraints_xer"
+path = "src/bin/rasn_BasicConstraints_xer.rs"
+
+[[bin]]
+name = "rasn_BasicVehicleRole_aper"
+path = "src/bin/rasn_BasicVehicleRole_aper.rs"
+
+[[bin]]
+name = "rasn_BasicVehicleRole_ber"
+path = "src/bin/rasn_BasicVehicleRole_ber.rs"
+
+[[bin]]
+name = "rasn_BasicVehicleRole_jer"
+path = "src/bin/rasn_BasicVehicleRole_jer.rs"
+
+[[bin]]
+name = "rasn_BasicVehicleRole_oer"
+path = "src/bin/rasn_BasicVehicleRole_oer.rs"
+
+[[bin]]
+name = "rasn_BasicVehicleRole_uper"
+path = "src/bin/rasn_BasicVehicleRole_uper.rs"
+
+[[bin]]
+name = "rasn_BasicVehicleRole_xer"
+path = "src/bin/rasn_BasicVehicleRole_xer.rs"
+
+[[bin]]
+name = "rasn_BetaOffsetsCrossPri-r17_aper"
+path = "src/bin/rasn_BetaOffsetsCrossPri-r17_aper.rs"
+
+[[bin]]
+name = "rasn_BetaOffsetsCrossPri-r17_ber"
+path = "src/bin/rasn_BetaOffsetsCrossPri-r17_ber.rs"
+
+[[bin]]
+name = "rasn_BetaOffsetsCrossPri-r17_jer"
+path = "src/bin/rasn_BetaOffsetsCrossPri-r17_jer.rs"
+
+[[bin]]
+name = "rasn_BetaOffsetsCrossPri-r17_oer"
+path = "src/bin/rasn_BetaOffsetsCrossPri-r17_oer.rs"
+
+[[bin]]
+name = "rasn_BetaOffsetsCrossPri-r17_uper"
+path = "src/bin/rasn_BetaOffsetsCrossPri-r17_uper.rs"
+
+[[bin]]
+name = "rasn_BetaOffsetsCrossPri-r17_xer"
+path = "src/bin/rasn_BetaOffsetsCrossPri-r17_xer.rs"
+
+[[bin]]
+name = "rasn_BWP_aper"
+path = "src/bin/rasn_BWP_aper.rs"
+
+[[bin]]
+name = "rasn_BWP_ber"
+path = "src/bin/rasn_BWP_ber.rs"
+
+[[bin]]
+name = "rasn_BWP_jer"
+path = "src/bin/rasn_BWP_jer.rs"
+
+[[bin]]
+name = "rasn_BWP_oer"
+path = "src/bin/rasn_BWP_oer.rs"
+
+[[bin]]
+name = "rasn_BWP_uper"
+path = "src/bin/rasn_BWP_uper.rs"
+
+[[bin]]
+name = "rasn_BWP_xer"
+path = "src/bin/rasn_BWP_xer.rs"
+
+[[bin]]
+name = "rasn_CancelAllWarningMessages_aper"
+path = "src/bin/rasn_CancelAllWarningMessages_aper.rs"
+
+[[bin]]
+name = "rasn_CancelAllWarningMessages_ber"
+path = "src/bin/rasn_CancelAllWarningMessages_ber.rs"
+
+[[bin]]
+name = "rasn_CancelAllWarningMessages_jer"
+path = "src/bin/rasn_CancelAllWarningMessages_jer.rs"
+
+[[bin]]
+name = "rasn_CancelAllWarningMessages_oer"
+path = "src/bin/rasn_CancelAllWarningMessages_oer.rs"
+
+[[bin]]
+name = "rasn_CancelAllWarningMessages_uper"
+path = "src/bin/rasn_CancelAllWarningMessages_uper.rs"
+
+[[bin]]
+name = "rasn_CancelAllWarningMessages_xer"
+path = "src/bin/rasn_CancelAllWarningMessages_xer.rs"
+
+[[bin]]
+name = "rasn_CA-ParametersNR-v1730_aper"
+path = "src/bin/rasn_CA-ParametersNR-v1730_aper.rs"
+
+[[bin]]
+name = "rasn_CA-ParametersNR-v1730_ber"
+path = "src/bin/rasn_CA-ParametersNR-v1730_ber.rs"
+
+[[bin]]
+name = "rasn_CA-ParametersNR-v1730_jer"
+path = "src/bin/rasn_CA-ParametersNR-v1730_jer.rs"
+
+[[bin]]
+name = "rasn_CA-ParametersNR-v1730_oer"
+path = "src/bin/rasn_CA-ParametersNR-v1730_oer.rs"
+
+[[bin]]
+name = "rasn_CA-ParametersNR-v1730_uper"
+path = "src/bin/rasn_CA-ParametersNR-v1730_uper.rs"
+
+[[bin]]
+name = "rasn_CA-ParametersNR-v1730_xer"
+path = "src/bin/rasn_CA-ParametersNR-v1730_xer.rs"
+
+[[bin]]
+name = "rasn_Cause_aper"
+path = "src/bin/rasn_Cause_aper.rs"
+
+[[bin]]
+name = "rasn_Cause_ber"
+path = "src/bin/rasn_Cause_ber.rs"
+
+[[bin]]
+name = "rasn_CauseCode_aper"
+path = "src/bin/rasn_CauseCode_aper.rs"
+
+[[bin]]
+name = "rasn_CauseCode_ber"
+path = "src/bin/rasn_CauseCode_ber.rs"
+
+[[bin]]
+name = "rasn_CauseCode_jer"
+path = "src/bin/rasn_CauseCode_jer.rs"
+
+[[bin]]
+name = "rasn_CauseCode_oer"
+path = "src/bin/rasn_CauseCode_oer.rs"
+
+[[bin]]
+name = "rasn_CauseCode_uper"
+path = "src/bin/rasn_CauseCode_uper.rs"
+
+[[bin]]
+name = "rasn_CauseCode_xer"
+path = "src/bin/rasn_CauseCode_xer.rs"
+
+[[bin]]
+name = "rasn_CauseE2node_aper"
+path = "src/bin/rasn_CauseE2node_aper.rs"
+
+[[bin]]
+name = "rasn_CauseE2node_ber"
+path = "src/bin/rasn_CauseE2node_ber.rs"
+
+[[bin]]
+name = "rasn_CauseE2node_jer"
+path = "src/bin/rasn_CauseE2node_jer.rs"
+
+[[bin]]
+name = "rasn_CauseE2node_oer"
+path = "src/bin/rasn_CauseE2node_oer.rs"
+
+[[bin]]
+name = "rasn_CauseE2node_uper"
+path = "src/bin/rasn_CauseE2node_uper.rs"
+
+[[bin]]
+name = "rasn_CauseE2node_xer"
+path = "src/bin/rasn_CauseE2node_xer.rs"
+
+[[bin]]
+name = "rasn_Cause_jer"
+path = "src/bin/rasn_Cause_jer.rs"
+
+[[bin]]
+name = "rasn_CauseMisc_aper"
+path = "src/bin/rasn_CauseMisc_aper.rs"
+
+[[bin]]
+name = "rasn_CauseMisc_ber"
+path = "src/bin/rasn_CauseMisc_ber.rs"
+
+[[bin]]
+name = "rasn_CauseMisc_jer"
+path = "src/bin/rasn_CauseMisc_jer.rs"
+
+[[bin]]
+name = "rasn_CauseMisc_oer"
+path = "src/bin/rasn_CauseMisc_oer.rs"
+
+[[bin]]
+name = "rasn_CauseMisc_uper"
+path = "src/bin/rasn_CauseMisc_uper.rs"
+
+[[bin]]
+name = "rasn_CauseMisc_xer"
+path = "src/bin/rasn_CauseMisc_xer.rs"
+
+[[bin]]
+name = "rasn_Cause_oer"
+path = "src/bin/rasn_Cause_oer.rs"
+
+[[bin]]
+name = "rasn_CauseProtocol_aper"
+path = "src/bin/rasn_CauseProtocol_aper.rs"
+
+[[bin]]
+name = "rasn_CauseProtocol_ber"
+path = "src/bin/rasn_CauseProtocol_ber.rs"
+
+[[bin]]
+name = "rasn_CauseProtocol_jer"
+path = "src/bin/rasn_CauseProtocol_jer.rs"
+
+[[bin]]
+name = "rasn_CauseProtocol_oer"
+path = "src/bin/rasn_CauseProtocol_oer.rs"
+
+[[bin]]
+name = "rasn_CauseProtocol_uper"
+path = "src/bin/rasn_CauseProtocol_uper.rs"
+
+[[bin]]
+name = "rasn_CauseProtocol_xer"
+path = "src/bin/rasn_CauseProtocol_xer.rs"
+
+[[bin]]
+name = "rasn_CauseRICrequest_aper"
+path = "src/bin/rasn_CauseRICrequest_aper.rs"
+
+[[bin]]
+name = "rasn_CauseRICrequest_ber"
+path = "src/bin/rasn_CauseRICrequest_ber.rs"
+
+[[bin]]
+name = "rasn_CauseRICrequest_jer"
+path = "src/bin/rasn_CauseRICrequest_jer.rs"
+
+[[bin]]
+name = "rasn_CauseRICrequest_oer"
+path = "src/bin/rasn_CauseRICrequest_oer.rs"
+
+[[bin]]
+name = "rasn_CauseRICrequest_uper"
+path = "src/bin/rasn_CauseRICrequest_uper.rs"
+
+[[bin]]
+name = "rasn_CauseRICrequest_xer"
+path = "src/bin/rasn_CauseRICrequest_xer.rs"
+
+[[bin]]
+name = "rasn_CauseRICservice_aper"
+path = "src/bin/rasn_CauseRICservice_aper.rs"
+
+[[bin]]
+name = "rasn_CauseRICservice_ber"
+path = "src/bin/rasn_CauseRICservice_ber.rs"
+
+[[bin]]
+name = "rasn_CauseRICservice_jer"
+path = "src/bin/rasn_CauseRICservice_jer.rs"
+
+[[bin]]
+name = "rasn_CauseRICservice_oer"
+path = "src/bin/rasn_CauseRICservice_oer.rs"
+
+[[bin]]
+name = "rasn_CauseRICservice_uper"
+path = "src/bin/rasn_CauseRICservice_uper.rs"
+
+[[bin]]
+name = "rasn_CauseRICservice_xer"
+path = "src/bin/rasn_CauseRICservice_xer.rs"
+
+[[bin]]
+name = "rasn_CauseTransport_aper"
+path = "src/bin/rasn_CauseTransport_aper.rs"
+
+[[bin]]
+name = "rasn_CauseTransport_ber"
+path = "src/bin/rasn_CauseTransport_ber.rs"
+
+[[bin]]
+name = "rasn_CauseTransport_jer"
+path = "src/bin/rasn_CauseTransport_jer.rs"
+
+[[bin]]
+name = "rasn_CauseTransport_oer"
+path = "src/bin/rasn_CauseTransport_oer.rs"
+
+[[bin]]
+name = "rasn_CauseTransport_uper"
+path = "src/bin/rasn_CauseTransport_uper.rs"
+
+[[bin]]
+name = "rasn_CauseTransport_xer"
+path = "src/bin/rasn_CauseTransport_xer.rs"
+
+[[bin]]
+name = "rasn_Cause_uper"
+path = "src/bin/rasn_Cause_uper.rs"
+
+[[bin]]
+name = "rasn_Cause_xer"
+path = "src/bin/rasn_Cause_xer.rs"
+
+[[bin]]
+name = "rasn_CellActivationCause_aper"
+path = "src/bin/rasn_CellActivationCause_aper.rs"
+
+[[bin]]
+name = "rasn_CellActivationCause_ber"
+path = "src/bin/rasn_CellActivationCause_ber.rs"
+
+[[bin]]
+name = "rasn_CellActivationCause_jer"
+path = "src/bin/rasn_CellActivationCause_jer.rs"
+
+[[bin]]
+name = "rasn_CellActivationCause_oer"
+path = "src/bin/rasn_CellActivationCause_oer.rs"
+
+[[bin]]
+name = "rasn_CellActivationCause_uper"
+path = "src/bin/rasn_CellActivationCause_uper.rs"
+
+[[bin]]
+name = "rasn_CellActivationCause_xer"
+path = "src/bin/rasn_CellActivationCause_xer.rs"
+
+[[bin]]
+name = "rasn_CellIdentity_aper"
+path = "src/bin/rasn_CellIdentity_aper.rs"
+
+[[bin]]
+name = "rasn_CellIdentity_ber"
+path = "src/bin/rasn_CellIdentity_ber.rs"
+
+[[bin]]
+name = "rasn_CellIdentity_jer"
+path = "src/bin/rasn_CellIdentity_jer.rs"
+
+[[bin]]
+name = "rasn_CellIdentity_oer"
+path = "src/bin/rasn_CellIdentity_oer.rs"
+
+[[bin]]
+name = "rasn_CellIdentity_uper"
+path = "src/bin/rasn_CellIdentity_uper.rs"
+
+[[bin]]
+name = "rasn_CellIdentity_xer"
+path = "src/bin/rasn_CellIdentity_xer.rs"
+
+[[bin]]
+name = "rasn_CellLoadReportingCause_aper"
+path = "src/bin/rasn_CellLoadReportingCause_aper.rs"
+
+[[bin]]
+name = "rasn_CellLoadReportingCause_ber"
+path = "src/bin/rasn_CellLoadReportingCause_ber.rs"
+
+[[bin]]
+name = "rasn_CellLoadReportingCause_jer"
+path = "src/bin/rasn_CellLoadReportingCause_jer.rs"
+
+[[bin]]
+name = "rasn_CellLoadReportingCause_oer"
+path = "src/bin/rasn_CellLoadReportingCause_oer.rs"
+
+[[bin]]
+name = "rasn_CellLoadReportingCause_uper"
+path = "src/bin/rasn_CellLoadReportingCause_uper.rs"
+
+[[bin]]
+name = "rasn_CellLoadReportingCause_xer"
+path = "src/bin/rasn_CellLoadReportingCause_xer.rs"
+
+[[bin]]
+name = "rasn_CellStateIndicationCause_aper"
+path = "src/bin/rasn_CellStateIndicationCause_aper.rs"
+
+[[bin]]
+name = "rasn_CellStateIndicationCause_ber"
+path = "src/bin/rasn_CellStateIndicationCause_ber.rs"
+
+[[bin]]
+name = "rasn_CellStateIndicationCause_jer"
+path = "src/bin/rasn_CellStateIndicationCause_jer.rs"
+
+[[bin]]
+name = "rasn_CellStateIndicationCause_oer"
+path = "src/bin/rasn_CellStateIndicationCause_oer.rs"
+
+[[bin]]
+name = "rasn_CellStateIndicationCause_uper"
+path = "src/bin/rasn_CellStateIndicationCause_uper.rs"
+
+[[bin]]
+name = "rasn_CellStateIndicationCause_xer"
+path = "src/bin/rasn_CellStateIndicationCause_xer.rs"
+
+[[bin]]
+name = "rasn_CID-InclusionInfo-r4_aper"
+path = "src/bin/rasn_CID-InclusionInfo-r4_aper.rs"
+
+[[bin]]
+name = "rasn_CID-InclusionInfo-r4_ber"
+path = "src/bin/rasn_CID-InclusionInfo-r4_ber.rs"
+
+[[bin]]
+name = "rasn_CID-InclusionInfo-r4_jer"
+path = "src/bin/rasn_CID-InclusionInfo-r4_jer.rs"
+
+[[bin]]
+name = "rasn_CID-InclusionInfo-r4_oer"
+path = "src/bin/rasn_CID-InclusionInfo-r4_oer.rs"
+
+[[bin]]
+name = "rasn_CID-InclusionInfo-r4_uper"
+path = "src/bin/rasn_CID-InclusionInfo-r4_uper.rs"
+
+[[bin]]
+name = "rasn_CID-InclusionInfo-r4_xer"
+path = "src/bin/rasn_CID-InclusionInfo-r4_xer.rs"
+
+[[bin]]
+name = "rasn_CircularArea_aper"
+path = "src/bin/rasn_CircularArea_aper.rs"
+
+[[bin]]
+name = "rasn_CircularArea_ber"
+path = "src/bin/rasn_CircularArea_ber.rs"
+
+[[bin]]
+name = "rasn_CircularArea_jer"
+path = "src/bin/rasn_CircularArea_jer.rs"
+
+[[bin]]
+name = "rasn_CircularArea_oer"
+path = "src/bin/rasn_CircularArea_oer.rs"
+
+[[bin]]
+name = "rasn_CircularArea_uper"
+path = "src/bin/rasn_CircularArea_uper.rs"
+
+[[bin]]
+name = "rasn_CircularArea_xer"
+path = "src/bin/rasn_CircularArea_xer.rs"
+
+[[bin]]
+name = "rasn_ConcludeRequestPDU_aper"
+path = "src/bin/rasn_ConcludeRequestPDU_aper.rs"
+
+[[bin]]
+name = "rasn_ConcludeRequestPDU_ber"
+path = "src/bin/rasn_ConcludeRequestPDU_ber.rs"
+
+[[bin]]
+name = "rasn_ConcludeRequestPDU_jer"
+path = "src/bin/rasn_ConcludeRequestPDU_jer.rs"
+
+[[bin]]
+name = "rasn_ConcludeRequestPDU_oer"
+path = "src/bin/rasn_ConcludeRequestPDU_oer.rs"
+
+[[bin]]
+name = "rasn_ConcludeRequestPDU_uper"
+path = "src/bin/rasn_ConcludeRequestPDU_uper.rs"
+
+[[bin]]
+name = "rasn_ConcludeRequestPDU_xer"
+path = "src/bin/rasn_ConcludeRequestPDU_xer.rs"
+
+[[bin]]
+name = "rasn_ConcludeResponsePDU_aper"
+path = "src/bin/rasn_ConcludeResponsePDU_aper.rs"
+
+[[bin]]
+name = "rasn_ConcludeResponsePDU_ber"
+path = "src/bin/rasn_ConcludeResponsePDU_ber.rs"
+
+[[bin]]
+name = "rasn_ConcludeResponsePDU_jer"
+path = "src/bin/rasn_ConcludeResponsePDU_jer.rs"
+
+[[bin]]
+name = "rasn_ConcludeResponsePDU_oer"
+path = "src/bin/rasn_ConcludeResponsePDU_oer.rs"
+
+[[bin]]
+name = "rasn_ConcludeResponsePDU_uper"
+path = "src/bin/rasn_ConcludeResponsePDU_uper.rs"
+
+[[bin]]
+name = "rasn_ConcludeResponsePDU_xer"
+path = "src/bin/rasn_ConcludeResponsePDU_xer.rs"
+
+[[bin]]
+name = "rasn_ConnEstFailureControl_aper"
+path = "src/bin/rasn_ConnEstFailureControl_aper.rs"
+
+[[bin]]
+name = "rasn_ConnEstFailureControl_ber"
+path = "src/bin/rasn_ConnEstFailureControl_ber.rs"
+
+[[bin]]
+name = "rasn_ConnEstFailureControl_jer"
+path = "src/bin/rasn_ConnEstFailureControl_jer.rs"
+
+[[bin]]
+name = "rasn_ConnEstFailureControl_oer"
+path = "src/bin/rasn_ConnEstFailureControl_oer.rs"
+
+[[bin]]
+name = "rasn_ConnEstFailureControl_uper"
+path = "src/bin/rasn_ConnEstFailureControl_uper.rs"
+
+[[bin]]
+name = "rasn_ConnEstFailureControl_xer"
+path = "src/bin/rasn_ConnEstFailureControl_xer.rs"
+
+[[bin]]
+name = "rasn_ControlChannelDRXCycle-TDD128_aper"
+path = "src/bin/rasn_ControlChannelDRXCycle-TDD128_aper.rs"
+
+[[bin]]
+name = "rasn_ControlChannelDRXCycle-TDD128_ber"
+path = "src/bin/rasn_ControlChannelDRXCycle-TDD128_ber.rs"
+
+[[bin]]
+name = "rasn_ControlChannelDRXCycle-TDD128_jer"
+path = "src/bin/rasn_ControlChannelDRXCycle-TDD128_jer.rs"
+
+[[bin]]
+name = "rasn_ControlChannelDRXCycle-TDD128_oer"
+path = "src/bin/rasn_ControlChannelDRXCycle-TDD128_oer.rs"
+
+[[bin]]
+name = "rasn_ControlChannelDRXCycle-TDD128_uper"
+path = "src/bin/rasn_ControlChannelDRXCycle-TDD128_uper.rs"
+
+[[bin]]
+name = "rasn_ControlChannelDRXCycle-TDD128_xer"
+path = "src/bin/rasn_ControlChannelDRXCycle-TDD128_xer.rs"
+
+[[bin]]
+name = "rasn_Coordinate_aper"
+path = "src/bin/rasn_Coordinate_aper.rs"
+
+[[bin]]
+name = "rasn_Coordinate_ber"
+path = "src/bin/rasn_Coordinate_ber.rs"
+
+[[bin]]
+name = "rasn_Coordinate_jer"
+path = "src/bin/rasn_Coordinate_jer.rs"
+
+[[bin]]
+name = "rasn_Coordinate_oer"
+path = "src/bin/rasn_Coordinate_oer.rs"
+
+[[bin]]
+name = "rasn_Coordinate_uper"
+path = "src/bin/rasn_Coordinate_uper.rs"
+
+[[bin]]
+name = "rasn_Coordinate_xer"
+path = "src/bin/rasn_Coordinate_xer.rs"
+
+[[bin]]
+name = "rasn_CSI-MultiTRP-SupportedCombinations-r17_aper"
+path = "src/bin/rasn_CSI-MultiTRP-SupportedCombinations-r17_aper.rs"
+
+[[bin]]
+name = "rasn_CSI-MultiTRP-SupportedCombinations-r17_ber"
+path = "src/bin/rasn_CSI-MultiTRP-SupportedCombinations-r17_ber.rs"
+
+[[bin]]
+name = "rasn_CSI-MultiTRP-SupportedCombinations-r17_jer"
+path = "src/bin/rasn_CSI-MultiTRP-SupportedCombinations-r17_jer.rs"
+
+[[bin]]
+name = "rasn_CSI-MultiTRP-SupportedCombinations-r17_oer"
+path = "src/bin/rasn_CSI-MultiTRP-SupportedCombinations-r17_oer.rs"
+
+[[bin]]
+name = "rasn_CSI-MultiTRP-SupportedCombinations-r17_uper"
+path = "src/bin/rasn_CSI-MultiTRP-SupportedCombinations-r17_uper.rs"
+
+[[bin]]
+name = "rasn_CSI-MultiTRP-SupportedCombinations-r17_xer"
+path = "src/bin/rasn_CSI-MultiTRP-SupportedCombinations-r17_xer.rs"
+
+[[bin]]
+name = "rasn_CSI-ReportFramework_aper"
+path = "src/bin/rasn_CSI-ReportFramework_aper.rs"
+
+[[bin]]
+name = "rasn_CSI-ReportFramework_ber"
+path = "src/bin/rasn_CSI-ReportFramework_ber.rs"
+
+[[bin]]
+name = "rasn_CSI-ReportFramework_jer"
+path = "src/bin/rasn_CSI-ReportFramework_jer.rs"
+
+[[bin]]
+name = "rasn_CSI-ReportFramework_oer"
+path = "src/bin/rasn_CSI-ReportFramework_oer.rs"
+
+[[bin]]
+name = "rasn_CSI-ReportFramework_uper"
+path = "src/bin/rasn_CSI-ReportFramework_uper.rs"
+
+[[bin]]
+name = "rasn_CSI-ReportFramework_xer"
+path = "src/bin/rasn_CSI-ReportFramework_xer.rs"
+
+[[bin]]
+name = "rasn_CSI-RS-IM-ReceptionForFeedback_aper"
+path = "src/bin/rasn_CSI-RS-IM-ReceptionForFeedback_aper.rs"
+
+[[bin]]
+name = "rasn_CSI-RS-IM-ReceptionForFeedback_ber"
+path = "src/bin/rasn_CSI-RS-IM-ReceptionForFeedback_ber.rs"
+
+[[bin]]
+name = "rasn_CSI-RS-IM-ReceptionForFeedback_jer"
+path = "src/bin/rasn_CSI-RS-IM-ReceptionForFeedback_jer.rs"
+
+[[bin]]
+name = "rasn_CSI-RS-IM-ReceptionForFeedback_oer"
+path = "src/bin/rasn_CSI-RS-IM-ReceptionForFeedback_oer.rs"
+
+[[bin]]
+name = "rasn_CSI-RS-IM-ReceptionForFeedback_uper"
+path = "src/bin/rasn_CSI-RS-IM-ReceptionForFeedback_uper.rs"
+
+[[bin]]
+name = "rasn_CSI-RS-IM-ReceptionForFeedback_xer"
+path = "src/bin/rasn_CSI-RS-IM-ReceptionForFeedback_xer.rs"
+
+[[bin]]
+name = "rasn_DataInactivityTimer_aper"
+path = "src/bin/rasn_DataInactivityTimer_aper.rs"
+
+[[bin]]
+name = "rasn_DataInactivityTimer_ber"
+path = "src/bin/rasn_DataInactivityTimer_ber.rs"
+
+[[bin]]
+name = "rasn_DataInactivityTimer_jer"
+path = "src/bin/rasn_DataInactivityTimer_jer.rs"
+
+[[bin]]
+name = "rasn_DataInactivityTimer_oer"
+path = "src/bin/rasn_DataInactivityTimer_oer.rs"
+
+[[bin]]
+name = "rasn_DataInactivityTimer_uper"
+path = "src/bin/rasn_DataInactivityTimer_uper.rs"
+
+[[bin]]
+name = "rasn_DataInactivityTimer_xer"
+path = "src/bin/rasn_DataInactivityTimer_xer.rs"
+
+[[bin]]
+name = "rasn_DefineNamedVariableListResponse_aper"
+path = "src/bin/rasn_DefineNamedVariableListResponse_aper.rs"
+
+[[bin]]
+name = "rasn_DefineNamedVariableListResponse_ber"
+path = "src/bin/rasn_DefineNamedVariableListResponse_ber.rs"
+
+[[bin]]
+name = "rasn_DefineNamedVariableListResponse_jer"
+path = "src/bin/rasn_DefineNamedVariableListResponse_jer.rs"
+
+[[bin]]
+name = "rasn_DefineNamedVariableListResponse_oer"
+path = "src/bin/rasn_DefineNamedVariableListResponse_oer.rs"
+
+[[bin]]
+name = "rasn_DefineNamedVariableListResponse_uper"
+path = "src/bin/rasn_DefineNamedVariableListResponse_uper.rs"
+
+[[bin]]
+name = "rasn_DefineNamedVariableListResponse_xer"
+path = "src/bin/rasn_DefineNamedVariableListResponse_xer.rs"
+
+[[bin]]
+name = "rasn_DescriptiveName_aper"
+path = "src/bin/rasn_DescriptiveName_aper.rs"
+
+[[bin]]
+name = "rasn_DescriptiveName_ber"
+path = "src/bin/rasn_DescriptiveName_ber.rs"
+
+[[bin]]
+name = "rasn_DescriptiveName_jer"
+path = "src/bin/rasn_DescriptiveName_jer.rs"
+
+[[bin]]
+name = "rasn_DescriptiveName_oer"
+path = "src/bin/rasn_DescriptiveName_oer.rs"
+
+[[bin]]
+name = "rasn_DescriptiveName_uper"
+path = "src/bin/rasn_DescriptiveName_uper.rs"
+
+[[bin]]
+name = "rasn_DescriptiveName_xer"
+path = "src/bin/rasn_DescriptiveName_xer.rs"
+
+[[bin]]
+name = "rasn_DGANSSSignalInformation-r9_aper"
+path = "src/bin/rasn_DGANSSSignalInformation-r9_aper.rs"
+
+[[bin]]
+name = "rasn_DGANSSSignalInformation-r9_ber"
+path = "src/bin/rasn_DGANSSSignalInformation-r9_ber.rs"
+
+[[bin]]
+name = "rasn_DGANSSSignalInformation-r9_jer"
+path = "src/bin/rasn_DGANSSSignalInformation-r9_jer.rs"
+
+[[bin]]
+name = "rasn_DGANSSSignalInformation-r9_oer"
+path = "src/bin/rasn_DGANSSSignalInformation-r9_oer.rs"
+
+[[bin]]
+name = "rasn_DGANSSSignalInformation-r9_uper"
+path = "src/bin/rasn_DGANSSSignalInformation-r9_uper.rs"
+
+[[bin]]
+name = "rasn_DGANSSSignalInformation-r9_xer"
+path = "src/bin/rasn_DGANSSSignalInformation-r9_xer.rs"
+
+[[bin]]
+name = "rasn_DL-RFC3095-r4_aper"
+path = "src/bin/rasn_DL-RFC3095-r4_aper.rs"
+
+[[bin]]
+name = "rasn_DL-RFC3095-r4_ber"
+path = "src/bin/rasn_DL-RFC3095-r4_ber.rs"
+
+[[bin]]
+name = "rasn_DL-RFC3095-r4_jer"
+path = "src/bin/rasn_DL-RFC3095-r4_jer.rs"
+
+[[bin]]
+name = "rasn_DL-RFC3095-r4_oer"
+path = "src/bin/rasn_DL-RFC3095-r4_oer.rs"
+
+[[bin]]
+name = "rasn_DL-RFC3095-r4_uper"
+path = "src/bin/rasn_DL-RFC3095-r4_uper.rs"
+
+[[bin]]
+name = "rasn_DL-RFC3095-r4_xer"
+path = "src/bin/rasn_DL-RFC3095-r4_xer.rs"
+
+[[bin]]
+name = "rasn_DopplerUncertainty_aper"
+path = "src/bin/rasn_DopplerUncertainty_aper.rs"
+
+[[bin]]
+name = "rasn_DopplerUncertainty_ber"
+path = "src/bin/rasn_DopplerUncertainty_ber.rs"
+
+[[bin]]
+name = "rasn_DopplerUncertainty_jer"
+path = "src/bin/rasn_DopplerUncertainty_jer.rs"
+
+[[bin]]
+name = "rasn_DopplerUncertainty_oer"
+path = "src/bin/rasn_DopplerUncertainty_oer.rs"
+
+[[bin]]
+name = "rasn_DopplerUncertainty_uper"
+path = "src/bin/rasn_DopplerUncertainty_uper.rs"
+
+[[bin]]
+name = "rasn_DopplerUncertainty_xer"
+path = "src/bin/rasn_DopplerUncertainty_xer.rs"
+
+[[bin]]
+name = "rasn_DrivingLaneStatus_aper"
+path = "src/bin/rasn_DrivingLaneStatus_aper.rs"
+
+[[bin]]
+name = "rasn_DrivingLaneStatus_ber"
+path = "src/bin/rasn_DrivingLaneStatus_ber.rs"
+
+[[bin]]
+name = "rasn_DrivingLaneStatus_jer"
+path = "src/bin/rasn_DrivingLaneStatus_jer.rs"
+
+[[bin]]
+name = "rasn_DrivingLaneStatus_oer"
+path = "src/bin/rasn_DrivingLaneStatus_oer.rs"
+
+[[bin]]
+name = "rasn_DrivingLaneStatus_uper"
+path = "src/bin/rasn_DrivingLaneStatus_uper.rs"
+
+[[bin]]
+name = "rasn_DrivingLaneStatus_xer"
+path = "src/bin/rasn_DrivingLaneStatus_xer.rs"
+
+[[bin]]
+name = "rasn_DRX-Preference-r16_aper"
+path = "src/bin/rasn_DRX-Preference-r16_aper.rs"
+
+[[bin]]
+name = "rasn_DRX-Preference-r16_ber"
+path = "src/bin/rasn_DRX-Preference-r16_ber.rs"
+
+[[bin]]
+name = "rasn_DRX-Preference-r16_jer"
+path = "src/bin/rasn_DRX-Preference-r16_jer.rs"
+
+[[bin]]
+name = "rasn_DRX-Preference-r16_oer"
+path = "src/bin/rasn_DRX-Preference-r16_oer.rs"
+
+[[bin]]
+name = "rasn_DRX-Preference-r16_uper"
+path = "src/bin/rasn_DRX-Preference-r16_uper.rs"
+
+[[bin]]
+name = "rasn_DRX-Preference-r16_xer"
+path = "src/bin/rasn_DRX-Preference-r16_xer.rs"
+
+[[bin]]
+name = "rasn_DSCH-RNTI_aper"
+path = "src/bin/rasn_DSCH-RNTI_aper.rs"
+
+[[bin]]
+name = "rasn_DSCH-RNTI_ber"
+path = "src/bin/rasn_DSCH-RNTI_ber.rs"
+
+[[bin]]
+name = "rasn_DSCH-RNTI_jer"
+path = "src/bin/rasn_DSCH-RNTI_jer.rs"
+
+[[bin]]
+name = "rasn_DSCH-RNTI_oer"
+path = "src/bin/rasn_DSCH-RNTI_oer.rs"
+
+[[bin]]
+name = "rasn_DSCH-RNTI_uper"
+path = "src/bin/rasn_DSCH-RNTI_uper.rs"
+
+[[bin]]
+name = "rasn_DSCH-RNTI_xer"
+path = "src/bin/rasn_DSCH-RNTI_xer.rs"
+
+[[bin]]
+name = "rasn_DummyA_aper"
+path = "src/bin/rasn_DummyA_aper.rs"
+
+[[bin]]
+name = "rasn_DummyA_ber"
+path = "src/bin/rasn_DummyA_ber.rs"
+
+[[bin]]
+name = "rasn_DummyA_jer"
+path = "src/bin/rasn_DummyA_jer.rs"
+
+[[bin]]
+name = "rasn_DummyA_oer"
+path = "src/bin/rasn_DummyA_oer.rs"
+
+[[bin]]
+name = "rasn_DummyA_uper"
+path = "src/bin/rasn_DummyA_uper.rs"
+
+[[bin]]
+name = "rasn_DummyA_xer"
+path = "src/bin/rasn_DummyA_xer.rs"
+
+[[bin]]
+name = "rasn_DummyB_aper"
+path = "src/bin/rasn_DummyB_aper.rs"
+
+[[bin]]
+name = "rasn_DummyB_ber"
+path = "src/bin/rasn_DummyB_ber.rs"
+
+[[bin]]
+name = "rasn_DummyB_jer"
+path = "src/bin/rasn_DummyB_jer.rs"
+
+[[bin]]
+name = "rasn_DummyB_oer"
+path = "src/bin/rasn_DummyB_oer.rs"
+
+[[bin]]
+name = "rasn_DummyB_uper"
+path = "src/bin/rasn_DummyB_uper.rs"
+
+[[bin]]
+name = "rasn_DummyB_xer"
+path = "src/bin/rasn_DummyB_xer.rs"
+
+[[bin]]
+name = "rasn_DummyE_aper"
+path = "src/bin/rasn_DummyE_aper.rs"
+
+[[bin]]
+name = "rasn_DummyE_ber"
+path = "src/bin/rasn_DummyE_ber.rs"
+
+[[bin]]
+name = "rasn_DummyE_jer"
+path = "src/bin/rasn_DummyE_jer.rs"
+
+[[bin]]
+name = "rasn_DummyE_oer"
+path = "src/bin/rasn_DummyE_oer.rs"
+
+[[bin]]
+name = "rasn_DummyE_uper"
+path = "src/bin/rasn_DummyE_uper.rs"
+
+[[bin]]
+name = "rasn_DummyE_xer"
+path = "src/bin/rasn_DummyE_xer.rs"
+
+[[bin]]
+name = "rasn_DummyJ_aper"
+path = "src/bin/rasn_DummyJ_aper.rs"
+
+[[bin]]
+name = "rasn_DummyJ_ber"
+path = "src/bin/rasn_DummyJ_ber.rs"
+
+[[bin]]
+name = "rasn_DummyJ_jer"
+path = "src/bin/rasn_DummyJ_jer.rs"
+
+[[bin]]
+name = "rasn_DummyJ_oer"
+path = "src/bin/rasn_DummyJ_oer.rs"
+
+[[bin]]
+name = "rasn_DummyJ_uper"
+path = "src/bin/rasn_DummyJ_uper.rs"
+
+[[bin]]
+name = "rasn_DummyJ_xer"
+path = "src/bin/rasn_DummyJ_xer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitude_aper"
+path = "src/bin/rasn_EllipsoidPointAltitude_aper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitude_ber"
+path = "src/bin/rasn_EllipsoidPointAltitude_ber.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitudeEllipsoide_aper"
+path = "src/bin/rasn_EllipsoidPointAltitudeEllipsoide_aper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitudeEllipsoide_ber"
+path = "src/bin/rasn_EllipsoidPointAltitudeEllipsoide_ber.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitudeEllipsoide_jer"
+path = "src/bin/rasn_EllipsoidPointAltitudeEllipsoide_jer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitudeEllipsoide_oer"
+path = "src/bin/rasn_EllipsoidPointAltitudeEllipsoide_oer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitudeEllipsoide_uper"
+path = "src/bin/rasn_EllipsoidPointAltitudeEllipsoide_uper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitudeEllipsoide_xer"
+path = "src/bin/rasn_EllipsoidPointAltitudeEllipsoide_xer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitude_jer"
+path = "src/bin/rasn_EllipsoidPointAltitude_jer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitude_oer"
+path = "src/bin/rasn_EllipsoidPointAltitude_oer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitude_uper"
+path = "src/bin/rasn_EllipsoidPointAltitude_uper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointAltitude_xer"
+path = "src/bin/rasn_EllipsoidPointAltitude_xer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-Point_aper"
+path = "src/bin/rasn_Ellipsoid-Point_aper.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-Point_ber"
+path = "src/bin/rasn_Ellipsoid-Point_ber.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-Point_jer"
+path = "src/bin/rasn_Ellipsoid-Point_jer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-Point_oer"
+path = "src/bin/rasn_Ellipsoid-Point_oer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointUncertEllipse_aper"
+path = "src/bin/rasn_EllipsoidPointUncertEllipse_aper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointUncertEllipse_ber"
+path = "src/bin/rasn_EllipsoidPointUncertEllipse_ber.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointUncertEllipse_jer"
+path = "src/bin/rasn_EllipsoidPointUncertEllipse_jer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointUncertEllipse_oer"
+path = "src/bin/rasn_EllipsoidPointUncertEllipse_oer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointUncertEllipse_uper"
+path = "src/bin/rasn_EllipsoidPointUncertEllipse_uper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointUncertEllipse_xer"
+path = "src/bin/rasn_EllipsoidPointUncertEllipse_xer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-Point_uper"
+path = "src/bin/rasn_Ellipsoid-Point_uper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_aper"
+path = "src/bin/rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_aper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_ber"
+path = "src/bin/rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_ber.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_jer"
+path = "src/bin/rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_jer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_oer"
+path = "src/bin/rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_oer.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_uper"
+path = "src/bin/rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_uper.rs"
+
+[[bin]]
+name = "rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_xer"
+path = "src/bin/rasn_EllipsoidPointWithAltitudeAndUncertaintyEllipsoid_xer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-PointWithUncertaintyCircle_aper"
+path = "src/bin/rasn_Ellipsoid-PointWithUncertaintyCircle_aper.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-PointWithUncertaintyCircle_ber"
+path = "src/bin/rasn_Ellipsoid-PointWithUncertaintyCircle_ber.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-PointWithUncertaintyCircle_jer"
+path = "src/bin/rasn_Ellipsoid-PointWithUncertaintyCircle_jer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-PointWithUncertaintyCircle_oer"
+path = "src/bin/rasn_Ellipsoid-PointWithUncertaintyCircle_oer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-PointWithUncertaintyCircle_uper"
+path = "src/bin/rasn_Ellipsoid-PointWithUncertaintyCircle_uper.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-PointWithUncertaintyCircle_xer"
+path = "src/bin/rasn_Ellipsoid-PointWithUncertaintyCircle_xer.rs"
+
+[[bin]]
+name = "rasn_Ellipsoid-Point_xer"
+path = "src/bin/rasn_Ellipsoid-Point_xer.rs"
+
+[[bin]]
+name = "rasn_EnergyStorageType_aper"
+path = "src/bin/rasn_EnergyStorageType_aper.rs"
+
+[[bin]]
+name = "rasn_EnergyStorageType_ber"
+path = "src/bin/rasn_EnergyStorageType_ber.rs"
+
+[[bin]]
+name = "rasn_EnergyStorageType_jer"
+path = "src/bin/rasn_EnergyStorageType_jer.rs"
+
+[[bin]]
+name = "rasn_EnergyStorageType_oer"
+path = "src/bin/rasn_EnergyStorageType_oer.rs"
+
+[[bin]]
+name = "rasn_EnergyStorageType_uper"
+path = "src/bin/rasn_EnergyStorageType_uper.rs"
+
+[[bin]]
+name = "rasn_EnergyStorageType_xer"
+path = "src/bin/rasn_EnergyStorageType_xer.rs"
+
+[[bin]]
+name = "rasn_EnvironmentCharacterisation_aper"
+path = "src/bin/rasn_EnvironmentCharacterisation_aper.rs"
+
+[[bin]]
+name = "rasn_EnvironmentCharacterisation_ber"
+path = "src/bin/rasn_EnvironmentCharacterisation_ber.rs"
+
+[[bin]]
+name = "rasn_EnvironmentCharacterisation_jer"
+path = "src/bin/rasn_EnvironmentCharacterisation_jer.rs"
+
+[[bin]]
+name = "rasn_EnvironmentCharacterisation_oer"
+path = "src/bin/rasn_EnvironmentCharacterisation_oer.rs"
+
+[[bin]]
+name = "rasn_EnvironmentCharacterisation_uper"
+path = "src/bin/rasn_EnvironmentCharacterisation_uper.rs"
+
+[[bin]]
+name = "rasn_EnvironmentCharacterisation_xer"
+path = "src/bin/rasn_EnvironmentCharacterisation_xer.rs"
+
+[[bin]]
+name = "rasn_ExtraDoppler_aper"
+path = "src/bin/rasn_ExtraDoppler_aper.rs"
+
+[[bin]]
+name = "rasn_ExtraDoppler_ber"
+path = "src/bin/rasn_ExtraDoppler_ber.rs"
+
+[[bin]]
+name = "rasn_ExtraDopplerInfo_aper"
+path = "src/bin/rasn_ExtraDopplerInfo_aper.rs"
+
+[[bin]]
+name = "rasn_ExtraDopplerInfo_ber"
+path = "src/bin/rasn_ExtraDopplerInfo_ber.rs"
+
+[[bin]]
+name = "rasn_ExtraDopplerInfo_jer"
+path = "src/bin/rasn_ExtraDopplerInfo_jer.rs"
+
+[[bin]]
+name = "rasn_ExtraDopplerInfo_oer"
+path = "src/bin/rasn_ExtraDopplerInfo_oer.rs"
+
+[[bin]]
+name = "rasn_ExtraDopplerInfo_uper"
+path = "src/bin/rasn_ExtraDopplerInfo_uper.rs"
+
+[[bin]]
+name = "rasn_ExtraDopplerInfo_xer"
+path = "src/bin/rasn_ExtraDopplerInfo_xer.rs"
+
+[[bin]]
+name = "rasn_ExtraDoppler_jer"
+path = "src/bin/rasn_ExtraDoppler_jer.rs"
+
+[[bin]]
+name = "rasn_ExtraDoppler_oer"
+path = "src/bin/rasn_ExtraDoppler_oer.rs"
+
+[[bin]]
+name = "rasn_ExtraDoppler_uper"
+path = "src/bin/rasn_ExtraDoppler_uper.rs"
+
+[[bin]]
+name = "rasn_ExtraDoppler_xer"
+path = "src/bin/rasn_ExtraDoppler_xer.rs"
+
+[[bin]]
+name = "rasn_FailureEventReportingCause_aper"
+path = "src/bin/rasn_FailureEventReportingCause_aper.rs"
+
+[[bin]]
+name = "rasn_FailureEventReportingCause_ber"
+path = "src/bin/rasn_FailureEventReportingCause_ber.rs"
+
+[[bin]]
+name = "rasn_FailureEventReportingCause_jer"
+path = "src/bin/rasn_FailureEventReportingCause_jer.rs"
+
+[[bin]]
+name = "rasn_FailureEventReportingCause_oer"
+path = "src/bin/rasn_FailureEventReportingCause_oer.rs"
+
+[[bin]]
+name = "rasn_FailureEventReportingCause_uper"
+path = "src/bin/rasn_FailureEventReportingCause_uper.rs"
+
+[[bin]]
+name = "rasn_FailureEventReportingCause_xer"
+path = "src/bin/rasn_FailureEventReportingCause_xer.rs"
+
+[[bin]]
+name = "rasn_FANSAircraftFlightIdentification_aper"
+path = "src/bin/rasn_FANSAircraftFlightIdentification_aper.rs"
+
+[[bin]]
+name = "rasn_FANSAircraftFlightIdentification_ber"
+path = "src/bin/rasn_FANSAircraftFlightIdentification_ber.rs"
+
+[[bin]]
+name = "rasn_FANSAircraftFlightIdentification_jer"
+path = "src/bin/rasn_FANSAircraftFlightIdentification_jer.rs"
+
+[[bin]]
+name = "rasn_FANSAircraftFlightIdentification_oer"
+path = "src/bin/rasn_FANSAircraftFlightIdentification_oer.rs"
+
+[[bin]]
+name = "rasn_FANSAircraftFlightIdentification_uper"
+path = "src/bin/rasn_FANSAircraftFlightIdentification_uper.rs"
+
+[[bin]]
+name = "rasn_FANSAircraftFlightIdentification_xer"
+path = "src/bin/rasn_FANSAircraftFlightIdentification_xer.rs"
+
+[[bin]]
+name = "rasn_FANSFreeText_aper"
+path = "src/bin/rasn_FANSFreeText_aper.rs"
+
+[[bin]]
+name = "rasn_FANSFreeText_ber"
+path = "src/bin/rasn_FANSFreeText_ber.rs"
+
+[[bin]]
+name = "rasn_FANSFreeText_jer"
+path = "src/bin/rasn_FANSFreeText_jer.rs"
+
+[[bin]]
+name = "rasn_FANSFreeText_oer"
+path = "src/bin/rasn_FANSFreeText_oer.rs"
+
+[[bin]]
+name = "rasn_FANSFreeText_uper"
+path = "src/bin/rasn_FANSFreeText_uper.rs"
+
+[[bin]]
+name = "rasn_FANSFreeText_xer"
+path = "src/bin/rasn_FANSFreeText_xer.rs"
+
+[[bin]]
+name = "rasn_FANSFrequencysatchannel_aper"
+path = "src/bin/rasn_FANSFrequencysatchannel_aper.rs"
+
+[[bin]]
+name = "rasn_FANSFrequencysatchannel_ber"
+path = "src/bin/rasn_FANSFrequencysatchannel_ber.rs"
+
+[[bin]]
+name = "rasn_FANSFrequencysatchannel_jer"
+path = "src/bin/rasn_FANSFrequencysatchannel_jer.rs"
+
+[[bin]]
+name = "rasn_FANSFrequencysatchannel_oer"
+path = "src/bin/rasn_FANSFrequencysatchannel_oer.rs"
+
+[[bin]]
+name = "rasn_FANSFrequencysatchannel_uper"
+path = "src/bin/rasn_FANSFrequencysatchannel_uper.rs"
+
+[[bin]]
+name = "rasn_FANSFrequencysatchannel_xer"
+path = "src/bin/rasn_FANSFrequencysatchannel_xer.rs"
+
+[[bin]]
+name = "rasn_FANSNavaid_aper"
+path = "src/bin/rasn_FANSNavaid_aper.rs"
+
+[[bin]]
+name = "rasn_FANSNavaid_ber"
+path = "src/bin/rasn_FANSNavaid_ber.rs"
+
+[[bin]]
+name = "rasn_FANSNavaid_jer"
+path = "src/bin/rasn_FANSNavaid_jer.rs"
+
+[[bin]]
+name = "rasn_FANSNavaid_oer"
+path = "src/bin/rasn_FANSNavaid_oer.rs"
+
+[[bin]]
+name = "rasn_FANSNavaid_uper"
+path = "src/bin/rasn_FANSNavaid_uper.rs"
+
+[[bin]]
+name = "rasn_FANSNavaid_xer"
+path = "src/bin/rasn_FANSNavaid_xer.rs"
+
+[[bin]]
+name = "rasn_FDM-TDM-r16_aper"
+path = "src/bin/rasn_FDM-TDM-r16_aper.rs"
+
+[[bin]]
+name = "rasn_FDM-TDM-r16_ber"
+path = "src/bin/rasn_FDM-TDM-r16_ber.rs"
+
+[[bin]]
+name = "rasn_FDM-TDM-r16_jer"
+path = "src/bin/rasn_FDM-TDM-r16_jer.rs"
+
+[[bin]]
+name = "rasn_FDM-TDM-r16_oer"
+path = "src/bin/rasn_FDM-TDM-r16_oer.rs"
+
+[[bin]]
+name = "rasn_FDM-TDM-r16_uper"
+path = "src/bin/rasn_FDM-TDM-r16_uper.rs"
+
+[[bin]]
+name = "rasn_FDM-TDM-r16_xer"
+path = "src/bin/rasn_FDM-TDM-r16_xer.rs"
+
+[[bin]]
+name = "rasn_FeatureSetDownlinkPerCC-v1730_aper"
+path = "src/bin/rasn_FeatureSetDownlinkPerCC-v1730_aper.rs"
+
+[[bin]]
+name = "rasn_FeatureSetDownlinkPerCC-v1730_ber"
+path = "src/bin/rasn_FeatureSetDownlinkPerCC-v1730_ber.rs"
+
+[[bin]]
+name = "rasn_FeatureSetDownlinkPerCC-v1730_jer"
+path = "src/bin/rasn_FeatureSetDownlinkPerCC-v1730_jer.rs"
+
+[[bin]]
+name = "rasn_FeatureSetDownlinkPerCC-v1730_oer"
+path = "src/bin/rasn_FeatureSetDownlinkPerCC-v1730_oer.rs"
+
+[[bin]]
+name = "rasn_FeatureSetDownlinkPerCC-v1730_uper"
+path = "src/bin/rasn_FeatureSetDownlinkPerCC-v1730_uper.rs"
+
+[[bin]]
+name = "rasn_FeatureSetDownlinkPerCC-v1730_xer"
+path = "src/bin/rasn_FeatureSetDownlinkPerCC-v1730_xer.rs"
+
+[[bin]]
+name = "rasn_FeatureSetUplink-v1720_aper"
+path = "src/bin/rasn_FeatureSetUplink-v1720_aper.rs"
+
+[[bin]]
+name = "rasn_FeatureSetUplink-v1720_ber"
+path = "src/bin/rasn_FeatureSetUplink-v1720_ber.rs"
+
+[[bin]]
+name = "rasn_FeatureSetUplink-v1720_jer"
+path = "src/bin/rasn_FeatureSetUplink-v1720_jer.rs"
+
+[[bin]]
+name = "rasn_FeatureSetUplink-v1720_oer"
+path = "src/bin/rasn_FeatureSetUplink-v1720_oer.rs"
+
+[[bin]]
+name = "rasn_FeatureSetUplink-v1720_uper"
+path = "src/bin/rasn_FeatureSetUplink-v1720_uper.rs"
+
+[[bin]]
+name = "rasn_FeatureSetUplink-v1720_xer"
+path = "src/bin/rasn_FeatureSetUplink-v1720_xer.rs"
+
+[[bin]]
+name = "rasn_FilterCoefficient_aper"
+path = "src/bin/rasn_FilterCoefficient_aper.rs"
+
+[[bin]]
+name = "rasn_FilterCoefficient_ber"
+path = "src/bin/rasn_FilterCoefficient_ber.rs"
+
+[[bin]]
+name = "rasn_FilterCoefficient_jer"
+path = "src/bin/rasn_FilterCoefficient_jer.rs"
+
+[[bin]]
+name = "rasn_FilterCoefficient_oer"
+path = "src/bin/rasn_FilterCoefficient_oer.rs"
+
+[[bin]]
+name = "rasn_FilterCoefficient_uper"
+path = "src/bin/rasn_FilterCoefficient_uper.rs"
+
+[[bin]]
+name = "rasn_FilterCoefficient_xer"
+path = "src/bin/rasn_FilterCoefficient_xer.rs"
+
+[[bin]]
+name = "rasn_FiveGSTAC_aper"
+path = "src/bin/rasn_FiveGSTAC_aper.rs"
+
+[[bin]]
+name = "rasn_FiveGSTAC_ber"
+path = "src/bin/rasn_FiveGSTAC_ber.rs"
+
+[[bin]]
+name = "rasn_FiveGSTAC_jer"
+path = "src/bin/rasn_FiveGSTAC_jer.rs"
+
+[[bin]]
+name = "rasn_FiveGSTAC_oer"
+path = "src/bin/rasn_FiveGSTAC_oer.rs"
+
+[[bin]]
+name = "rasn_FiveGSTAC_uper"
+path = "src/bin/rasn_FiveGSTAC_uper.rs"
+
+[[bin]]
+name = "rasn_FiveGSTAC_xer"
+path = "src/bin/rasn_FiveGSTAC_xer.rs"
+
+[[bin]]
+name = "rasn_FiveG-TMSI_aper"
+path = "src/bin/rasn_FiveG-TMSI_aper.rs"
+
+[[bin]]
+name = "rasn_FiveG-TMSI_ber"
+path = "src/bin/rasn_FiveG-TMSI_ber.rs"
+
+[[bin]]
+name = "rasn_FiveG-TMSI_jer"
+path = "src/bin/rasn_FiveG-TMSI_jer.rs"
+
+[[bin]]
+name = "rasn_FiveG-TMSI_oer"
+path = "src/bin/rasn_FiveG-TMSI_oer.rs"
+
+[[bin]]
+name = "rasn_FiveG-TMSI_uper"
+path = "src/bin/rasn_FiveG-TMSI_uper.rs"
+
+[[bin]]
+name = "rasn_FiveG-TMSI_xer"
+path = "src/bin/rasn_FiveG-TMSI_xer.rs"
+
+[[bin]]
+name = "rasn_GeoUnitType_aper"
+path = "src/bin/rasn_GeoUnitType_aper.rs"
+
+[[bin]]
+name = "rasn_GeoUnitType_ber"
+path = "src/bin/rasn_GeoUnitType_ber.rs"
+
+[[bin]]
+name = "rasn_GeoUnitType_jer"
+path = "src/bin/rasn_GeoUnitType_jer.rs"
+
+[[bin]]
+name = "rasn_GeoUnitType_oer"
+path = "src/bin/rasn_GeoUnitType_oer.rs"
+
+[[bin]]
+name = "rasn_GeoUnitType_uper"
+path = "src/bin/rasn_GeoUnitType_uper.rs"
+
+[[bin]]
+name = "rasn_GeoUnitType_xer"
+path = "src/bin/rasn_GeoUnitType_xer.rs"
+
+[[bin]]
+name = "rasn_GPS-MeasurementParam_aper"
+path = "src/bin/rasn_GPS-MeasurementParam_aper.rs"
+
+[[bin]]
+name = "rasn_GPS-MeasurementParam_ber"
+path = "src/bin/rasn_GPS-MeasurementParam_ber.rs"
+
+[[bin]]
+name = "rasn_GPS-MeasurementParam_jer"
+path = "src/bin/rasn_GPS-MeasurementParam_jer.rs"
+
+[[bin]]
+name = "rasn_GPS-MeasurementParam_oer"
+path = "src/bin/rasn_GPS-MeasurementParam_oer.rs"
+
+[[bin]]
+name = "rasn_GPS-MeasurementParam_uper"
+path = "src/bin/rasn_GPS-MeasurementParam_uper.rs"
+
+[[bin]]
+name = "rasn_GPS-MeasurementParam_xer"
+path = "src/bin/rasn_GPS-MeasurementParam_xer.rs"
+
+[[bin]]
+name = "rasn_GroupB-ConfiguredTwoStepRA-r16_aper"
+path = "src/bin/rasn_GroupB-ConfiguredTwoStepRA-r16_aper.rs"
+
+[[bin]]
+name = "rasn_GroupB-ConfiguredTwoStepRA-r16_ber"
+path = "src/bin/rasn_GroupB-ConfiguredTwoStepRA-r16_ber.rs"
+
+[[bin]]
+name = "rasn_GroupB-ConfiguredTwoStepRA-r16_jer"
+path = "src/bin/rasn_GroupB-ConfiguredTwoStepRA-r16_jer.rs"
+
+[[bin]]
+name = "rasn_GroupB-ConfiguredTwoStepRA-r16_oer"
+path = "src/bin/rasn_GroupB-ConfiguredTwoStepRA-r16_oer.rs"
+
+[[bin]]
+name = "rasn_GroupB-ConfiguredTwoStepRA-r16_uper"
+path = "src/bin/rasn_GroupB-ConfiguredTwoStepRA-r16_uper.rs"
+
+[[bin]]
+name = "rasn_GroupB-ConfiguredTwoStepRA-r16_xer"
+path = "src/bin/rasn_GroupB-ConfiguredTwoStepRA-r16_xer.rs"
+
+[[bin]]
+name = "rasn_GSM-Classmark3_aper"
+path = "src/bin/rasn_GSM-Classmark3_aper.rs"
+
+[[bin]]
+name = "rasn_GSM-Classmark3_ber"
+path = "src/bin/rasn_GSM-Classmark3_ber.rs"
+
+[[bin]]
+name = "rasn_GSM-Classmark3_jer"
+path = "src/bin/rasn_GSM-Classmark3_jer.rs"
+
+[[bin]]
+name = "rasn_GSM-Classmark3_oer"
+path = "src/bin/rasn_GSM-Classmark3_oer.rs"
+
+[[bin]]
+name = "rasn_GSM-Classmark3_uper"
+path = "src/bin/rasn_GSM-Classmark3_uper.rs"
+
+[[bin]]
+name = "rasn_GSM-Classmark3_xer"
+path = "src/bin/rasn_GSM-Classmark3_xer.rs"
+
+[[bin]]
+name = "rasn_GTP-TEI_aper"
+path = "src/bin/rasn_GTP-TEI_aper.rs"
+
+[[bin]]
+name = "rasn_GTP-TEI_ber"
+path = "src/bin/rasn_GTP-TEI_ber.rs"
+
+[[bin]]
+name = "rasn_GTP-TEI_jer"
+path = "src/bin/rasn_GTP-TEI_jer.rs"
+
+[[bin]]
+name = "rasn_GTP-TEI_oer"
+path = "src/bin/rasn_GTP-TEI_oer.rs"
+
+[[bin]]
+name = "rasn_GTP-TEI_uper"
+path = "src/bin/rasn_GTP-TEI_uper.rs"
+
+[[bin]]
+name = "rasn_GTP-TEI_xer"
+path = "src/bin/rasn_GTP-TEI_xer.rs"
+
+[[bin]]
+name = "rasn_GUMMEIType_aper"
+path = "src/bin/rasn_GUMMEIType_aper.rs"
+
+[[bin]]
+name = "rasn_GUMMEIType_ber"
+path = "src/bin/rasn_GUMMEIType_ber.rs"
+
+[[bin]]
+name = "rasn_GUMMEIType_jer"
+path = "src/bin/rasn_GUMMEIType_jer.rs"
+
+[[bin]]
+name = "rasn_GUMMEIType_oer"
+path = "src/bin/rasn_GUMMEIType_oer.rs"
+
+[[bin]]
+name = "rasn_GUMMEIType_uper"
+path = "src/bin/rasn_GUMMEIType_uper.rs"
+
+[[bin]]
+name = "rasn_GUMMEIType_xer"
+path = "src/bin/rasn_GUMMEIType_xer.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_aper"
+path = "src/bin/rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_aper.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_ber"
+path = "src/bin/rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_ber.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_jer"
+path = "src/bin/rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_jer.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_oer"
+path = "src/bin/rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_oer.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_uper"
+path = "src/bin/rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_uper.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_xer"
+path = "src/bin/rasn_HA-EllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid-r16_xer.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_aper"
+path = "src/bin/rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_aper.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_ber"
+path = "src/bin/rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_ber.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_jer"
+path = "src/bin/rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_jer.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_oer"
+path = "src/bin/rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_oer.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_uper"
+path = "src/bin/rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_uper.rs"
+
+[[bin]]
+name = "rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_xer"
+path = "src/bin/rasn_HA-EllipsoidPointWithScalableUncertaintyEllipse-r16_xer.rs"
+
+[[bin]]
+name = "rasn_HandoverFlag_aper"
+path = "src/bin/rasn_HandoverFlag_aper.rs"
+
+[[bin]]
+name = "rasn_HandoverFlag_ber"
+path = "src/bin/rasn_HandoverFlag_ber.rs"
+
+[[bin]]
+name = "rasn_HandoverFlag_jer"
+path = "src/bin/rasn_HandoverFlag_jer.rs"
+
+[[bin]]
+name = "rasn_HandoverFlag_oer"
+path = "src/bin/rasn_HandoverFlag_oer.rs"
+
+[[bin]]
+name = "rasn_HandoverFlag_uper"
+path = "src/bin/rasn_HandoverFlag_uper.rs"
+
+[[bin]]
+name = "rasn_HandoverFlag_xer"
+path = "src/bin/rasn_HandoverFlag_xer.rs"
+
+[[bin]]
+name = "rasn_HashedId8_aper"
+path = "src/bin/rasn_HashedId8_aper.rs"
+
+[[bin]]
+name = "rasn_HashedId8_ber"
+path = "src/bin/rasn_HashedId8_ber.rs"
+
+[[bin]]
+name = "rasn_HashedId8_jer"
+path = "src/bin/rasn_HashedId8_jer.rs"
+
+[[bin]]
+name = "rasn_HashedId8_oer"
+path = "src/bin/rasn_HashedId8_oer.rs"
+
+[[bin]]
+name = "rasn_HashedId8_uper"
+path = "src/bin/rasn_HashedId8_uper.rs"
+
+[[bin]]
+name = "rasn_HashedId8_xer"
+path = "src/bin/rasn_HashedId8_xer.rs"
+
+[[bin]]
+name = "rasn_HOReportingCause_aper"
+path = "src/bin/rasn_HOReportingCause_aper.rs"
+
+[[bin]]
+name = "rasn_HOReportingCause_ber"
+path = "src/bin/rasn_HOReportingCause_ber.rs"
+
+[[bin]]
+name = "rasn_HOReportingCause_jer"
+path = "src/bin/rasn_HOReportingCause_jer.rs"
+
+[[bin]]
+name = "rasn_HOReportingCause_oer"
+path = "src/bin/rasn_HOReportingCause_oer.rs"
+
+[[bin]]
+name = "rasn_HOReportingCause_uper"
+path = "src/bin/rasn_HOReportingCause_uper.rs"
+
+[[bin]]
+name = "rasn_HOReportingCause_xer"
+path = "src/bin/rasn_HOReportingCause_xer.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocityAndUncertainty_aper"
+path = "src/bin/rasn_HorizontalWithVerticalVelocityAndUncertainty_aper.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocityAndUncertainty_ber"
+path = "src/bin/rasn_HorizontalWithVerticalVelocityAndUncertainty_ber.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocityAndUncertainty_jer"
+path = "src/bin/rasn_HorizontalWithVerticalVelocityAndUncertainty_jer.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocityAndUncertainty_oer"
+path = "src/bin/rasn_HorizontalWithVerticalVelocityAndUncertainty_oer.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocityAndUncertainty_uper"
+path = "src/bin/rasn_HorizontalWithVerticalVelocityAndUncertainty_uper.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocityAndUncertainty_xer"
+path = "src/bin/rasn_HorizontalWithVerticalVelocityAndUncertainty_xer.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocity_aper"
+path = "src/bin/rasn_HorizontalWithVerticalVelocity_aper.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocity_ber"
+path = "src/bin/rasn_HorizontalWithVerticalVelocity_ber.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocity_jer"
+path = "src/bin/rasn_HorizontalWithVerticalVelocity_jer.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocity_oer"
+path = "src/bin/rasn_HorizontalWithVerticalVelocity_oer.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocity_uper"
+path = "src/bin/rasn_HorizontalWithVerticalVelocity_uper.rs"
+
+[[bin]]
+name = "rasn_HorizontalWithVerticalVelocity_xer"
+path = "src/bin/rasn_HorizontalWithVerticalVelocity_xer.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_aper"
+path = "src/bin/rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_aper.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_ber"
+path = "src/bin/rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_ber.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_jer"
+path = "src/bin/rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_jer.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_oer"
+path = "src/bin/rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_oer.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_uper"
+path = "src/bin/rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_uper.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_xer"
+path = "src/bin/rasn_HS-SCCH-DRX-InactivityThreshold-TDD128_xer.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-Info-TDD128_aper"
+path = "src/bin/rasn_HS-SCCH-DRX-Info-TDD128_aper.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-Info-TDD128_ber"
+path = "src/bin/rasn_HS-SCCH-DRX-Info-TDD128_ber.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-Info-TDD128_jer"
+path = "src/bin/rasn_HS-SCCH-DRX-Info-TDD128_jer.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-Info-TDD128_oer"
+path = "src/bin/rasn_HS-SCCH-DRX-Info-TDD128_oer.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-Info-TDD128_uper"
+path = "src/bin/rasn_HS-SCCH-DRX-Info-TDD128_uper.rs"
+
+[[bin]]
+name = "rasn_HS-SCCH-DRX-Info-TDD128_xer"
+path = "src/bin/rasn_HS-SCCH-DRX-Info-TDD128_xer.rs"
+
+[[bin]]
+name = "rasn_IMSI_aper"
+path = "src/bin/rasn_IMSI_aper.rs"
+
+[[bin]]
+name = "rasn_IMSI_ber"
+path = "src/bin/rasn_IMSI_ber.rs"
+
+[[bin]]
+name = "rasn_IMSI_jer"
+path = "src/bin/rasn_IMSI_jer.rs"
+
+[[bin]]
+name = "rasn_IMSI_oer"
+path = "src/bin/rasn_IMSI_oer.rs"
+
+[[bin]]
+name = "rasn_IMSI_uper"
+path = "src/bin/rasn_IMSI_uper.rs"
+
+[[bin]]
+name = "rasn_IMSI_xer"
+path = "src/bin/rasn_IMSI_xer.rs"
+
+[[bin]]
+name = "rasn_InterfacesToTrace_aper"
+path = "src/bin/rasn_InterfacesToTrace_aper.rs"
+
+[[bin]]
+name = "rasn_InterfacesToTrace_ber"
+path = "src/bin/rasn_InterfacesToTrace_ber.rs"
+
+[[bin]]
+name = "rasn_InterfacesToTrace_jer"
+path = "src/bin/rasn_InterfacesToTrace_jer.rs"
+
+[[bin]]
+name = "rasn_InterfacesToTrace_oer"
+path = "src/bin/rasn_InterfacesToTrace_oer.rs"
+
+[[bin]]
+name = "rasn_InterfacesToTrace_uper"
+path = "src/bin/rasn_InterfacesToTrace_uper.rs"
+
+[[bin]]
+name = "rasn_InterfacesToTrace_xer"
+path = "src/bin/rasn_InterfacesToTrace_xer.rs"
+
+[[bin]]
+name = "rasn_InterRATInfo_aper"
+path = "src/bin/rasn_InterRATInfo_aper.rs"
+
+[[bin]]
+name = "rasn_InterRATInfo_ber"
+path = "src/bin/rasn_InterRATInfo_ber.rs"
+
+[[bin]]
+name = "rasn_InterRATInfo_jer"
+path = "src/bin/rasn_InterRATInfo_jer.rs"
+
+[[bin]]
+name = "rasn_InterRATInfo_oer"
+path = "src/bin/rasn_InterRATInfo_oer.rs"
+
+[[bin]]
+name = "rasn_InterRATInfo_uper"
+path = "src/bin/rasn_InterRATInfo_uper.rs"
+
+[[bin]]
+name = "rasn_InterRATInfo_xer"
+path = "src/bin/rasn_InterRATInfo_xer.rs"
+
+[[bin]]
+name = "rasn_IntraFreqMeasQuantity-TDD-sib3List_aper"
+path = "src/bin/rasn_IntraFreqMeasQuantity-TDD-sib3List_aper.rs"
+
+[[bin]]
+name = "rasn_IntraFreqMeasQuantity-TDD-sib3List_ber"
+path = "src/bin/rasn_IntraFreqMeasQuantity-TDD-sib3List_ber.rs"
+
+[[bin]]
+name = "rasn_IntraFreqMeasQuantity-TDD-sib3List_jer"
+path = "src/bin/rasn_IntraFreqMeasQuantity-TDD-sib3List_jer.rs"
+
+[[bin]]
+name = "rasn_IntraFreqMeasQuantity-TDD-sib3List_oer"
+path = "src/bin/rasn_IntraFreqMeasQuantity-TDD-sib3List_oer.rs"
+
+[[bin]]
+name = "rasn_IntraFreqMeasQuantity-TDD-sib3List_uper"
+path = "src/bin/rasn_IntraFreqMeasQuantity-TDD-sib3List_uper.rs"
+
+[[bin]]
+name = "rasn_IntraFreqMeasQuantity-TDD-sib3List_xer"
+path = "src/bin/rasn_IntraFreqMeasQuantity-TDD-sib3List_xer.rs"
+
+[[bin]]
+name = "rasn_I-RNTI-Value_aper"
+path = "src/bin/rasn_I-RNTI-Value_aper.rs"
+
+[[bin]]
+name = "rasn_I-RNTI-Value_ber"
+path = "src/bin/rasn_I-RNTI-Value_ber.rs"
+
+[[bin]]
+name = "rasn_I-RNTI-Value_jer"
+path = "src/bin/rasn_I-RNTI-Value_jer.rs"
+
+[[bin]]
+name = "rasn_I-RNTI-Value_oer"
+path = "src/bin/rasn_I-RNTI-Value_oer.rs"
+
+[[bin]]
+name = "rasn_I-RNTI-Value_uper"
+path = "src/bin/rasn_I-RNTI-Value_uper.rs"
+
+[[bin]]
+name = "rasn_I-RNTI-Value_xer"
+path = "src/bin/rasn_I-RNTI-Value_xer.rs"
+
+[[bin]]
+name = "rasn_LinkageValue_aper"
+path = "src/bin/rasn_LinkageValue_aper.rs"
+
+[[bin]]
+name = "rasn_LinkageValue_ber"
+path = "src/bin/rasn_LinkageValue_ber.rs"
+
+[[bin]]
+name = "rasn_LinkageValue_jer"
+path = "src/bin/rasn_LinkageValue_jer.rs"
+
+[[bin]]
+name = "rasn_LinkageValue_oer"
+path = "src/bin/rasn_LinkageValue_oer.rs"
+
+[[bin]]
+name = "rasn_LinkageValue_uper"
+path = "src/bin/rasn_LinkageValue_uper.rs"
+
+[[bin]]
+name = "rasn_LinkageValue_xer"
+path = "src/bin/rasn_LinkageValue_xer.rs"
+
+[[bin]]
+name = "rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_aper"
+path = "src/bin/rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_aper.rs"
+
+[[bin]]
+name = "rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_ber"
+path = "src/bin/rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_ber.rs"
+
+[[bin]]
+name = "rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_jer"
+path = "src/bin/rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_jer.rs"
+
+[[bin]]
+name = "rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_oer"
+path = "src/bin/rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_oer.rs"
+
+[[bin]]
+name = "rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_uper"
+path = "src/bin/rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_uper.rs"
+
+[[bin]]
+name = "rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_xer"
+path = "src/bin/rasn_LoggedConnectionEstablishmentFailureAccessInfo-TDD_xer.rs"
+
+[[bin]]
+name = "rasn_LoggingInterval-r16_aper"
+path = "src/bin/rasn_LoggingInterval-r16_aper.rs"
+
+[[bin]]
+name = "rasn_LoggingInterval-r16_ber"
+path = "src/bin/rasn_LoggingInterval-r16_ber.rs"
+
+[[bin]]
+name = "rasn_LoggingInterval-r16_jer"
+path = "src/bin/rasn_LoggingInterval-r16_jer.rs"
+
+[[bin]]
+name = "rasn_LoggingInterval-r16_oer"
+path = "src/bin/rasn_LoggingInterval-r16_oer.rs"
+
+[[bin]]
+name = "rasn_LoggingInterval-r16_uper"
+path = "src/bin/rasn_LoggingInterval-r16_uper.rs"
+
+[[bin]]
+name = "rasn_LoggingInterval-r16_xer"
+path = "src/bin/rasn_LoggingInterval-r16_xer.rs"
+
+[[bin]]
+name = "rasn_M5period_aper"
+path = "src/bin/rasn_M5period_aper.rs"
+
+[[bin]]
+name = "rasn_M5period_ber"
+path = "src/bin/rasn_M5period_ber.rs"
+
+[[bin]]
+name = "rasn_M5period_jer"
+path = "src/bin/rasn_M5period_jer.rs"
+
+[[bin]]
+name = "rasn_M5period_oer"
+path = "src/bin/rasn_M5period_oer.rs"
+
+[[bin]]
+name = "rasn_M5period_uper"
+path = "src/bin/rasn_M5period_uper.rs"
+
+[[bin]]
+name = "rasn_M5period_xer"
+path = "src/bin/rasn_M5period_xer.rs"
+
+[[bin]]
+name = "rasn_MBMS-MICHNotificationIndLength_aper"
+path = "src/bin/rasn_MBMS-MICHNotificationIndLength_aper.rs"
+
+[[bin]]
+name = "rasn_MBMS-MICHNotificationIndLength_ber"
+path = "src/bin/rasn_MBMS-MICHNotificationIndLength_ber.rs"
+
+[[bin]]
+name = "rasn_MBMS-MICHNotificationIndLength_jer"
+path = "src/bin/rasn_MBMS-MICHNotificationIndLength_jer.rs"
+
+[[bin]]
+name = "rasn_MBMS-MICHNotificationIndLength_oer"
+path = "src/bin/rasn_MBMS-MICHNotificationIndLength_oer.rs"
+
+[[bin]]
+name = "rasn_MBMS-MICHNotificationIndLength_uper"
+path = "src/bin/rasn_MBMS-MICHNotificationIndLength_uper.rs"
+
+[[bin]]
+name = "rasn_MBMS-MICHNotificationIndLength_xer"
+path = "src/bin/rasn_MBMS-MICHNotificationIndLength_xer.rs"
+
+[[bin]]
+name = "rasn_MBMS-NotificationConfig-r9_aper"
+path = "src/bin/rasn_MBMS-NotificationConfig-r9_aper.rs"
+
+[[bin]]
+name = "rasn_MBMS-NotificationConfig-r9_ber"
+path = "src/bin/rasn_MBMS-NotificationConfig-r9_ber.rs"
+
+[[bin]]
+name = "rasn_MBMS-NotificationConfig-r9_jer"
+path = "src/bin/rasn_MBMS-NotificationConfig-r9_jer.rs"
+
+[[bin]]
+name = "rasn_MBMS-NotificationConfig-r9_oer"
+path = "src/bin/rasn_MBMS-NotificationConfig-r9_oer.rs"
+
+[[bin]]
+name = "rasn_MBMS-NotificationConfig-r9_uper"
+path = "src/bin/rasn_MBMS-NotificationConfig-r9_uper.rs"
+
+[[bin]]
+name = "rasn_MBMS-NotificationConfig-r9_xer"
+path = "src/bin/rasn_MBMS-NotificationConfig-r9_xer.rs"
+
+[[bin]]
+name = "rasn_MBMS-Service-Area-Identity_aper"
+path = "src/bin/rasn_MBMS-Service-Area-Identity_aper.rs"
+
+[[bin]]
+name = "rasn_MBMS-Service-Area-Identity_ber"
+path = "src/bin/rasn_MBMS-Service-Area-Identity_ber.rs"
+
+[[bin]]
+name = "rasn_MBMS-Service-Area-Identity_jer"
+path = "src/bin/rasn_MBMS-Service-Area-Identity_jer.rs"
+
+[[bin]]
+name = "rasn_MBMS-Service-Area-Identity_oer"
+path = "src/bin/rasn_MBMS-Service-Area-Identity_oer.rs"
+
+[[bin]]
+name = "rasn_MBMS-Service-Area-Identity_uper"
+path = "src/bin/rasn_MBMS-Service-Area-Identity_uper.rs"
+
+[[bin]]
+name = "rasn_MBMS-Service-Area-Identity_xer"
+path = "src/bin/rasn_MBMS-Service-Area-Identity_xer.rs"
+
+[[bin]]
+name = "rasn_MBS-FSAI-r17_aper"
+path = "src/bin/rasn_MBS-FSAI-r17_aper.rs"
+
+[[bin]]
+name = "rasn_MBS-FSAI-r17_ber"
+path = "src/bin/rasn_MBS-FSAI-r17_ber.rs"
+
+[[bin]]
+name = "rasn_MBS-FSAI-r17_jer"
+path = "src/bin/rasn_MBS-FSAI-r17_jer.rs"
+
+[[bin]]
+name = "rasn_MBS-FSAI-r17_oer"
+path = "src/bin/rasn_MBS-FSAI-r17_oer.rs"
+
+[[bin]]
+name = "rasn_MBS-FSAI-r17_uper"
+path = "src/bin/rasn_MBS-FSAI-r17_uper.rs"
+
+[[bin]]
+name = "rasn_MBS-FSAI-r17_xer"
+path = "src/bin/rasn_MBS-FSAI-r17_xer.rs"
+
+[[bin]]
+name = "rasn_MessageIdentifier_aper"
+path = "src/bin/rasn_MessageIdentifier_aper.rs"
+
+[[bin]]
+name = "rasn_MessageIdentifier_ber"
+path = "src/bin/rasn_MessageIdentifier_ber.rs"
+
+[[bin]]
+name = "rasn_MessageIdentifier_jer"
+path = "src/bin/rasn_MessageIdentifier_jer.rs"
+
+[[bin]]
+name = "rasn_MessageIdentifier_oer"
+path = "src/bin/rasn_MessageIdentifier_oer.rs"
+
+[[bin]]
+name = "rasn_MessageIdentifier_uper"
+path = "src/bin/rasn_MessageIdentifier_uper.rs"
+
+[[bin]]
+name = "rasn_MessageIdentifier_xer"
+path = "src/bin/rasn_MessageIdentifier_xer.rs"
+
+[[bin]]
+name = "rasn_MMEC_aper"
+path = "src/bin/rasn_MMEC_aper.rs"
+
+[[bin]]
+name = "rasn_MMEC_ber"
+path = "src/bin/rasn_MMEC_ber.rs"
+
+[[bin]]
+name = "rasn_MMEC_jer"
+path = "src/bin/rasn_MMEC_jer.rs"
+
+[[bin]]
+name = "rasn_MMEC_oer"
+path = "src/bin/rasn_MMEC_oer.rs"
+
+[[bin]]
+name = "rasn_MMEC_uper"
+path = "src/bin/rasn_MMEC_uper.rs"
+
+[[bin]]
+name = "rasn_MMEC_xer"
+path = "src/bin/rasn_MMEC_xer.rs"
+
+[[bin]]
+name = "rasn_MME-Group-ID_aper"
+path = "src/bin/rasn_MME-Group-ID_aper.rs"
+
+[[bin]]
+name = "rasn_MME-Group-ID_ber"
+path = "src/bin/rasn_MME-Group-ID_ber.rs"
+
+[[bin]]
+name = "rasn_MME-Group-ID_jer"
+path = "src/bin/rasn_MME-Group-ID_jer.rs"
+
+[[bin]]
+name = "rasn_MME-Group-ID_oer"
+path = "src/bin/rasn_MME-Group-ID_oer.rs"
+
+[[bin]]
+name = "rasn_MME-Group-ID_uper"
+path = "src/bin/rasn_MME-Group-ID_uper.rs"
+
+[[bin]]
+name = "rasn_MME-Group-ID_xer"
+path = "src/bin/rasn_MME-Group-ID_xer.rs"
+
+[[bin]]
+name = "rasn_MobilityStateParameters_aper"
+path = "src/bin/rasn_MobilityStateParameters_aper.rs"
+
+[[bin]]
+name = "rasn_MobilityStateParameters_ber"
+path = "src/bin/rasn_MobilityStateParameters_ber.rs"
+
+[[bin]]
+name = "rasn_MobilityStateParameters_jer"
+path = "src/bin/rasn_MobilityStateParameters_jer.rs"
+
+[[bin]]
+name = "rasn_MobilityStateParameters_oer"
+path = "src/bin/rasn_MobilityStateParameters_oer.rs"
+
+[[bin]]
+name = "rasn_MobilityStateParameters_uper"
+path = "src/bin/rasn_MobilityStateParameters_uper.rs"
+
+[[bin]]
+name = "rasn_MobilityStateParameters_xer"
+path = "src/bin/rasn_MobilityStateParameters_xer.rs"
+
+[[bin]]
+name = "rasn_MsgA-DMRS-Config-r16_aper"
+path = "src/bin/rasn_MsgA-DMRS-Config-r16_aper.rs"
+
+[[bin]]
+name = "rasn_MsgA-DMRS-Config-r16_ber"
+path = "src/bin/rasn_MsgA-DMRS-Config-r16_ber.rs"
+
+[[bin]]
+name = "rasn_MsgA-DMRS-Config-r16_jer"
+path = "src/bin/rasn_MsgA-DMRS-Config-r16_jer.rs"
+
+[[bin]]
+name = "rasn_MsgA-DMRS-Config-r16_oer"
+path = "src/bin/rasn_MsgA-DMRS-Config-r16_oer.rs"
+
+[[bin]]
+name = "rasn_MsgA-DMRS-Config-r16_uper"
+path = "src/bin/rasn_MsgA-DMRS-Config-r16_uper.rs"
+
+[[bin]]
+name = "rasn_MsgA-DMRS-Config-r16_xer"
+path = "src/bin/rasn_MsgA-DMRS-Config-r16_xer.rs"
+
+[[bin]]
+name = "rasn_M-TMSI_aper"
+path = "src/bin/rasn_M-TMSI_aper.rs"
+
+[[bin]]
+name = "rasn_M-TMSI_ber"
+path = "src/bin/rasn_M-TMSI_ber.rs"
+
+[[bin]]
+name = "rasn_M-TMSI_jer"
+path = "src/bin/rasn_M-TMSI_jer.rs"
+
+[[bin]]
+name = "rasn_M-TMSI_oer"
+path = "src/bin/rasn_M-TMSI_oer.rs"
+
+[[bin]]
+name = "rasn_M-TMSI_uper"
+path = "src/bin/rasn_M-TMSI_uper.rs"
+
+[[bin]]
+name = "rasn_M-TMSI_xer"
+path = "src/bin/rasn_M-TMSI_xer.rs"
+
+[[bin]]
+name = "rasn_MultiDCI-MultiTRP-r16_aper"
+path = "src/bin/rasn_MultiDCI-MultiTRP-r16_aper.rs"
+
+[[bin]]
+name = "rasn_MultiDCI-MultiTRP-r16_ber"
+path = "src/bin/rasn_MultiDCI-MultiTRP-r16_ber.rs"
+
+[[bin]]
+name = "rasn_MultiDCI-MultiTRP-r16_jer"
+path = "src/bin/rasn_MultiDCI-MultiTRP-r16_jer.rs"
+
+[[bin]]
+name = "rasn_MultiDCI-MultiTRP-r16_oer"
+path = "src/bin/rasn_MultiDCI-MultiTRP-r16_oer.rs"
+
+[[bin]]
+name = "rasn_MultiDCI-MultiTRP-r16_uper"
+path = "src/bin/rasn_MultiDCI-MultiTRP-r16_uper.rs"
+
+[[bin]]
+name = "rasn_MultiDCI-MultiTRP-r16_xer"
+path = "src/bin/rasn_MultiDCI-MultiTRP-r16_xer.rs"
+
+[[bin]]
+name = "rasn_MultipathIndicator_aper"
+path = "src/bin/rasn_MultipathIndicator_aper.rs"
+
+[[bin]]
+name = "rasn_MultipathIndicator_ber"
+path = "src/bin/rasn_MultipathIndicator_ber.rs"
+
+[[bin]]
+name = "rasn_MultipathIndicator_jer"
+path = "src/bin/rasn_MultipathIndicator_jer.rs"
+
+[[bin]]
+name = "rasn_MultipathIndicator_oer"
+path = "src/bin/rasn_MultipathIndicator_oer.rs"
+
+[[bin]]
+name = "rasn_MultipathIndicator_uper"
+path = "src/bin/rasn_MultipathIndicator_uper.rs"
+
+[[bin]]
+name = "rasn_MultipathIndicator_xer"
+path = "src/bin/rasn_MultipathIndicator_xer.rs"
+
+[[bin]]
+name = "rasn_MultipleSets_aper"
+path = "src/bin/rasn_MultipleSets_aper.rs"
+
+[[bin]]
+name = "rasn_MultipleSets_ber"
+path = "src/bin/rasn_MultipleSets_ber.rs"
+
+[[bin]]
+name = "rasn_MultipleSets_jer"
+path = "src/bin/rasn_MultipleSets_jer.rs"
+
+[[bin]]
+name = "rasn_MultipleSets_oer"
+path = "src/bin/rasn_MultipleSets_oer.rs"
+
+[[bin]]
+name = "rasn_MultipleSets_uper"
+path = "src/bin/rasn_MultipleSets_uper.rs"
+
+[[bin]]
+name = "rasn_MultipleSets_xer"
+path = "src/bin/rasn_MultipleSets_xer.rs"
+
+[[bin]]
+name = "rasn_NAS-Message_aper"
+path = "src/bin/rasn_NAS-Message_aper.rs"
+
+[[bin]]
+name = "rasn_NAS-Message_ber"
+path = "src/bin/rasn_NAS-Message_ber.rs"
+
+[[bin]]
+name = "rasn_NAS-Message_jer"
+path = "src/bin/rasn_NAS-Message_jer.rs"
+
+[[bin]]
+name = "rasn_NAS-Message_oer"
+path = "src/bin/rasn_NAS-Message_oer.rs"
+
+[[bin]]
+name = "rasn_NAS-Message_uper"
+path = "src/bin/rasn_NAS-Message_uper.rs"
+
+[[bin]]
+name = "rasn_NAS-Message_xer"
+path = "src/bin/rasn_NAS-Message_xer.rs"
+
+[[bin]]
+name = "rasn_N-CR-T-CRMaxHyst_aper"
+path = "src/bin/rasn_N-CR-T-CRMaxHyst_aper.rs"
+
+[[bin]]
+name = "rasn_N-CR-T-CRMaxHyst_ber"
+path = "src/bin/rasn_N-CR-T-CRMaxHyst_ber.rs"
+
+[[bin]]
+name = "rasn_N-CR-T-CRMaxHyst_jer"
+path = "src/bin/rasn_N-CR-T-CRMaxHyst_jer.rs"
+
+[[bin]]
+name = "rasn_N-CR-T-CRMaxHyst_oer"
+path = "src/bin/rasn_N-CR-T-CRMaxHyst_oer.rs"
+
+[[bin]]
+name = "rasn_N-CR-T-CRMaxHyst_uper"
+path = "src/bin/rasn_N-CR-T-CRMaxHyst_uper.rs"
+
+[[bin]]
+name = "rasn_N-CR-T-CRMaxHyst_xer"
+path = "src/bin/rasn_N-CR-T-CRMaxHyst_xer.rs"
+
+[[bin]]
+name = "rasn_NeighCellConfig_aper"
+path = "src/bin/rasn_NeighCellConfig_aper.rs"
+
+[[bin]]
+name = "rasn_NeighCellConfig_ber"
+path = "src/bin/rasn_NeighCellConfig_ber.rs"
+
+[[bin]]
+name = "rasn_NeighCellConfig_jer"
+path = "src/bin/rasn_NeighCellConfig_jer.rs"
+
+[[bin]]
+name = "rasn_NeighCellConfig_oer"
+path = "src/bin/rasn_NeighCellConfig_oer.rs"
+
+[[bin]]
+name = "rasn_NeighCellConfig_uper"
+path = "src/bin/rasn_NeighCellConfig_uper.rs"
+
+[[bin]]
+name = "rasn_NeighCellConfig_xer"
+path = "src/bin/rasn_NeighCellConfig_xer.rs"
+
+[[bin]]
+name = "rasn_NewSecurityContextInd_aper"
+path = "src/bin/rasn_NewSecurityContextInd_aper.rs"
+
+[[bin]]
+name = "rasn_NewSecurityContextInd_ber"
+path = "src/bin/rasn_NewSecurityContextInd_ber.rs"
+
+[[bin]]
+name = "rasn_NewSecurityContextInd_jer"
+path = "src/bin/rasn_NewSecurityContextInd_jer.rs"
+
+[[bin]]
+name = "rasn_NewSecurityContextInd_oer"
+path = "src/bin/rasn_NewSecurityContextInd_oer.rs"
+
+[[bin]]
+name = "rasn_NewSecurityContextInd_uper"
+path = "src/bin/rasn_NewSecurityContextInd_uper.rs"
+
+[[bin]]
+name = "rasn_NewSecurityContextInd_xer"
+path = "src/bin/rasn_NewSecurityContextInd_xer.rs"
+
+[[bin]]
+name = "rasn_NGRANTraceID_aper"
+path = "src/bin/rasn_NGRANTraceID_aper.rs"
+
+[[bin]]
+name = "rasn_NGRANTraceID_ber"
+path = "src/bin/rasn_NGRANTraceID_ber.rs"
+
+[[bin]]
+name = "rasn_NGRANTraceID_jer"
+path = "src/bin/rasn_NGRANTraceID_jer.rs"
+
+[[bin]]
+name = "rasn_NGRANTraceID_oer"
+path = "src/bin/rasn_NGRANTraceID_oer.rs"
+
+[[bin]]
+name = "rasn_NGRANTraceID_uper"
+path = "src/bin/rasn_NGRANTraceID_uper.rs"
+
+[[bin]]
+name = "rasn_NGRANTraceID_xer"
+path = "src/bin/rasn_NGRANTraceID_xer.rs"
+
+[[bin]]
+name = "rasn_NRT-TimeStamp_aper"
+path = "src/bin/rasn_NRT-TimeStamp_aper.rs"
+
+[[bin]]
+name = "rasn_NRT-TimeStamp_ber"
+path = "src/bin/rasn_NRT-TimeStamp_ber.rs"
+
+[[bin]]
+name = "rasn_NRT-TimeStamp_jer"
+path = "src/bin/rasn_NRT-TimeStamp_jer.rs"
+
+[[bin]]
+name = "rasn_NRT-TimeStamp_oer"
+path = "src/bin/rasn_NRT-TimeStamp_oer.rs"
+
+[[bin]]
+name = "rasn_NRT-TimeStamp_uper"
+path = "src/bin/rasn_NRT-TimeStamp_uper.rs"
+
+[[bin]]
+name = "rasn_NRT-TimeStamp_xer"
+path = "src/bin/rasn_NRT-TimeStamp_xer.rs"
+
+[[bin]]
+name = "rasn_OffsetValue-r17_aper"
+path = "src/bin/rasn_OffsetValue-r17_aper.rs"
+
+[[bin]]
+name = "rasn_OffsetValue-r17_ber"
+path = "src/bin/rasn_OffsetValue-r17_ber.rs"
+
+[[bin]]
+name = "rasn_OffsetValue-r17_jer"
+path = "src/bin/rasn_OffsetValue-r17_jer.rs"
+
+[[bin]]
+name = "rasn_OffsetValue-r17_oer"
+path = "src/bin/rasn_OffsetValue-r17_oer.rs"
+
+[[bin]]
+name = "rasn_OffsetValue-r17_uper"
+path = "src/bin/rasn_OffsetValue-r17_uper.rs"
+
+[[bin]]
+name = "rasn_OffsetValue-r17_xer"
+path = "src/bin/rasn_OffsetValue-r17_xer.rs"
+
+[[bin]]
+name = "rasn_P0AlphaSet-r17_aper"
+path = "src/bin/rasn_P0AlphaSet-r17_aper.rs"
+
+[[bin]]
+name = "rasn_P0AlphaSet-r17_ber"
+path = "src/bin/rasn_P0AlphaSet-r17_ber.rs"
+
+[[bin]]
+name = "rasn_P0AlphaSet-r17_jer"
+path = "src/bin/rasn_P0AlphaSet-r17_jer.rs"
+
+[[bin]]
+name = "rasn_P0AlphaSet-r17_oer"
+path = "src/bin/rasn_P0AlphaSet-r17_oer.rs"
+
+[[bin]]
+name = "rasn_P0AlphaSet-r17_uper"
+path = "src/bin/rasn_P0AlphaSet-r17_uper.rs"
+
+[[bin]]
+name = "rasn_P0AlphaSet-r17_xer"
+path = "src/bin/rasn_P0AlphaSet-r17_xer.rs"
+
+[[bin]]
+name = "rasn_ParamOptions_aper"
+path = "src/bin/rasn_ParamOptions_aper.rs"
+
+[[bin]]
+name = "rasn_ParamOptions_ber"
+path = "src/bin/rasn_ParamOptions_ber.rs"
+
+[[bin]]
+name = "rasn_ParamOptions_jer"
+path = "src/bin/rasn_ParamOptions_jer.rs"
+
+[[bin]]
+name = "rasn_ParamOptions_oer"
+path = "src/bin/rasn_ParamOptions_oer.rs"
+
+[[bin]]
+name = "rasn_ParamOptions_uper"
+path = "src/bin/rasn_ParamOptions_uper.rs"
+
+[[bin]]
+name = "rasn_ParamOptions_xer"
+path = "src/bin/rasn_ParamOptions_xer.rs"
+
+[[bin]]
+name = "rasn_P-C-AndCBSR-r11_aper"
+path = "src/bin/rasn_P-C-AndCBSR-r11_aper.rs"
+
+[[bin]]
+name = "rasn_P-C-AndCBSR-r11_ber"
+path = "src/bin/rasn_P-C-AndCBSR-r11_ber.rs"
+
+[[bin]]
+name = "rasn_P-C-AndCBSR-r11_jer"
+path = "src/bin/rasn_P-C-AndCBSR-r11_jer.rs"
+
+[[bin]]
+name = "rasn_P-C-AndCBSR-r11_oer"
+path = "src/bin/rasn_P-C-AndCBSR-r11_oer.rs"
+
+[[bin]]
+name = "rasn_P-C-AndCBSR-r11_uper"
+path = "src/bin/rasn_P-C-AndCBSR-r11_uper.rs"
+
+[[bin]]
+name = "rasn_P-C-AndCBSR-r11_xer"
+path = "src/bin/rasn_P-C-AndCBSR-r11_xer.rs"
+
+[[bin]]
+name = "rasn_PDSCH-ConfigPTM-r17_aper"
+path = "src/bin/rasn_PDSCH-ConfigPTM-r17_aper.rs"
+
+[[bin]]
+name = "rasn_PDSCH-ConfigPTM-r17_ber"
+path = "src/bin/rasn_PDSCH-ConfigPTM-r17_ber.rs"
+
+[[bin]]
+name = "rasn_PDSCH-ConfigPTM-r17_jer"
+path = "src/bin/rasn_PDSCH-ConfigPTM-r17_jer.rs"
+
+[[bin]]
+name = "rasn_PDSCH-ConfigPTM-r17_oer"
+path = "src/bin/rasn_PDSCH-ConfigPTM-r17_oer.rs"
+
+[[bin]]
+name = "rasn_PDSCH-ConfigPTM-r17_uper"
+path = "src/bin/rasn_PDSCH-ConfigPTM-r17_uper.rs"
+
+[[bin]]
+name = "rasn_PDSCH-ConfigPTM-r17_xer"
+path = "src/bin/rasn_PDSCH-ConfigPTM-r17_xer.rs"
+
+[[bin]]
+name = "rasn_PendingDataIndication_aper"
+path = "src/bin/rasn_PendingDataIndication_aper.rs"
+
+[[bin]]
+name = "rasn_PendingDataIndication_ber"
+path = "src/bin/rasn_PendingDataIndication_ber.rs"
+
+[[bin]]
+name = "rasn_PendingDataIndication_jer"
+path = "src/bin/rasn_PendingDataIndication_jer.rs"
+
+[[bin]]
+name = "rasn_PendingDataIndication_oer"
+path = "src/bin/rasn_PendingDataIndication_oer.rs"
+
+[[bin]]
+name = "rasn_PendingDataIndication_uper"
+path = "src/bin/rasn_PendingDataIndication_uper.rs"
+
+[[bin]]
+name = "rasn_PendingDataIndication_xer"
+path = "src/bin/rasn_PendingDataIndication_xer.rs"
+
+[[bin]]
+name = "rasn_PLMN-Identity_aper"
+path = "src/bin/rasn_PLMN-Identity_aper.rs"
+
+[[bin]]
+name = "rasn_PLMN-Identity_ber"
+path = "src/bin/rasn_PLMN-Identity_ber.rs"
+
+[[bin]]
+name = "rasn_PLMN-Identity_jer"
+path = "src/bin/rasn_PLMN-Identity_jer.rs"
+
+[[bin]]
+name = "rasn_PLMN-Identity_oer"
+path = "src/bin/rasn_PLMN-Identity_oer.rs"
+
+[[bin]]
+name = "rasn_PLMN-Identity_uper"
+path = "src/bin/rasn_PLMN-Identity_uper.rs"
+
+[[bin]]
+name = "rasn_PLMN-Identity_xer"
+path = "src/bin/rasn_PLMN-Identity_xer.rs"
+
+[[bin]]
+name = "rasn_PortNumber_aper"
+path = "src/bin/rasn_PortNumber_aper.rs"
+
+[[bin]]
+name = "rasn_PortNumber_ber"
+path = "src/bin/rasn_PortNumber_ber.rs"
+
+[[bin]]
+name = "rasn_PortNumber_jer"
+path = "src/bin/rasn_PortNumber_jer.rs"
+
+[[bin]]
+name = "rasn_PortNumber_oer"
+path = "src/bin/rasn_PortNumber_oer.rs"
+
+[[bin]]
+name = "rasn_PortNumber_uper"
+path = "src/bin/rasn_PortNumber_uper.rs"
+
+[[bin]]
+name = "rasn_PortNumber_xer"
+path = "src/bin/rasn_PortNumber_xer.rs"
+
+[[bin]]
+name = "rasn_PositioningMethod_aper"
+path = "src/bin/rasn_PositioningMethod_aper.rs"
+
+[[bin]]
+name = "rasn_PositioningMethod_ber"
+path = "src/bin/rasn_PositioningMethod_ber.rs"
+
+[[bin]]
+name = "rasn_PositioningMethod_jer"
+path = "src/bin/rasn_PositioningMethod_jer.rs"
+
+[[bin]]
+name = "rasn_PositioningMethod_oer"
+path = "src/bin/rasn_PositioningMethod_oer.rs"
+
+[[bin]]
+name = "rasn_PositioningMethod_uper"
+path = "src/bin/rasn_PositioningMethod_uper.rs"
+
+[[bin]]
+name = "rasn_PositioningMethod_xer"
+path = "src/bin/rasn_PositioningMethod_xer.rs"
+
+[[bin]]
+name = "rasn_PositionOfOccupants_aper"
+path = "src/bin/rasn_PositionOfOccupants_aper.rs"
+
+[[bin]]
+name = "rasn_PositionOfOccupants_ber"
+path = "src/bin/rasn_PositionOfOccupants_ber.rs"
+
+[[bin]]
+name = "rasn_PositionOfOccupants_jer"
+path = "src/bin/rasn_PositionOfOccupants_jer.rs"
+
+[[bin]]
+name = "rasn_PositionOfOccupants_oer"
+path = "src/bin/rasn_PositionOfOccupants_oer.rs"
+
+[[bin]]
+name = "rasn_PositionOfOccupants_uper"
+path = "src/bin/rasn_PositionOfOccupants_uper.rs"
+
+[[bin]]
+name = "rasn_PositionOfOccupants_xer"
+path = "src/bin/rasn_PositionOfOccupants_xer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ChanCodes-List-LCR_aper"
+path = "src/bin/rasn_PRACH-ChanCodes-List-LCR_aper.rs"
+
+[[bin]]
+name = "rasn_PRACH-ChanCodes-List-LCR_ber"
+path = "src/bin/rasn_PRACH-ChanCodes-List-LCR_ber.rs"
+
+[[bin]]
+name = "rasn_PRACH-ChanCodes-List-LCR_jer"
+path = "src/bin/rasn_PRACH-ChanCodes-List-LCR_jer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ChanCodes-List-LCR_oer"
+path = "src/bin/rasn_PRACH-ChanCodes-List-LCR_oer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ChanCodes-List-LCR_uper"
+path = "src/bin/rasn_PRACH-ChanCodes-List-LCR_uper.rs"
+
+[[bin]]
+name = "rasn_PRACH-ChanCodes-List-LCR_xer"
+path = "src/bin/rasn_PRACH-ChanCodes-List-LCR_xer.rs"
+
+[[bin]]
+name = "rasn_PRACH-Config_aper"
+path = "src/bin/rasn_PRACH-Config_aper.rs"
+
+[[bin]]
+name = "rasn_PRACH-Config_ber"
+path = "src/bin/rasn_PRACH-Config_ber.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigInfo_aper"
+path = "src/bin/rasn_PRACH-ConfigInfo_aper.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigInfo_ber"
+path = "src/bin/rasn_PRACH-ConfigInfo_ber.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigInfo_jer"
+path = "src/bin/rasn_PRACH-ConfigInfo_jer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigInfo_oer"
+path = "src/bin/rasn_PRACH-ConfigInfo_oer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigInfo_uper"
+path = "src/bin/rasn_PRACH-ConfigInfo_uper.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigInfo_xer"
+path = "src/bin/rasn_PRACH-ConfigInfo_xer.rs"
+
+[[bin]]
+name = "rasn_PRACH-Config_jer"
+path = "src/bin/rasn_PRACH-Config_jer.rs"
+
+[[bin]]
+name = "rasn_PRACH-Config_oer"
+path = "src/bin/rasn_PRACH-Config_oer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigSIB_aper"
+path = "src/bin/rasn_PRACH-ConfigSIB_aper.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigSIB_ber"
+path = "src/bin/rasn_PRACH-ConfigSIB_ber.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigSIB_jer"
+path = "src/bin/rasn_PRACH-ConfigSIB_jer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigSIB_oer"
+path = "src/bin/rasn_PRACH-ConfigSIB_oer.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigSIB_uper"
+path = "src/bin/rasn_PRACH-ConfigSIB_uper.rs"
+
+[[bin]]
+name = "rasn_PRACH-ConfigSIB_xer"
+path = "src/bin/rasn_PRACH-ConfigSIB_xer.rs"
+
+[[bin]]
+name = "rasn_PRACH-Config_uper"
+path = "src/bin/rasn_PRACH-Config_uper.rs"
+
+[[bin]]
+name = "rasn_PRACH-Config_xer"
+path = "src/bin/rasn_PRACH-Config_xer.rs"
+
+[[bin]]
+name = "rasn_ProSeUEtoNetworkRelaying_aper"
+path = "src/bin/rasn_ProSeUEtoNetworkRelaying_aper.rs"
+
+[[bin]]
+name = "rasn_ProSeUEtoNetworkRelaying_ber"
+path = "src/bin/rasn_ProSeUEtoNetworkRelaying_ber.rs"
+
+[[bin]]
+name = "rasn_ProSeUEtoNetworkRelaying_jer"
+path = "src/bin/rasn_ProSeUEtoNetworkRelaying_jer.rs"
+
+[[bin]]
+name = "rasn_ProSeUEtoNetworkRelaying_oer"
+path = "src/bin/rasn_ProSeUEtoNetworkRelaying_oer.rs"
+
+[[bin]]
+name = "rasn_ProSeUEtoNetworkRelaying_uper"
+path = "src/bin/rasn_ProSeUEtoNetworkRelaying_uper.rs"
+
+[[bin]]
+name = "rasn_ProSeUEtoNetworkRelaying_xer"
+path = "src/bin/rasn_ProSeUEtoNetworkRelaying_xer.rs"
+
+[[bin]]
+name = "rasn_ProtectedZoneType_aper"
+path = "src/bin/rasn_ProtectedZoneType_aper.rs"
+
+[[bin]]
+name = "rasn_ProtectedZoneType_ber"
+path = "src/bin/rasn_ProtectedZoneType_ber.rs"
+
+[[bin]]
+name = "rasn_ProtectedZoneType_jer"
+path = "src/bin/rasn_ProtectedZoneType_jer.rs"
+
+[[bin]]
+name = "rasn_ProtectedZoneType_oer"
+path = "src/bin/rasn_ProtectedZoneType_oer.rs"
+
+[[bin]]
+name = "rasn_ProtectedZoneType_uper"
+path = "src/bin/rasn_ProtectedZoneType_uper.rs"
+
+[[bin]]
+name = "rasn_ProtectedZoneType_xer"
+path = "src/bin/rasn_ProtectedZoneType_xer.rs"
+
+[[bin]]
+name = "rasn_PUCCH-ConfigCommon_aper"
+path = "src/bin/rasn_PUCCH-ConfigCommon_aper.rs"
+
+[[bin]]
+name = "rasn_PUCCH-ConfigCommon_ber"
+path = "src/bin/rasn_PUCCH-ConfigCommon_ber.rs"
+
+[[bin]]
+name = "rasn_PUCCH-ConfigCommon_jer"
+path = "src/bin/rasn_PUCCH-ConfigCommon_jer.rs"
+
+[[bin]]
+name = "rasn_PUCCH-ConfigCommon_oer"
+path = "src/bin/rasn_PUCCH-ConfigCommon_oer.rs"
+
+[[bin]]
+name = "rasn_PUCCH-ConfigCommon_uper"
+path = "src/bin/rasn_PUCCH-ConfigCommon_uper.rs"
+
+[[bin]]
+name = "rasn_PUCCH-ConfigCommon_xer"
+path = "src/bin/rasn_PUCCH-ConfigCommon_xer.rs"
+
+[[bin]]
+name = "rasn_PUCCH-format4_aper"
+path = "src/bin/rasn_PUCCH-format4_aper.rs"
+
+[[bin]]
+name = "rasn_PUCCH-format4_ber"
+path = "src/bin/rasn_PUCCH-format4_ber.rs"
+
+[[bin]]
+name = "rasn_PUCCH-format4_jer"
+path = "src/bin/rasn_PUCCH-format4_jer.rs"
+
+[[bin]]
+name = "rasn_PUCCH-format4_oer"
+path = "src/bin/rasn_PUCCH-format4_oer.rs"
+
+[[bin]]
+name = "rasn_PUCCH-format4_uper"
+path = "src/bin/rasn_PUCCH-format4_uper.rs"
+
+[[bin]]
+name = "rasn_PUCCH-format4_xer"
+path = "src/bin/rasn_PUCCH-format4_xer.rs"
+
+[[bin]]
+name = "rasn_PulseOxDevStat_aper"
+path = "src/bin/rasn_PulseOxDevStat_aper.rs"
+
+[[bin]]
+name = "rasn_PulseOxDevStat_ber"
+path = "src/bin/rasn_PulseOxDevStat_ber.rs"
+
+[[bin]]
+name = "rasn_PulseOxDevStat_jer"
+path = "src/bin/rasn_PulseOxDevStat_jer.rs"
+
+[[bin]]
+name = "rasn_PulseOxDevStat_oer"
+path = "src/bin/rasn_PulseOxDevStat_oer.rs"
+
+[[bin]]
+name = "rasn_PulseOxDevStat_uper"
+path = "src/bin/rasn_PulseOxDevStat_uper.rs"
+
+[[bin]]
+name = "rasn_PulseOxDevStat_xer"
+path = "src/bin/rasn_PulseOxDevStat_xer.rs"
+
+[[bin]]
+name = "rasn_RAT-Type_aper"
+path = "src/bin/rasn_RAT-Type_aper.rs"
+
+[[bin]]
+name = "rasn_RAT-Type_ber"
+path = "src/bin/rasn_RAT-Type_ber.rs"
+
+[[bin]]
+name = "rasn_RAT-Type_jer"
+path = "src/bin/rasn_RAT-Type_jer.rs"
+
+[[bin]]
+name = "rasn_RAT-Type_oer"
+path = "src/bin/rasn_RAT-Type_oer.rs"
+
+[[bin]]
+name = "rasn_RAT-Type_uper"
+path = "src/bin/rasn_RAT-Type_uper.rs"
+
+[[bin]]
+name = "rasn_RAT-Type_xer"
+path = "src/bin/rasn_RAT-Type_xer.rs"
+
+[[bin]]
+name = "rasn_ReferenceRelation_aper"
+path = "src/bin/rasn_ReferenceRelation_aper.rs"
+
+[[bin]]
+name = "rasn_ReferenceRelation_ber"
+path = "src/bin/rasn_ReferenceRelation_ber.rs"
+
+[[bin]]
+name = "rasn_ReferenceRelation_jer"
+path = "src/bin/rasn_ReferenceRelation_jer.rs"
+
+[[bin]]
+name = "rasn_ReferenceRelation_oer"
+path = "src/bin/rasn_ReferenceRelation_oer.rs"
+
+[[bin]]
+name = "rasn_ReferenceRelation_uper"
+path = "src/bin/rasn_ReferenceRelation_uper.rs"
+
+[[bin]]
+name = "rasn_ReferenceRelation_xer"
+path = "src/bin/rasn_ReferenceRelation_xer.rs"
+
+[[bin]]
+name = "rasn_ReportCharacteristics_aper"
+path = "src/bin/rasn_ReportCharacteristics_aper.rs"
+
+[[bin]]
+name = "rasn_ReportCharacteristics_ber"
+path = "src/bin/rasn_ReportCharacteristics_ber.rs"
+
+[[bin]]
+name = "rasn_ReportCharacteristics_jer"
+path = "src/bin/rasn_ReportCharacteristics_jer.rs"
+
+[[bin]]
+name = "rasn_ReportCharacteristics_oer"
+path = "src/bin/rasn_ReportCharacteristics_oer.rs"
+
+[[bin]]
+name = "rasn_ReportCharacteristics_uper"
+path = "src/bin/rasn_ReportCharacteristics_uper.rs"
+
+[[bin]]
+name = "rasn_ReportCharacteristics_xer"
+path = "src/bin/rasn_ReportCharacteristics_xer.rs"
+
+[[bin]]
+name = "rasn_ReservedIndicator_aper"
+path = "src/bin/rasn_ReservedIndicator_aper.rs"
+
+[[bin]]
+name = "rasn_ReservedIndicator_ber"
+path = "src/bin/rasn_ReservedIndicator_ber.rs"
+
+[[bin]]
+name = "rasn_ReservedIndicator_jer"
+path = "src/bin/rasn_ReservedIndicator_jer.rs"
+
+[[bin]]
+name = "rasn_ReservedIndicator_oer"
+path = "src/bin/rasn_ReservedIndicator_oer.rs"
+
+[[bin]]
+name = "rasn_ReservedIndicator_uper"
+path = "src/bin/rasn_ReservedIndicator_uper.rs"
+
+[[bin]]
+name = "rasn_ReservedIndicator_xer"
+path = "src/bin/rasn_ReservedIndicator_xer.rs"
+
+[[bin]]
+name = "rasn_ResumeCause_aper"
+path = "src/bin/rasn_ResumeCause_aper.rs"
+
+[[bin]]
+name = "rasn_ResumeCause_ber"
+path = "src/bin/rasn_ResumeCause_ber.rs"
+
+[[bin]]
+name = "rasn_ResumeCause_jer"
+path = "src/bin/rasn_ResumeCause_jer.rs"
+
+[[bin]]
+name = "rasn_ResumeCause_oer"
+path = "src/bin/rasn_ResumeCause_oer.rs"
+
+[[bin]]
+name = "rasn_ResumeCause_uper"
+path = "src/bin/rasn_ResumeCause_uper.rs"
+
+[[bin]]
+name = "rasn_ResumeCause_xer"
+path = "src/bin/rasn_ResumeCause_xer.rs"
+
+[[bin]]
+name = "rasn_RLC-PDU-SizeConstraint_aper"
+path = "src/bin/rasn_RLC-PDU-SizeConstraint_aper.rs"
+
+[[bin]]
+name = "rasn_RLC-PDU-SizeConstraint_ber"
+path = "src/bin/rasn_RLC-PDU-SizeConstraint_ber.rs"
+
+[[bin]]
+name = "rasn_RLC-PDU-SizeConstraint_jer"
+path = "src/bin/rasn_RLC-PDU-SizeConstraint_jer.rs"
+
+[[bin]]
+name = "rasn_RLC-PDU-SizeConstraint_oer"
+path = "src/bin/rasn_RLC-PDU-SizeConstraint_oer.rs"
+
+[[bin]]
+name = "rasn_RLC-PDU-SizeConstraint_uper"
+path = "src/bin/rasn_RLC-PDU-SizeConstraint_uper.rs"
+
+[[bin]]
+name = "rasn_RLC-PDU-SizeConstraint_xer"
+path = "src/bin/rasn_RLC-PDU-SizeConstraint_xer.rs"
+
+[[bin]]
+name = "rasn_RRCResumeRequest-IEs_aper"
+path = "src/bin/rasn_RRCResumeRequest-IEs_aper.rs"
+
+[[bin]]
+name = "rasn_RRCResumeRequest-IEs_ber"
+path = "src/bin/rasn_RRCResumeRequest-IEs_ber.rs"
+
+[[bin]]
+name = "rasn_RRCResumeRequest-IEs_jer"
+path = "src/bin/rasn_RRCResumeRequest-IEs_jer.rs"
+
+[[bin]]
+name = "rasn_RRCResumeRequest-IEs_oer"
+path = "src/bin/rasn_RRCResumeRequest-IEs_oer.rs"
+
+[[bin]]
+name = "rasn_RRCResumeRequest-IEs_uper"
+path = "src/bin/rasn_RRCResumeRequest-IEs_uper.rs"
+
+[[bin]]
+name = "rasn_RRCResumeRequest-IEs_xer"
+path = "src/bin/rasn_RRCResumeRequest-IEs_xer.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXY_aper"
+path = "src/bin/rasn_SegmentAttributeXY_aper.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXY_ber"
+path = "src/bin/rasn_SegmentAttributeXY_ber.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXY_jer"
+path = "src/bin/rasn_SegmentAttributeXY_jer.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXYList_aper"
+path = "src/bin/rasn_SegmentAttributeXYList_aper.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXYList_ber"
+path = "src/bin/rasn_SegmentAttributeXYList_ber.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXYList_jer"
+path = "src/bin/rasn_SegmentAttributeXYList_jer.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXYList_oer"
+path = "src/bin/rasn_SegmentAttributeXYList_oer.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXYList_uper"
+path = "src/bin/rasn_SegmentAttributeXYList_uper.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXYList_xer"
+path = "src/bin/rasn_SegmentAttributeXYList_xer.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXY_oer"
+path = "src/bin/rasn_SegmentAttributeXY_oer.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXY_uper"
+path = "src/bin/rasn_SegmentAttributeXY_uper.rs"
+
+[[bin]]
+name = "rasn_SegmentAttributeXY_xer"
+path = "src/bin/rasn_SegmentAttributeXY_xer.rs"
+
+[[bin]]
+name = "rasn_SessionLocation_aper"
+path = "src/bin/rasn_SessionLocation_aper.rs"
+
+[[bin]]
+name = "rasn_SessionLocation_ber"
+path = "src/bin/rasn_SessionLocation_ber.rs"
+
+[[bin]]
+name = "rasn_SessionLocation_jer"
+path = "src/bin/rasn_SessionLocation_jer.rs"
+
+[[bin]]
+name = "rasn_SessionLocation_oer"
+path = "src/bin/rasn_SessionLocation_oer.rs"
+
+[[bin]]
+name = "rasn_SessionLocation_uper"
+path = "src/bin/rasn_SessionLocation_uper.rs"
+
+[[bin]]
+name = "rasn_SessionLocation_xer"
+path = "src/bin/rasn_SessionLocation_xer.rs"
+
+[[bin]]
+name = "rasn_ShortI-RNTI-Value_aper"
+path = "src/bin/rasn_ShortI-RNTI-Value_aper.rs"
+
+[[bin]]
+name = "rasn_ShortI-RNTI-Value_ber"
+path = "src/bin/rasn_ShortI-RNTI-Value_ber.rs"
+
+[[bin]]
+name = "rasn_ShortI-RNTI-Value_jer"
+path = "src/bin/rasn_ShortI-RNTI-Value_jer.rs"
+
+[[bin]]
+name = "rasn_ShortI-RNTI-Value_oer"
+path = "src/bin/rasn_ShortI-RNTI-Value_oer.rs"
+
+[[bin]]
+name = "rasn_ShortI-RNTI-Value_uper"
+path = "src/bin/rasn_ShortI-RNTI-Value_uper.rs"
+
+[[bin]]
+name = "rasn_ShortI-RNTI-Value_xer"
+path = "src/bin/rasn_ShortI-RNTI-Value_xer.rs"
+
+[[bin]]
+name = "rasn_ShortMAC-I_aper"
+path = "src/bin/rasn_ShortMAC-I_aper.rs"
+
+[[bin]]
+name = "rasn_ShortMAC-I_ber"
+path = "src/bin/rasn_ShortMAC-I_ber.rs"
+
+[[bin]]
+name = "rasn_ShortMAC-I_jer"
+path = "src/bin/rasn_ShortMAC-I_jer.rs"
+
+[[bin]]
+name = "rasn_ShortMAC-I_oer"
+path = "src/bin/rasn_ShortMAC-I_oer.rs"
+
+[[bin]]
+name = "rasn_ShortMAC-I_uper"
+path = "src/bin/rasn_ShortMAC-I_uper.rs"
+
+[[bin]]
+name = "rasn_ShortMAC-I_xer"
+path = "src/bin/rasn_ShortMAC-I_xer.rs"
+
+[[bin]]
+name = "rasn_SIB-Type_aper"
+path = "src/bin/rasn_SIB-Type_aper.rs"
+
+[[bin]]
+name = "rasn_SIB-Type_ber"
+path = "src/bin/rasn_SIB-Type_ber.rs"
+
+[[bin]]
+name = "rasn_SIB-Type_jer"
+path = "src/bin/rasn_SIB-Type_jer.rs"
+
+[[bin]]
+name = "rasn_SIB-Type_oer"
+path = "src/bin/rasn_SIB-Type_oer.rs"
+
+[[bin]]
+name = "rasn_SIB-Type_uper"
+path = "src/bin/rasn_SIB-Type_uper.rs"
+
+[[bin]]
+name = "rasn_SIB-Type_xer"
+path = "src/bin/rasn_SIB-Type_xer.rs"
+
+[[bin]]
+name = "rasn_SL-MinMaxMCS-Config-r16_aper"
+path = "src/bin/rasn_SL-MinMaxMCS-Config-r16_aper.rs"
+
+[[bin]]
+name = "rasn_SL-MinMaxMCS-Config-r16_ber"
+path = "src/bin/rasn_SL-MinMaxMCS-Config-r16_ber.rs"
+
+[[bin]]
+name = "rasn_SL-MinMaxMCS-Config-r16_jer"
+path = "src/bin/rasn_SL-MinMaxMCS-Config-r16_jer.rs"
+
+[[bin]]
+name = "rasn_SL-MinMaxMCS-Config-r16_oer"
+path = "src/bin/rasn_SL-MinMaxMCS-Config-r16_oer.rs"
+
+[[bin]]
+name = "rasn_SL-MinMaxMCS-Config-r16_uper"
+path = "src/bin/rasn_SL-MinMaxMCS-Config-r16_uper.rs"
+
+[[bin]]
+name = "rasn_SL-MinMaxMCS-Config-r16_xer"
+path = "src/bin/rasn_SL-MinMaxMCS-Config-r16_xer.rs"
+
+[[bin]]
+name = "rasn_SlotBased-r16_aper"
+path = "src/bin/rasn_SlotBased-r16_aper.rs"
+
+[[bin]]
+name = "rasn_SlotBased-r16_ber"
+path = "src/bin/rasn_SlotBased-r16_ber.rs"
+
+[[bin]]
+name = "rasn_SlotBased-r16_jer"
+path = "src/bin/rasn_SlotBased-r16_jer.rs"
+
+[[bin]]
+name = "rasn_SlotBased-r16_oer"
+path = "src/bin/rasn_SlotBased-r16_oer.rs"
+
+[[bin]]
+name = "rasn_SlotBased-r16_uper"
+path = "src/bin/rasn_SlotBased-r16_uper.rs"
+
+[[bin]]
+name = "rasn_SlotBased-r16_xer"
+path = "src/bin/rasn_SlotBased-r16_xer.rs"
+
+[[bin]]
+name = "rasn_SlotBased-v1630_aper"
+path = "src/bin/rasn_SlotBased-v1630_aper.rs"
+
+[[bin]]
+name = "rasn_SlotBased-v1630_ber"
+path = "src/bin/rasn_SlotBased-v1630_ber.rs"
+
+[[bin]]
+name = "rasn_SlotBased-v1630_jer"
+path = "src/bin/rasn_SlotBased-v1630_jer.rs"
+
+[[bin]]
+name = "rasn_SlotBased-v1630_oer"
+path = "src/bin/rasn_SlotBased-v1630_oer.rs"
+
+[[bin]]
+name = "rasn_SlotBased-v1630_uper"
+path = "src/bin/rasn_SlotBased-v1630_uper.rs"
+
+[[bin]]
+name = "rasn_SlotBased-v1630_xer"
+path = "src/bin/rasn_SlotBased-v1630_xer.rs"
+
+[[bin]]
+name = "rasn_SL-SelectionWindowConfig-r16_aper"
+path = "src/bin/rasn_SL-SelectionWindowConfig-r16_aper.rs"
+
+[[bin]]
+name = "rasn_SL-SelectionWindowConfig-r16_ber"
+path = "src/bin/rasn_SL-SelectionWindowConfig-r16_ber.rs"
+
+[[bin]]
+name = "rasn_SL-SelectionWindowConfig-r16_jer"
+path = "src/bin/rasn_SL-SelectionWindowConfig-r16_jer.rs"
+
+[[bin]]
+name = "rasn_SL-SelectionWindowConfig-r16_oer"
+path = "src/bin/rasn_SL-SelectionWindowConfig-r16_oer.rs"
+
+[[bin]]
+name = "rasn_SL-SelectionWindowConfig-r16_uper"
+path = "src/bin/rasn_SL-SelectionWindowConfig-r16_uper.rs"
+
+[[bin]]
+name = "rasn_SL-SelectionWindowConfig-r16_xer"
+path = "src/bin/rasn_SL-SelectionWindowConfig-r16_xer.rs"
+
+[[bin]]
+name = "rasn_SL-SSB-TimeAllocation-r16_aper"
+path = "src/bin/rasn_SL-SSB-TimeAllocation-r16_aper.rs"
+
+[[bin]]
+name = "rasn_SL-SSB-TimeAllocation-r16_ber"
+path = "src/bin/rasn_SL-SSB-TimeAllocation-r16_ber.rs"
+
+[[bin]]
+name = "rasn_SL-SSB-TimeAllocation-r16_jer"
+path = "src/bin/rasn_SL-SSB-TimeAllocation-r16_jer.rs"
+
+[[bin]]
+name = "rasn_SL-SSB-TimeAllocation-r16_oer"
+path = "src/bin/rasn_SL-SSB-TimeAllocation-r16_oer.rs"
+
+[[bin]]
+name = "rasn_SL-SSB-TimeAllocation-r16_uper"
+path = "src/bin/rasn_SL-SSB-TimeAllocation-r16_uper.rs"
+
+[[bin]]
+name = "rasn_SL-SSB-TimeAllocation-r16_xer"
+path = "src/bin/rasn_SL-SSB-TimeAllocation-r16_xer.rs"
+
+[[bin]]
+name = "rasn_SL-TxPercentageConfig-r16_aper"
+path = "src/bin/rasn_SL-TxPercentageConfig-r16_aper.rs"
+
+[[bin]]
+name = "rasn_SL-TxPercentageConfig-r16_ber"
+path = "src/bin/rasn_SL-TxPercentageConfig-r16_ber.rs"
+
+[[bin]]
+name = "rasn_SL-TxPercentageConfig-r16_jer"
+path = "src/bin/rasn_SL-TxPercentageConfig-r16_jer.rs"
+
+[[bin]]
+name = "rasn_SL-TxPercentageConfig-r16_oer"
+path = "src/bin/rasn_SL-TxPercentageConfig-r16_oer.rs"
+
+[[bin]]
+name = "rasn_SL-TxPercentageConfig-r16_uper"
+path = "src/bin/rasn_SL-TxPercentageConfig-r16_uper.rs"
+
+[[bin]]
+name = "rasn_SL-TxPercentageConfig-r16_xer"
+path = "src/bin/rasn_SL-TxPercentageConfig-r16_xer.rs"
+
+[[bin]]
+name = "rasn_SONtransferCause_aper"
+path = "src/bin/rasn_SONtransferCause_aper.rs"
+
+[[bin]]
+name = "rasn_SONtransferCause_ber"
+path = "src/bin/rasn_SONtransferCause_ber.rs"
+
+[[bin]]
+name = "rasn_SONtransferCause_jer"
+path = "src/bin/rasn_SONtransferCause_jer.rs"
+
+[[bin]]
+name = "rasn_SONtransferCause_oer"
+path = "src/bin/rasn_SONtransferCause_oer.rs"
+
+[[bin]]
+name = "rasn_SONtransferCause_uper"
+path = "src/bin/rasn_SONtransferCause_uper.rs"
+
+[[bin]]
+name = "rasn_SONtransferCause_xer"
+path = "src/bin/rasn_SONtransferCause_xer.rs"
+
+[[bin]]
+name = "rasn_SpecialTransportType_aper"
+path = "src/bin/rasn_SpecialTransportType_aper.rs"
+
+[[bin]]
+name = "rasn_SpecialTransportType_ber"
+path = "src/bin/rasn_SpecialTransportType_ber.rs"
+
+[[bin]]
+name = "rasn_SpecialTransportType_jer"
+path = "src/bin/rasn_SpecialTransportType_jer.rs"
+
+[[bin]]
+name = "rasn_SpecialTransportType_oer"
+path = "src/bin/rasn_SpecialTransportType_oer.rs"
+
+[[bin]]
+name = "rasn_SpecialTransportType_uper"
+path = "src/bin/rasn_SpecialTransportType_uper.rs"
+
+[[bin]]
+name = "rasn_SpecialTransportType_xer"
+path = "src/bin/rasn_SpecialTransportType_xer.rs"
+
+[[bin]]
+name = "rasn_SRS-AntennaPort_aper"
+path = "src/bin/rasn_SRS-AntennaPort_aper.rs"
+
+[[bin]]
+name = "rasn_SRS-AntennaPort_ber"
+path = "src/bin/rasn_SRS-AntennaPort_ber.rs"
+
+[[bin]]
+name = "rasn_SRS-AntennaPort_jer"
+path = "src/bin/rasn_SRS-AntennaPort_jer.rs"
+
+[[bin]]
+name = "rasn_SRS-AntennaPort_oer"
+path = "src/bin/rasn_SRS-AntennaPort_oer.rs"
+
+[[bin]]
+name = "rasn_SRS-AntennaPort_uper"
+path = "src/bin/rasn_SRS-AntennaPort_uper.rs"
+
+[[bin]]
+name = "rasn_SRS-AntennaPort_xer"
+path = "src/bin/rasn_SRS-AntennaPort_xer.rs"
+
+[[bin]]
+name = "rasn_SRS-ConfigAp-r10_aper"
+path = "src/bin/rasn_SRS-ConfigAp-r10_aper.rs"
+
+[[bin]]
+name = "rasn_SRS-ConfigAp-r10_ber"
+path = "src/bin/rasn_SRS-ConfigAp-r10_ber.rs"
+
+[[bin]]
+name = "rasn_SRS-ConfigAp-r10_jer"
+path = "src/bin/rasn_SRS-ConfigAp-r10_jer.rs"
+
+[[bin]]
+name = "rasn_SRS-ConfigAp-r10_oer"
+path = "src/bin/rasn_SRS-ConfigAp-r10_oer.rs"
+
+[[bin]]
+name = "rasn_SRS-ConfigAp-r10_uper"
+path = "src/bin/rasn_SRS-ConfigAp-r10_uper.rs"
+
+[[bin]]
+name = "rasn_SRS-ConfigAp-r10_xer"
+path = "src/bin/rasn_SRS-ConfigAp-r10_xer.rs"
+
+[[bin]]
+name = "rasn_SRS-Resources_aper"
+path = "src/bin/rasn_SRS-Resources_aper.rs"
+
+[[bin]]
+name = "rasn_SRS-Resources_ber"
+path = "src/bin/rasn_SRS-Resources_ber.rs"
+
+[[bin]]
+name = "rasn_SRS-Resources_jer"
+path = "src/bin/rasn_SRS-Resources_jer.rs"
+
+[[bin]]
+name = "rasn_SRS-Resources_oer"
+path = "src/bin/rasn_SRS-Resources_oer.rs"
+
+[[bin]]
+name = "rasn_SRS-Resources_uper"
+path = "src/bin/rasn_SRS-Resources_uper.rs"
+
+[[bin]]
+name = "rasn_SRS-Resources_xer"
+path = "src/bin/rasn_SRS-Resources_xer.rs"
+
+[[bin]]
+name = "rasn_SST_aper"
+path = "src/bin/rasn_SST_aper.rs"
+
+[[bin]]
+name = "rasn_SST_ber"
+path = "src/bin/rasn_SST_ber.rs"
+
+[[bin]]
+name = "rasn_SST_jer"
+path = "src/bin/rasn_SST_jer.rs"
+
+[[bin]]
+name = "rasn_SST_oer"
+path = "src/bin/rasn_SST_oer.rs"
+
+[[bin]]
+name = "rasn_SST_uper"
+path = "src/bin/rasn_SST_uper.rs"
+
+[[bin]]
+name = "rasn_SST_xer"
+path = "src/bin/rasn_SST_xer.rs"
+
+[[bin]]
+name = "rasn_SubcarrierSpacing_aper"
+path = "src/bin/rasn_SubcarrierSpacing_aper.rs"
+
+[[bin]]
+name = "rasn_SubcarrierSpacing_ber"
+path = "src/bin/rasn_SubcarrierSpacing_ber.rs"
+
+[[bin]]
+name = "rasn_SubcarrierSpacing_jer"
+path = "src/bin/rasn_SubcarrierSpacing_jer.rs"
+
+[[bin]]
+name = "rasn_SubcarrierSpacing_oer"
+path = "src/bin/rasn_SubcarrierSpacing_oer.rs"
+
+[[bin]]
+name = "rasn_SubcarrierSpacing_uper"
+path = "src/bin/rasn_SubcarrierSpacing_uper.rs"
+
+[[bin]]
+name = "rasn_SubcarrierSpacing_xer"
+path = "src/bin/rasn_SubcarrierSpacing_xer.rs"
+
+[[bin]]
+name = "rasn_SupportedBandUTRA-TDD384_aper"
+path = "src/bin/rasn_SupportedBandUTRA-TDD384_aper.rs"
+
+[[bin]]
+name = "rasn_SupportedBandUTRA-TDD384_ber"
+path = "src/bin/rasn_SupportedBandUTRA-TDD384_ber.rs"
+
+[[bin]]
+name = "rasn_SupportedBandUTRA-TDD384_jer"
+path = "src/bin/rasn_SupportedBandUTRA-TDD384_jer.rs"
+
+[[bin]]
+name = "rasn_SupportedBandUTRA-TDD384_oer"
+path = "src/bin/rasn_SupportedBandUTRA-TDD384_oer.rs"
+
+[[bin]]
+name = "rasn_SupportedBandUTRA-TDD384_uper"
+path = "src/bin/rasn_SupportedBandUTRA-TDD384_uper.rs"
+
+[[bin]]
+name = "rasn_SupportedBandUTRA-TDD384_xer"
+path = "src/bin/rasn_SupportedBandUTRA-TDD384_xer.rs"
+
+[[bin]]
+name = "rasn_SynchronisationStatus_aper"
+path = "src/bin/rasn_SynchronisationStatus_aper.rs"
+
+[[bin]]
+name = "rasn_SynchronisationStatus_ber"
+path = "src/bin/rasn_SynchronisationStatus_ber.rs"
+
+[[bin]]
+name = "rasn_SynchronisationStatus_jer"
+path = "src/bin/rasn_SynchronisationStatus_jer.rs"
+
+[[bin]]
+name = "rasn_SynchronisationStatus_oer"
+path = "src/bin/rasn_SynchronisationStatus_oer.rs"
+
+[[bin]]
+name = "rasn_SynchronisationStatus_uper"
+path = "src/bin/rasn_SynchronisationStatus_uper.rs"
+
+[[bin]]
+name = "rasn_SynchronisationStatus_xer"
+path = "src/bin/rasn_SynchronisationStatus_xer.rs"
+
+[[bin]]
+name = "rasn_Sync-UL-Codes-Bitmap_aper"
+path = "src/bin/rasn_Sync-UL-Codes-Bitmap_aper.rs"
+
+[[bin]]
+name = "rasn_Sync-UL-Codes-Bitmap_ber"
+path = "src/bin/rasn_Sync-UL-Codes-Bitmap_ber.rs"
+
+[[bin]]
+name = "rasn_Sync-UL-Codes-Bitmap_jer"
+path = "src/bin/rasn_Sync-UL-Codes-Bitmap_jer.rs"
+
+[[bin]]
+name = "rasn_Sync-UL-Codes-Bitmap_oer"
+path = "src/bin/rasn_Sync-UL-Codes-Bitmap_oer.rs"
+
+[[bin]]
+name = "rasn_Sync-UL-Codes-Bitmap_uper"
+path = "src/bin/rasn_Sync-UL-Codes-Bitmap_uper.rs"
+
+[[bin]]
+name = "rasn_Sync-UL-Codes-Bitmap_xer"
+path = "src/bin/rasn_Sync-UL-Codes-Bitmap_xer.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-InfoForE-RUCCH_aper"
+path = "src/bin/rasn_SYNC-UL-InfoForE-RUCCH_aper.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-InfoForE-RUCCH_ber"
+path = "src/bin/rasn_SYNC-UL-InfoForE-RUCCH_ber.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-InfoForE-RUCCH_jer"
+path = "src/bin/rasn_SYNC-UL-InfoForE-RUCCH_jer.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-InfoForE-RUCCH_oer"
+path = "src/bin/rasn_SYNC-UL-InfoForE-RUCCH_oer.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-InfoForE-RUCCH_uper"
+path = "src/bin/rasn_SYNC-UL-InfoForE-RUCCH_uper.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-InfoForE-RUCCH_xer"
+path = "src/bin/rasn_SYNC-UL-InfoForE-RUCCH_xer.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-Procedure-r4_aper"
+path = "src/bin/rasn_SYNC-UL-Procedure-r4_aper.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-Procedure-r4_ber"
+path = "src/bin/rasn_SYNC-UL-Procedure-r4_ber.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-Procedure-r4_jer"
+path = "src/bin/rasn_SYNC-UL-Procedure-r4_jer.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-Procedure-r4_oer"
+path = "src/bin/rasn_SYNC-UL-Procedure-r4_oer.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-Procedure-r4_uper"
+path = "src/bin/rasn_SYNC-UL-Procedure-r4_uper.rs"
+
+[[bin]]
+name = "rasn_SYNC-UL-Procedure-r4_xer"
+path = "src/bin/rasn_SYNC-UL-Procedure-r4_xer.rs"
+
+[[bin]]
+name = "rasn_TBCD-STRING_aper"
+path = "src/bin/rasn_TBCD-STRING_aper.rs"
+
+[[bin]]
+name = "rasn_TBCD-STRING_ber"
+path = "src/bin/rasn_TBCD-STRING_ber.rs"
+
+[[bin]]
+name = "rasn_TBCD-STRING_jer"
+path = "src/bin/rasn_TBCD-STRING_jer.rs"
+
+[[bin]]
+name = "rasn_TBCD-STRING_oer"
+path = "src/bin/rasn_TBCD-STRING_oer.rs"
+
+[[bin]]
+name = "rasn_TBCD-STRING_uper"
+path = "src/bin/rasn_TBCD-STRING_uper.rs"
+
+[[bin]]
+name = "rasn_TBCD-STRING_xer"
+path = "src/bin/rasn_TBCD-STRING_xer.rs"
+
+[[bin]]
+name = "rasn_T-CRMaxHyst_aper"
+path = "src/bin/rasn_T-CRMaxHyst_aper.rs"
+
+[[bin]]
+name = "rasn_T-CRMaxHyst_ber"
+path = "src/bin/rasn_T-CRMaxHyst_ber.rs"
+
+[[bin]]
+name = "rasn_T-CRMaxHyst_jer"
+path = "src/bin/rasn_T-CRMaxHyst_jer.rs"
+
+[[bin]]
+name = "rasn_T-CRMaxHyst_oer"
+path = "src/bin/rasn_T-CRMaxHyst_oer.rs"
+
+[[bin]]
+name = "rasn_T-CRMaxHyst_uper"
+path = "src/bin/rasn_T-CRMaxHyst_uper.rs"
+
+[[bin]]
+name = "rasn_T-CRMaxHyst_xer"
+path = "src/bin/rasn_T-CRMaxHyst_xer.rs"
+
+[[bin]]
+name = "rasn_TDD-PRACH-CCode-LCR-r4_aper"
+path = "src/bin/rasn_TDD-PRACH-CCode-LCR-r4_aper.rs"
+
+[[bin]]
+name = "rasn_TDD-PRACH-CCode-LCR-r4_ber"
+path = "src/bin/rasn_TDD-PRACH-CCode-LCR-r4_ber.rs"
+
+[[bin]]
+name = "rasn_TDD-PRACH-CCode-LCR-r4_jer"
+path = "src/bin/rasn_TDD-PRACH-CCode-LCR-r4_jer.rs"
+
+[[bin]]
+name = "rasn_TDD-PRACH-CCode-LCR-r4_oer"
+path = "src/bin/rasn_TDD-PRACH-CCode-LCR-r4_oer.rs"
+
+[[bin]]
+name = "rasn_TDD-PRACH-CCode-LCR-r4_uper"
+path = "src/bin/rasn_TDD-PRACH-CCode-LCR-r4_uper.rs"
+
+[[bin]]
+name = "rasn_TDD-PRACH-CCode-LCR-r4_xer"
+path = "src/bin/rasn_TDD-PRACH-CCode-LCR-r4_xer.rs"
+
+[[bin]]
+name = "rasn_TimeConfidence_aper"
+path = "src/bin/rasn_TimeConfidence_aper.rs"
+
+[[bin]]
+name = "rasn_TimeConfidence_ber"
+path = "src/bin/rasn_TimeConfidence_ber.rs"
+
+[[bin]]
+name = "rasn_TimeConfidence_jer"
+path = "src/bin/rasn_TimeConfidence_jer.rs"
+
+[[bin]]
+name = "rasn_TimeConfidence_oer"
+path = "src/bin/rasn_TimeConfidence_oer.rs"
+
+[[bin]]
+name = "rasn_TimeConfidence_uper"
+path = "src/bin/rasn_TimeConfidence_uper.rs"
+
+[[bin]]
+name = "rasn_TimeConfidence_xer"
+path = "src/bin/rasn_TimeConfidence_xer.rs"
+
+[[bin]]
+name = "rasn_TimeToWait_aper"
+path = "src/bin/rasn_TimeToWait_aper.rs"
+
+[[bin]]
+name = "rasn_TimeToWait_ber"
+path = "src/bin/rasn_TimeToWait_ber.rs"
+
+[[bin]]
+name = "rasn_TimeToWait_jer"
+path = "src/bin/rasn_TimeToWait_jer.rs"
+
+[[bin]]
+name = "rasn_TimeToWait_oer"
+path = "src/bin/rasn_TimeToWait_oer.rs"
+
+[[bin]]
+name = "rasn_TimeToWait_uper"
+path = "src/bin/rasn_TimeToWait_uper.rs"
+
+[[bin]]
+name = "rasn_TimeToWait_xer"
+path = "src/bin/rasn_TimeToWait_xer.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCode_aper"
+path = "src/bin/rasn_TrackingAreaCode_aper.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCode_ber"
+path = "src/bin/rasn_TrackingAreaCode_ber.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCode_jer"
+path = "src/bin/rasn_TrackingAreaCode_jer.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCodeList-r10_aper"
+path = "src/bin/rasn_TrackingAreaCodeList-r10_aper.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCodeList-r10_ber"
+path = "src/bin/rasn_TrackingAreaCodeList-r10_ber.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCodeList-r10_jer"
+path = "src/bin/rasn_TrackingAreaCodeList-r10_jer.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCodeList-r10_oer"
+path = "src/bin/rasn_TrackingAreaCodeList-r10_oer.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCodeList-r10_uper"
+path = "src/bin/rasn_TrackingAreaCodeList-r10_uper.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCodeList-r10_xer"
+path = "src/bin/rasn_TrackingAreaCodeList-r10_xer.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCode_oer"
+path = "src/bin/rasn_TrackingAreaCode_oer.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCode_uper"
+path = "src/bin/rasn_TrackingAreaCode_uper.rs"
+
+[[bin]]
+name = "rasn_TrackingAreaCode_xer"
+path = "src/bin/rasn_TrackingAreaCode_xer.rs"
+
+[[bin]]
+name = "rasn_TriggeringMessage_aper"
+path = "src/bin/rasn_TriggeringMessage_aper.rs"
+
+[[bin]]
+name = "rasn_TriggeringMessage_ber"
+path = "src/bin/rasn_TriggeringMessage_ber.rs"
+
+[[bin]]
+name = "rasn_TriggeringMessage_jer"
+path = "src/bin/rasn_TriggeringMessage_jer.rs"
+
+[[bin]]
+name = "rasn_TriggeringMessage_oer"
+path = "src/bin/rasn_TriggeringMessage_oer.rs"
+
+[[bin]]
+name = "rasn_TriggeringMessage_uper"
+path = "src/bin/rasn_TriggeringMessage_uper.rs"
+
+[[bin]]
+name = "rasn_TriggeringMessage_xer"
+path = "src/bin/rasn_TriggeringMessage_xer.rs"
+
+[[bin]]
+name = "rasn_UAC-BarringInfoSet_aper"
+path = "src/bin/rasn_UAC-BarringInfoSet_aper.rs"
+
+[[bin]]
+name = "rasn_UAC-BarringInfoSet_ber"
+path = "src/bin/rasn_UAC-BarringInfoSet_ber.rs"
+
+[[bin]]
+name = "rasn_UAC-BarringInfoSet_jer"
+path = "src/bin/rasn_UAC-BarringInfoSet_jer.rs"
+
+[[bin]]
+name = "rasn_UAC-BarringInfoSet_oer"
+path = "src/bin/rasn_UAC-BarringInfoSet_oer.rs"
+
+[[bin]]
+name = "rasn_UAC-BarringInfoSet_uper"
+path = "src/bin/rasn_UAC-BarringInfoSet_uper.rs"
+
+[[bin]]
+name = "rasn_UAC-BarringInfoSet_xer"
+path = "src/bin/rasn_UAC-BarringInfoSet_xer.rs"
+
+[[bin]]
+name = "rasn_UDRE_aper"
+path = "src/bin/rasn_UDRE_aper.rs"
+
+[[bin]]
+name = "rasn_UDRE_ber"
+path = "src/bin/rasn_UDRE_ber.rs"
+
+[[bin]]
+name = "rasn_UDREGrowthRate_aper"
+path = "src/bin/rasn_UDREGrowthRate_aper.rs"
+
+[[bin]]
+name = "rasn_UDREGrowthRate_ber"
+path = "src/bin/rasn_UDREGrowthRate_ber.rs"
+
+[[bin]]
+name = "rasn_UDREGrowthRate_jer"
+path = "src/bin/rasn_UDREGrowthRate_jer.rs"
+
+[[bin]]
+name = "rasn_UDREGrowthRate_oer"
+path = "src/bin/rasn_UDREGrowthRate_oer.rs"
+
+[[bin]]
+name = "rasn_UDREGrowthRate_uper"
+path = "src/bin/rasn_UDREGrowthRate_uper.rs"
+
+[[bin]]
+name = "rasn_UDREGrowthRate_xer"
+path = "src/bin/rasn_UDREGrowthRate_xer.rs"
+
+[[bin]]
+name = "rasn_UDRE_jer"
+path = "src/bin/rasn_UDRE_jer.rs"
+
+[[bin]]
+name = "rasn_UDRE_oer"
+path = "src/bin/rasn_UDRE_oer.rs"
+
+[[bin]]
+name = "rasn_UDRE_uper"
+path = "src/bin/rasn_UDRE_uper.rs"
+
+[[bin]]
+name = "rasn_UDREValidityTime_aper"
+path = "src/bin/rasn_UDREValidityTime_aper.rs"
+
+[[bin]]
+name = "rasn_UDREValidityTime_ber"
+path = "src/bin/rasn_UDREValidityTime_ber.rs"
+
+[[bin]]
+name = "rasn_UDREValidityTime_jer"
+path = "src/bin/rasn_UDREValidityTime_jer.rs"
+
+[[bin]]
+name = "rasn_UDREValidityTime_oer"
+path = "src/bin/rasn_UDREValidityTime_oer.rs"
+
+[[bin]]
+name = "rasn_UDREValidityTime_uper"
+path = "src/bin/rasn_UDREValidityTime_uper.rs"
+
+[[bin]]
+name = "rasn_UDREValidityTime_xer"
+path = "src/bin/rasn_UDREValidityTime_xer.rs"
+
+[[bin]]
+name = "rasn_UDRE_xer"
+path = "src/bin/rasn_UDRE_xer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-Accuracy_aper"
+path = "src/bin/rasn_UE-Positioning-Accuracy_aper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-Accuracy_ber"
+path = "src/bin/rasn_UE-Positioning-Accuracy_ber.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-Accuracy_jer"
+path = "src/bin/rasn_UE-Positioning-Accuracy_jer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-Accuracy_oer"
+path = "src/bin/rasn_UE-Positioning-Accuracy_oer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-Accuracy_uper"
+path = "src/bin/rasn_UE-Positioning-Accuracy_uper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-Accuracy_xer"
+path = "src/bin/rasn_UE-Positioning-Accuracy_xer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-GANSS-TimeModel_aper"
+path = "src/bin/rasn_UE-Positioning-GANSS-TimeModel_aper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-GANSS-TimeModel_ber"
+path = "src/bin/rasn_UE-Positioning-GANSS-TimeModel_ber.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-GANSS-TimeModel_jer"
+path = "src/bin/rasn_UE-Positioning-GANSS-TimeModel_jer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-GANSS-TimeModel_oer"
+path = "src/bin/rasn_UE-Positioning-GANSS-TimeModel_oer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-GANSS-TimeModel_uper"
+path = "src/bin/rasn_UE-Positioning-GANSS-TimeModel_uper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-GANSS-TimeModel_xer"
+path = "src/bin/rasn_UE-Positioning-GANSS-TimeModel_xer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-MethodType_aper"
+path = "src/bin/rasn_UE-Positioning-MethodType_aper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-MethodType_ber"
+path = "src/bin/rasn_UE-Positioning-MethodType_ber.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-MethodType_jer"
+path = "src/bin/rasn_UE-Positioning-MethodType_jer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-MethodType_oer"
+path = "src/bin/rasn_UE-Positioning-MethodType_oer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-MethodType_uper"
+path = "src/bin/rasn_UE-Positioning-MethodType_uper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-MethodType_xer"
+path = "src/bin/rasn_UE-Positioning-MethodType_xer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-ReportingQuantity-r8_aper"
+path = "src/bin/rasn_UE-Positioning-ReportingQuantity-r8_aper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-ReportingQuantity-r8_ber"
+path = "src/bin/rasn_UE-Positioning-ReportingQuantity-r8_ber.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-ReportingQuantity-r8_jer"
+path = "src/bin/rasn_UE-Positioning-ReportingQuantity-r8_jer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-ReportingQuantity-r8_oer"
+path = "src/bin/rasn_UE-Positioning-ReportingQuantity-r8_oer.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-ReportingQuantity-r8_uper"
+path = "src/bin/rasn_UE-Positioning-ReportingQuantity-r8_uper.rs"
+
+[[bin]]
+name = "rasn_UE-Positioning-ReportingQuantity-r8_xer"
+path = "src/bin/rasn_UE-Positioning-ReportingQuantity-r8_xer.rs"
+
+[[bin]]
+name = "rasn_UEPresence_aper"
+path = "src/bin/rasn_UEPresence_aper.rs"
+
+[[bin]]
+name = "rasn_UEPresence_ber"
+path = "src/bin/rasn_UEPresence_ber.rs"
+
+[[bin]]
+name = "rasn_UEPresence_jer"
+path = "src/bin/rasn_UEPresence_jer.rs"
+
+[[bin]]
+name = "rasn_UEPresence_oer"
+path = "src/bin/rasn_UEPresence_oer.rs"
+
+[[bin]]
+name = "rasn_UEPresence_uper"
+path = "src/bin/rasn_UEPresence_uper.rs"
+
+[[bin]]
+name = "rasn_UEPresence_xer"
+path = "src/bin/rasn_UEPresence_xer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r16_aper"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r16_aper.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r16_ber"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r16_ber.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r16_jer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r16_jer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r16_oer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r16_oer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r16_uper"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r16_uper.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r16_xer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r16_xer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r17_aper"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r17_aper.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r17_ber"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r17_ber.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r17_jer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r17_jer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r17_oer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r17_oer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r17_uper"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r17_uper.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-0-1-r17_xer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-0-1-r17_xer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-1-1-r16_aper"
+path = "src/bin/rasn_UL-AccessConfigListDCI-1-1-r16_aper.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-1-1-r16_ber"
+path = "src/bin/rasn_UL-AccessConfigListDCI-1-1-r16_ber.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-1-1-r16_jer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-1-1-r16_jer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-1-1-r16_oer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-1-1-r16_oer.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-1-1-r16_uper"
+path = "src/bin/rasn_UL-AccessConfigListDCI-1-1-r16_uper.rs"
+
+[[bin]]
+name = "rasn_UL-AccessConfigListDCI-1-1-r16_xer"
+path = "src/bin/rasn_UL-AccessConfigListDCI-1-1-r16_xer.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityFDD-v770ext_aper"
+path = "src/bin/rasn_UL-PhysChCapabilityFDD-v770ext_aper.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityFDD-v770ext_ber"
+path = "src/bin/rasn_UL-PhysChCapabilityFDD-v770ext_ber.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityFDD-v770ext_jer"
+path = "src/bin/rasn_UL-PhysChCapabilityFDD-v770ext_jer.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityFDD-v770ext_oer"
+path = "src/bin/rasn_UL-PhysChCapabilityFDD-v770ext_oer.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityFDD-v770ext_uper"
+path = "src/bin/rasn_UL-PhysChCapabilityFDD-v770ext_uper.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityFDD-v770ext_xer"
+path = "src/bin/rasn_UL-PhysChCapabilityFDD-v770ext_xer.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_aper"
+path = "src/bin/rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_aper.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_ber"
+path = "src/bin/rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_ber.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_jer"
+path = "src/bin/rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_jer.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_oer"
+path = "src/bin/rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_oer.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_uper"
+path = "src/bin/rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_uper.rs"
+
+[[bin]]
+name = "rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_xer"
+path = "src/bin/rasn_UL-PhysChCapabilityInfoTDD-128-va40ext_xer.rs"
+
+[[bin]]
+name = "rasn_UnbindRequest_aper"
+path = "src/bin/rasn_UnbindRequest_aper.rs"
+
+[[bin]]
+name = "rasn_UnbindRequest_ber"
+path = "src/bin/rasn_UnbindRequest_ber.rs"
+
+[[bin]]
+name = "rasn_UnbindRequest_jer"
+path = "src/bin/rasn_UnbindRequest_jer.rs"
+
+[[bin]]
+name = "rasn_UnbindRequest_oer"
+path = "src/bin/rasn_UnbindRequest_oer.rs"
+
+[[bin]]
+name = "rasn_UnbindRequest_uper"
+path = "src/bin/rasn_UnbindRequest_uper.rs"
+
+[[bin]]
+name = "rasn_UnbindRequest_xer"
+path = "src/bin/rasn_UnbindRequest_xer.rs"
+
+[[bin]]
+name = "rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_aper"
+path = "src/bin/rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_aper.rs"
+
+[[bin]]
+name = "rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_ber"
+path = "src/bin/rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_ber.rs"
+
+[[bin]]
+name = "rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_jer"
+path = "src/bin/rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_jer.rs"
+
+[[bin]]
+name = "rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_oer"
+path = "src/bin/rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_oer.rs"
+
+[[bin]]
+name = "rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_uper"
+path = "src/bin/rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_uper.rs"
+
+[[bin]]
+name = "rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_xer"
+path = "src/bin/rasn_UplinkPhysicalChannelControl-v6a0ext-IEs_xer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlCommonSCell-r10_aper"
+path = "src/bin/rasn_UplinkPowerControlCommonSCell-r10_aper.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlCommonSCell-r10_ber"
+path = "src/bin/rasn_UplinkPowerControlCommonSCell-r10_ber.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlCommonSCell-r10_jer"
+path = "src/bin/rasn_UplinkPowerControlCommonSCell-r10_jer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlCommonSCell-r10_oer"
+path = "src/bin/rasn_UplinkPowerControlCommonSCell-r10_oer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlCommonSCell-r10_uper"
+path = "src/bin/rasn_UplinkPowerControlCommonSCell-r10_uper.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlCommonSCell-r10_xer"
+path = "src/bin/rasn_UplinkPowerControlCommonSCell-r10_xer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicated_aper"
+path = "src/bin/rasn_UplinkPowerControlDedicated_aper.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicated_ber"
+path = "src/bin/rasn_UplinkPowerControlDedicated_ber.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicated_jer"
+path = "src/bin/rasn_UplinkPowerControlDedicated_jer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicated_oer"
+path = "src/bin/rasn_UplinkPowerControlDedicated_oer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicatedSCell-r10_aper"
+path = "src/bin/rasn_UplinkPowerControlDedicatedSCell-r10_aper.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicatedSCell-r10_ber"
+path = "src/bin/rasn_UplinkPowerControlDedicatedSCell-r10_ber.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicatedSCell-r10_jer"
+path = "src/bin/rasn_UplinkPowerControlDedicatedSCell-r10_jer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicatedSCell-r10_oer"
+path = "src/bin/rasn_UplinkPowerControlDedicatedSCell-r10_oer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicatedSCell-r10_uper"
+path = "src/bin/rasn_UplinkPowerControlDedicatedSCell-r10_uper.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicatedSCell-r10_xer"
+path = "src/bin/rasn_UplinkPowerControlDedicatedSCell-r10_xer.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicated_uper"
+path = "src/bin/rasn_UplinkPowerControlDedicated_uper.rs"
+
+[[bin]]
+name = "rasn_UplinkPowerControlDedicated_xer"
+path = "src/bin/rasn_UplinkPowerControlDedicated_xer.rs"
+
+[[bin]]
+name = "rasn_UTRA-FDD-Q-OffsetRange-r16_aper"
+path = "src/bin/rasn_UTRA-FDD-Q-OffsetRange-r16_aper.rs"
+
+[[bin]]
+name = "rasn_UTRA-FDD-Q-OffsetRange-r16_ber"
+path = "src/bin/rasn_UTRA-FDD-Q-OffsetRange-r16_ber.rs"
+
+[[bin]]
+name = "rasn_UTRA-FDD-Q-OffsetRange-r16_jer"
+path = "src/bin/rasn_UTRA-FDD-Q-OffsetRange-r16_jer.rs"
+
+[[bin]]
+name = "rasn_UTRA-FDD-Q-OffsetRange-r16_oer"
+path = "src/bin/rasn_UTRA-FDD-Q-OffsetRange-r16_oer.rs"
+
+[[bin]]
+name = "rasn_UTRA-FDD-Q-OffsetRange-r16_uper"
+path = "src/bin/rasn_UTRA-FDD-Q-OffsetRange-r16_uper.rs"
+
+[[bin]]
+name = "rasn_UTRA-FDD-Q-OffsetRange-r16_xer"
+path = "src/bin/rasn_UTRA-FDD-Q-OffsetRange-r16_xer.rs"
+
+[[bin]]
+name = "rasn_VatDetailType_aper"
+path = "src/bin/rasn_VatDetailType_aper.rs"
+
+[[bin]]
+name = "rasn_VatDetailType_ber"
+path = "src/bin/rasn_VatDetailType_ber.rs"
+
+[[bin]]
+name = "rasn_VatDetailType_jer"
+path = "src/bin/rasn_VatDetailType_jer.rs"
+
+[[bin]]
+name = "rasn_VatDetailType_oer"
+path = "src/bin/rasn_VatDetailType_oer.rs"
+
+[[bin]]
+name = "rasn_VatDetailType_uper"
+path = "src/bin/rasn_VatDetailType_uper.rs"
+
+[[bin]]
+name = "rasn_VatDetailType_xer"
+path = "src/bin/rasn_VatDetailType_xer.rs"
+
+[[bin]]
+name = "rasn_VoiceSupportMatchIndicator_aper"
+path = "src/bin/rasn_VoiceSupportMatchIndicator_aper.rs"
+
+[[bin]]
+name = "rasn_VoiceSupportMatchIndicator_ber"
+path = "src/bin/rasn_VoiceSupportMatchIndicator_ber.rs"
+
+[[bin]]
+name = "rasn_VoiceSupportMatchIndicator_jer"
+path = "src/bin/rasn_VoiceSupportMatchIndicator_jer.rs"
+
+[[bin]]
+name = "rasn_VoiceSupportMatchIndicator_oer"
+path = "src/bin/rasn_VoiceSupportMatchIndicator_oer.rs"
+
+[[bin]]
+name = "rasn_VoiceSupportMatchIndicator_uper"
+path = "src/bin/rasn_VoiceSupportMatchIndicator_uper.rs"
+
+[[bin]]
+name = "rasn_VoiceSupportMatchIndicator_xer"
+path = "src/bin/rasn_VoiceSupportMatchIndicator_xer.rs"
+
+[[bin]]
+name = "rasn_Warning-Type_aper"
+path = "src/bin/rasn_Warning-Type_aper.rs"
+
+[[bin]]
+name = "rasn_WarningType_aper"
+path = "src/bin/rasn_WarningType_aper.rs"
+
+[[bin]]
+name = "rasn_Warning-Type_ber"
+path = "src/bin/rasn_Warning-Type_ber.rs"
+
+[[bin]]
+name = "rasn_WarningType_ber"
+path = "src/bin/rasn_WarningType_ber.rs"
+
+[[bin]]
+name = "rasn_Warning-Type_jer"
+path = "src/bin/rasn_Warning-Type_jer.rs"
+
+[[bin]]
+name = "rasn_WarningType_jer"
+path = "src/bin/rasn_WarningType_jer.rs"
+
+[[bin]]
+name = "rasn_Warning-Type_oer"
+path = "src/bin/rasn_Warning-Type_oer.rs"
+
+[[bin]]
+name = "rasn_WarningType_oer"
+path = "src/bin/rasn_WarningType_oer.rs"
+
+[[bin]]
+name = "rasn_Warning-Type_uper"
+path = "src/bin/rasn_Warning-Type_uper.rs"
+
+[[bin]]
+name = "rasn_WarningType_uper"
+path = "src/bin/rasn_WarningType_uper.rs"
+
+[[bin]]
+name = "rasn_Warning-Type_xer"
+path = "src/bin/rasn_Warning-Type_xer.rs"
+
+[[bin]]
+name = "rasn_WarningType_xer"
+path = "src/bin/rasn_WarningType_xer.rs"
+
+[[bin]]
+name = "rasn_WindowSizeOSD-r6_aper"
+path = "src/bin/rasn_WindowSizeOSD-r6_aper.rs"
+
+[[bin]]
+name = "rasn_WindowSizeOSD-r6_ber"
+path = "src/bin/rasn_WindowSizeOSD-r6_ber.rs"
+
+[[bin]]
+name = "rasn_WindowSizeOSD-r6_jer"
+path = "src/bin/rasn_WindowSizeOSD-r6_jer.rs"
+
+[[bin]]
+name = "rasn_WindowSizeOSD-r6_oer"
+path = "src/bin/rasn_WindowSizeOSD-r6_oer.rs"
+
+[[bin]]
+name = "rasn_WindowSizeOSD-r6_uper"
+path = "src/bin/rasn_WindowSizeOSD-r6_uper.rs"
+
+[[bin]]
+name = "rasn_WindowSizeOSD-r6_xer"
+path = "src/bin/rasn_WindowSizeOSD-r6_xer.rs"
+
+[[bin]]
+name = "rasn_WLAN-Name-r16_aper"
+path = "src/bin/rasn_WLAN-Name-r16_aper.rs"
+
+[[bin]]
+name = "rasn_WLAN-Name-r16_ber"
+path = "src/bin/rasn_WLAN-Name-r16_ber.rs"
+
+[[bin]]
+name = "rasn_WLAN-Name-r16_jer"
+path = "src/bin/rasn_WLAN-Name-r16_jer.rs"
+
+[[bin]]
+name = "rasn_WLAN-Name-r16_oer"
+path = "src/bin/rasn_WLAN-Name-r16_oer.rs"
+
+[[bin]]
+name = "rasn_WLAN-Name-r16_uper"
+path = "src/bin/rasn_WLAN-Name-r16_uper.rs"
+
+[[bin]]
+name = "rasn_WLAN-Name-r16_xer"
+path = "src/bin/rasn_WLAN-Name-r16_xer.rs"
+
+[[bin]]
+name = "rasn_WMInumber_aper"
+path = "src/bin/rasn_WMInumber_aper.rs"
+
+[[bin]]
+name = "rasn_WMInumber_ber"
+path = "src/bin/rasn_WMInumber_ber.rs"
+
+[[bin]]
+name = "rasn_WMInumber_jer"
+path = "src/bin/rasn_WMInumber_jer.rs"
+
+[[bin]]
+name = "rasn_WMInumber_oer"
+path = "src/bin/rasn_WMInumber_oer.rs"
+
+[[bin]]
+name = "rasn_WMInumber_uper"
+path = "src/bin/rasn_WMInumber_uper.rs"
+
+[[bin]]
+name = "rasn_WMInumber_xer"
+path = "src/bin/rasn_WMInumber_xer.rs"

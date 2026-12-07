@@ -1,0 +1,441 @@
+syntax = "proto3";
+
+package group1_representative;
+
+// Generated representative protobuf specification
+// Compatible compilers: protobuf_c, protobuf_cpp, protobuf_go, protobuf_python
+// Features: wkt-any, wkt-fieldmask, wkt-struct, wkt-timestamp
+
+import "google/protobuf/any.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+enum Direction {
+  UNKNOWN_DIRECTION = 0;
+  INCOMING = 1;
+  OUTGOING = 2;
+}
+
+enum FooEnum {
+  ZERO = 0;
+  FOO = 1;
+  BAR = 2;
+}
+
+enum MoonPhase {
+  MOON_PHASE_UNSPECIFIED = 0;
+  NEW_MOON = 1;
+  WAXING_CRESCENT = 2;
+  FIRST_QUARTER = 3;
+  WAXING_GIBBOUS = 4;
+  FULL_MOON = 5;
+  WANING_GIBBOUS = 6;
+  LAST_QUARTER = 7;
+  WANING_CRESCENT = 8;
+}
+
+enum PolylineQuality {
+  POLYLINE_QUALITY_UNSPECIFIED = 0;
+  HIGH_QUALITY = 1;
+  OVERVIEW = 2;
+}
+
+enum ResourceCode {
+  BANDWIDTH = 0;
+  ENERGY = 1;
+}
+
+message AliasContext {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    FIXED = 1;
+    MOVABLE = 2;
+    OTHER = 4;
+  }
+  Kind kind = 1;
+  string name = 2;
+}
+
+message ApiKey {
+  string name = 1;
+  string display_name = 2;
+  string current_key = 3;
+  google.protobuf.Timestamp create_time = 4;
+  google.protobuf.Timestamp update_time = 5;
+  string location = 6;
+  string kms_key = 7;
+  google.protobuf.Timestamp expire_time = 8;
+}
+
+message Artifact {
+  string checksum = 1;
+  string id = 2;
+  repeated string names = 3;
+}
+
+message BatchDocumentsInputConfig {
+  oneof source {
+    GcsPrefix gcs_prefix = 1;
+    GcsDocuments gcs_documents = 2;
+  }
+}
+
+message BuildProvenance {
+  string id = 1;
+  string project_id = 2;
+  repeated Command commands = 3;
+  repeated Artifact built_artifacts = 4;
+  google.protobuf.Timestamp create_time = 5;
+  google.protobuf.Timestamp start_time = 6;
+  google.protobuf.Timestamp end_time = 7;
+  string creator = 8;
+  string logs_uri = 9;
+  Source source_provenance = 10;
+  string trigger_id = 11;
+  map<string, string> build_options = 12;
+  string builder_version = 13;
+}
+
+message Canvas {
+  string url = 1;
+  repeated google.protobuf.Value data = 4;
+  bool suppress_mic = 3;
+  bool enable_full_screen = 8;
+}
+
+message Class {
+  string id = 1;
+  string name = 2;
+  string symbol = 3;
+  string description = 4;
+  string uri = 5;
+  string uri_hash = 6;
+  google.protobuf.Any data = 7;
+}
+
+message CloudRepoSourceContext {
+  RepoId repo_id = 1;
+  oneof revision {
+    string revision_id = 2;
+    AliasContext alias_context = 3;
+  }
+}
+
+message Command {
+  string name = 1;
+  repeated string env = 2;
+  repeated string args = 3;
+  string dir = 4;
+  string id = 5;
+  repeated string wait_for = 6;
+}
+
+message CreateApiKeyRequest {
+  string parent = 1;
+  ApiKey key = 2;
+  SupportedTypes supported_types = 3;
+  RepeatedSupportedTypes repeated_supported_types = 4;
+  UnsupportedTypes unsupported_types = 5;
+  google.protobuf.ListValue repeated_intermediate = 6;
+}
+
+message Description {
+  message EdgeConfiguration {
+    google.protobuf.Value example = 1;
+    string note = 2;
+  }
+  EdgeConfiguration edge_config = 1;
+}
+
+message EvQuotaUpdateNotification {
+  string subject_type = 1;
+  string subject_id = 2;
+  string metric_name = 3;
+  uint64 metric_limit = 4;
+  google.protobuf.Timestamp limit_updated_at = 5;
+  uint64 metric_usage = 6;
+  google.protobuf.Timestamp usage_updated_at = 7;
+}
+
+message EventCreateRequest {
+  string event = 1;
+  string action = 2;
+  string orgID = 3;
+  string projectID = 4;
+  string applicationID = 5;
+  string userID = 6;
+  string env = 7;
+  string timestamp = 8;
+  string sender = 9;
+  google.protobuf.Value content = 10;
+}
+
+message FileHashes {
+  repeated Hash file_hash = 1;
+}
+
+message FreezeBalanceContract {
+  bytes owner_address = 1;
+  int64 frozen_balance = 2;
+  int64 frozen_duration = 3;
+  ResourceCode resource = 10;
+  bytes receiver_address = 15;
+}
+
+message GcsDocument {
+  string gcs_uri = 1;
+  string mime_type = 2;
+}
+
+message GcsDocuments {
+  repeated GcsDocument documents = 1;
+}
+
+message GcsPrefix {
+  string gcs_uri_prefix = 1;
+}
+
+message GerritSourceContext {
+  string host_uri = 1;
+  string gerrit_project = 2;
+  oneof revision {
+    string revision_id = 3;
+    AliasContext alias_context = 4;
+  }
+}
+
+message GitSourceContext {
+  string url = 1;
+  string revision_id = 2;
+}
+
+message Hash {
+  string type = 1;
+  bytes value = 2;
+}
+
+message ImageObjectDetectionPredictionResult {
+  repeated int64 ids = 1;
+  repeated string display_names = 2;
+  repeated float confidences = 3;
+  repeated google.protobuf.ListValue bboxes = 4;
+}
+
+message Item {
+  string id = 1;
+  string name = 2;
+  int32 version = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message KeyRange {
+  oneof start_key_type {
+    google.protobuf.ListValue start_closed = 1;
+    google.protobuf.ListValue start_open = 2;
+  }
+  oneof end_key_type {
+    google.protobuf.ListValue end_closed = 3;
+    google.protobuf.ListValue end_open = 4;
+  }
+}
+
+message LogShardConfig {
+  string uri = 1;
+  bytes public_key_der = 2;
+  google.protobuf.Timestamp not_after_start = 3;
+  google.protobuf.Timestamp not_after_limit = 4;
+}
+
+message Manifest {
+  map<string, Description> fields = 1;
+}
+
+message MessagePullsReply {
+  repeated google.protobuf.Any data = 1;
+  int32 pn = 2;
+  int32 ps = 3;
+  int64 count = 4;
+  bool has_next = 5;
+}
+
+message MessagePullsReq {
+  int64 start_seq_id = 1;
+  int64 end_seq_id = 2;
+  int32 pn = 3;
+  int32 ps = 4;
+}
+
+message Metadata {
+  map<string, google.protobuf.Value> public = 1;
+  map<string, google.protobuf.Value> secret = 2;
+}
+
+message MoreData {
+  string str_value = 1;
+}
+
+message NodeSubset {
+  string id = 1;
+  google.protobuf.Struct metadata = 3;
+}
+
+message ProjectRepoId {
+  string project_id = 1;
+  string repo_name = 2;
+}
+
+message RawDocument {
+  bytes content = 1;
+  string mime_type = 2;
+  string display_name = 3;
+}
+
+message RepeatedSupportedTypes {
+  repeated string string = 1;
+  repeated uint32 uint32 = 2;
+  repeated uint64 uint64 = 3;
+  repeated int32 int32 = 4;
+  repeated int64 int64 = 5;
+  repeated sint32 sint32 = 6;
+  repeated sint64 sint64 = 7;
+  repeated fixed32 fixed32 = 8;
+  repeated fixed64 fixed64 = 9;
+  repeated sfixed32 sfixed32 = 10;
+  repeated sfixed64 sfixed64 = 11;
+  repeated float float = 12;
+  repeated double double = 13;
+  map<string, string> map = 14;
+}
+
+message RepoId {
+  oneof id {
+    ProjectRepoId project_repo_id = 1;
+    string uid = 2;
+  }
+}
+
+message Samples {
+  repeated uint64 new_samples = 1;
+}
+
+message SingleFields {
+  bool b = 1;
+  string string = 2;
+  int32 int32 = 3;
+  uint32 uint32 = 4;
+  int64 int64 = 5;
+  uint64 uint64 = 6;
+  bytes bytes = 7;
+  double db = 8;
+  float f = 9;
+  FooEnum e = 10;
+}
+
+message Source {
+  string artifact_storage_source_uri = 1;
+  map<string, FileHashes> file_hashes = 2;
+  SourceContext context = 3;
+  repeated SourceContext additional_contexts = 4;
+}
+
+message SourceContext {
+  map<string, string> labels = 4;
+  oneof context {
+    CloudRepoSourceContext cloud_repo = 1;
+    GerritSourceContext gerrit = 2;
+    GitSourceContext git = 3;
+  }
+}
+
+message StartRefreshToken {
+  google.protobuf.Timestamp previous_phase_upper_bound = 1;
+  google.protobuf.Timestamp previous_deleted_ids_time = 2;
+}
+
+message Status {
+  int32 code = 1;
+  string message = 2;
+  repeated google.protobuf.Any details = 3;
+}
+
+message SupportedTypes {
+  string string = 1;
+  uint32 uint32 = 2;
+  uint64 uint64 = 3;
+  int32 int32 = 4;
+  int64 int64 = 5;
+  sint32 sint32 = 6;
+  sint64 sint64 = 7;
+  fixed32 fixed32 = 8;
+  fixed64 fixed64 = 9;
+  sfixed32 sfixed32 = 10;
+  sfixed64 sfixed64 = 11;
+  float float = 12;
+  double double = 13;
+}
+
+message TDqExternalAggrStats {
+  TDqStatsAggr ExternalRows = 1;
+  TDqStatsAggr ExternalBytes = 2;
+  TDqStatsAggr StorageRows = 3;
+  TDqStatsAggr StorageBytes = 4;
+  TDqStatsAggr CpuTimeUs = 5;
+  TDqStatsAggr WaitInputTimeUs = 6;
+  TDqStatsAggr WaitOutputTimeUs = 7;
+  TDqStatsAggr FirstMessageMs = 8;
+  TDqStatsAggr LastMessageMs = 9;
+  uint32 PartitionCount = 10;
+  uint32 FinishedPartitionCount = 11;
+}
+
+message TDqHistoryItem {
+  uint64 TimeMs = 1;
+  uint64 Value = 2;
+}
+
+message TDqStatsAggr {
+  uint64 Min = 1;
+  uint64 Max = 2;
+  uint64 Sum = 3;
+  uint64 Cnt = 4;
+  repeated TDqHistoryItem History = 5;
+}
+
+message TestAny {
+  google.protobuf.Any value = 1;
+}
+
+message TestMessage {
+  int32 int32_value = 1;
+  google.protobuf.Any any_value = 2;
+  repeated google.protobuf.Any repeated_any_value = 3;
+  string text = 4;
+}
+
+message UnsupportedTypes {
+  bool bool = 1;
+  ApiKey message = 2;
+}
+
+message ValidationRecord {
+  string hostname = 1;
+  string port = 2;
+  repeated bytes addressesResolved = 3;
+  bytes addressUsed = 4;
+  repeated string authorities = 5;
+  string url = 6;
+  repeated bytes addressesTried = 7;
+  repeated string resolverAddrs = 8;
+}
+
+message VoidResponse {
+}
+
+service ApiKeys {
+  rpc CreateApiKey(CreateApiKeyRequest) returns (ApiKey);
+  rpc CreateApiKeyInStream(stream CreateApiKeyRequest) returns (ApiKey);
+}
+
+service VegaDenebRPC {
+  rpc MessagePulls(MessagePullsReq) returns (MessagePullsReply);
+}

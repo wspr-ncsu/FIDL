@@ -1,0 +1,10 @@
+GeneralStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GeneralString TYPE TESTING
+-- Tests general string functionality
+-- ========================================
+
+TestGeneralString ::= GeneralString
+
+END

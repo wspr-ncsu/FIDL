@@ -1,0 +1,17 @@
+// Feature test: Enum type
+// Tests protobuf enum definitions and fields.
+syntax = "proto3";
+
+package feature_enum;
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  COLOR_RED = 1;
+  COLOR_GREEN = 2;
+  COLOR_BLUE = 3;
+}
+
+message EnumMessage {
+  Color primary_color = 1;
+  Color secondary_color = 2;
+}

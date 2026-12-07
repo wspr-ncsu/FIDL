@@ -1,0 +1,23 @@
+ExtensionAdditionGroupTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- EXTENSION ADDITION GROUPS
+-- Tests unversioned version bracket groups [[ ... ]] in an extensible
+-- SEQUENCE (X.680 25.1). 733 occurrences across the real-world corpus.
+-- The numbered form is covered by combo-extension-addition-group-versioned.asn1
+-- ========================================
+
+TestExtensionAdditionGroup ::= SEQUENCE {
+    a   INTEGER,
+    ...,
+    [[
+    b   BOOLEAN,
+    c   UTF8String OPTIONAL
+    ]],
+    [[
+    d   INTEGER OPTIONAL
+    ]],
+    ...
+}
+
+END

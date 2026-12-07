@@ -1,0 +1,10 @@
+VisibleStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VisibleString WITH SIZE CONSTRAINT COMBINATION
+-- Tests VisibleString with size constraint combination
+-- ========================================
+
+TestVisibleStringWithSize ::= VisibleString (SIZE(1..100))
+
+END

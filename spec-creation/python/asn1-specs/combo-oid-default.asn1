@@ -1,0 +1,13 @@
+OidDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DEFAULT VALUE OF OBJECT IDENTIFIER
+-- Tests a DEFAULT using object identifier value notation
+-- ========================================
+
+TestOidDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    oidField        OBJECT IDENTIFIER DEFAULT { 1 2 3 }
+}
+
+END

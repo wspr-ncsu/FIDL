@@ -1,0 +1,21 @@
+// Feature test: Nested message types
+// Tests embedded/nested protobuf message definitions.
+syntax = "proto3";
+
+package feature_nested;
+
+message Inner {
+  int32 value = 1;
+  string label = 2;
+}
+
+message Outer {
+  Inner inner = 1;
+  string name = 2;
+
+  message DeepNested {
+    int32 deep_value = 1;
+  }
+
+  DeepNested deep = 3;
+}

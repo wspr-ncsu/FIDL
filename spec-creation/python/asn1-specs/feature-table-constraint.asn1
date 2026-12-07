@@ -1,0 +1,28 @@
+TableConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TABLE CONSTRAINT
+-- Tests a table constraint ({ObjectSet}) applied to class field types
+-- (X.682 clause 10). Appears 81 times across the real-world corpus,
+-- but the class/object set is only *defined* in
+-- feature-information-object-sets.asn1, never applied
+-- ========================================
+
+MESSAGE ::= CLASS {
+    &id      INTEGER UNIQUE,
+    &Value
+} WITH SYNTAX {
+    ID &id VALUE &Value
+}
+
+intMessage  MESSAGE ::= { ID 1 VALUE INTEGER }
+boolMessage MESSAGE ::= { ID 2 VALUE BOOLEAN }
+
+MessageSet MESSAGE ::= { intMessage | boolMessage }
+
+TestTableConstraint ::= SEQUENCE {
+    id       MESSAGE.&id    ({MessageSet}),
+    value    MESSAGE.&Value ({MessageSet})
+}
+
+END

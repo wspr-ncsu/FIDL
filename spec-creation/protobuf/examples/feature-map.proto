@@ -1,0 +1,11 @@
+// Feature test: Map fields
+// Tests protobuf map<key, value> field types.
+syntax = "proto3";
+
+package feature_map;
+
+message MapMessage {
+  map<string, int32> string_to_int = 1;
+  map<int32, string> int_to_string = 2;
+  map<string, bool> flags = 3;
+}

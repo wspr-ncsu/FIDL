@@ -1,0 +1,24 @@
+RecursiveTypeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- RECURSIVE AND MUTUALLY RECURSIVE TYPES
+-- Tests self-referential type definitions, which force compiler backends
+-- to emit indirection rather than an inline struct
+-- ========================================
+
+TestRecursive ::= SEQUENCE {
+    value     INTEGER,
+    children  SEQUENCE OF TestRecursive OPTIONAL
+}
+
+TestMutualA ::= SEQUENCE {
+    value  INTEGER,
+    b      TestMutualB OPTIONAL
+}
+
+TestMutualB ::= SEQUENCE {
+    flag   BOOLEAN,
+    a      TestMutualA OPTIONAL
+}
+
+END

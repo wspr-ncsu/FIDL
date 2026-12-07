@@ -1,0 +1,16 @@
+IntegerMultiNamedComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH MULTIPLE NAMED VALUES COMBINATION
+-- Tests INTEGER with extensive named value definitions
+-- ========================================
+
+TestIntegerMultiNamed ::= INTEGER { 
+    min(0), 
+    low(10), 
+    medium(50), 
+    high(90), 
+    max(100) 
+} (0..100)
+
+END

@@ -1,0 +1,32 @@
+// Feature test: Reserved field numbers and names
+// Tests the "reserved" keyword, which prevents a field number or name from
+// being reused (guards against accidental reuse of deprecated fields).
+syntax = "proto3";
+
+package feature_reserved;
+
+message ReservedMessage {
+  // Reserve field numbers: individual, range, and comma-separated
+  reserved 2, 15, 9 to 11, 20 to 30;
+  // Reserve field names that were previously used
+  reserved "old_field", "deprecated_name", "legacy_id";
+
+  // Active fields using non-reserved numbers
+  string name         = 1;
+  int32  active_value = 3;
+  bool   flag         = 8;
+  bytes  data         = 16;
+}
+
+enum ReservedEnum {
+  RESERVED_ENUM_UNKNOWN = 0;
+  RESERVED_ENUM_ACTIVE  = 1;
+  reserved 2 to 5;
+  reserved "RESERVED_ENUM_DEPRECATED";
+  RESERVED_ENUM_ARCHIVED = 6;
+}
+
+message ReservedEnumMessage {
+  ReservedEnum status = 1;
+  string       label  = 2;
+}

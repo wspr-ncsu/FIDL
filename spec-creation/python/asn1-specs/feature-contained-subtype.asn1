@@ -1,0 +1,16 @@
+ContainedSubtypeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CONTAINED SUBTYPE: INCLUDES
+-- Tests the contained subtype constraint (X.680 clause 51.3),
+-- which imports the value set of a previously constrained type
+-- ========================================
+
+BaseInteger ::= INTEGER (0..100)
+BaseString  ::= IA5String (SIZE(1..10))
+
+TestContainedSubtype         ::= INTEGER (INCLUDES BaseInteger)
+TestContainedSubtypeString   ::= IA5String (INCLUDES BaseString)
+TestContainedSubtypeImplicit ::= INTEGER (BaseInteger)
+
+END

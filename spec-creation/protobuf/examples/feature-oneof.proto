@@ -1,0 +1,14 @@
+// Feature test: Oneof fields
+// Tests protobuf oneof (union) field grouping.
+syntax = "proto3";
+
+package feature_oneof;
+
+message OneofMessage {
+  string name = 1;
+  oneof contact {
+    string email = 2;
+    string phone = 3;
+    int32 user_id = 4;
+  }
+}

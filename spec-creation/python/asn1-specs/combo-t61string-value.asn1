@@ -1,0 +1,10 @@
+T61StringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- T61 STRING WITH VALUE CONSTRAINT COMBINATION
+-- Tests T61String with character set restrictions
+-- ========================================
+
+TestT61StringValue ::= T61String (FROM("A".."Z" | "a".."z" | "0".."9" | " "))
+
+END

@@ -1,0 +1,29 @@
+ComponentsOfTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- COMPONENTS OF
+-- Tests COMPONENTS OF textual substitution of another type's components
+-- (X.680 clause 25.3). 5 real-world corpus files use it
+-- ========================================
+
+BaseSequence ::= SEQUENCE {
+    a  INTEGER,
+    b  BOOLEAN
+}
+
+BaseSet ::= SET {
+    x  INTEGER,
+    y  BOOLEAN
+}
+
+TestComponentsOf ::= SEQUENCE {
+    COMPONENTS OF BaseSequence,
+    c  UTF8String
+}
+
+TestComponentsOfSet ::= SET {
+    COMPONENTS OF BaseSet,
+    z  UTF8String
+}
+
+END

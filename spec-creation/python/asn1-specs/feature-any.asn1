@@ -1,0 +1,8 @@
+AnyTestModule DEFINITIONS ::= BEGIN
+
+AnyTestModule ::= SEQUENCE {
+    id     INTEGER,
+    data   ANY
+}
+
+END

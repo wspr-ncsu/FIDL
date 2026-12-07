@@ -1,0 +1,1514 @@
+syntax = "proto2";
+
+package group2_representative;
+
+// Generated representative protobuf specification
+// Compatible compilers: protobuf_cpp, protobuf_go, protobuf_prost, protobuf_python
+// Features: nested, nested-enum, optional, proto2-extensions, proto2-group, wkt-empty, wkt-wrappers
+
+import "google/protobuf/empty.proto";
+
+enum EContentHubDiscountFilterType {
+  k_EContentHubDiscountFilterType_None = 0;
+  k_EContentHubDiscountFilterType_DiscountsOnly = 1;
+  k_EContentHubDiscountFilterType_PrioritizeDiscounts = 2;
+}
+
+enum ForeignEnum {
+  FOREIGN_FOO = 4;
+  FOREIGN_BAR = 5;
+  FOREIGN_BAZ = 6;
+}
+
+enum RequestPriority {
+  THROTTLED = 0;
+  IDLE = 1;
+  LOWEST = 2;
+  LOW = 3;
+  MEDIUM = 4;
+  HIGHEST = 5;
+}
+
+enum Shapes {
+  UNKNOWN = 0;
+  TRIANGLE = 3;
+  SQUARE = 4;
+  CIRCLE = 999;
+}
+
+message AddRealDelay {
+  required bool actually_delay = 1;
+}
+
+message AllowSharedBufferSource {
+  enum ViewType {
+    NONE = 0;
+    INT8 = 1;
+    UINT32 = 2;
+    DATA = 3;
+  }
+  optional uint32 length = 1;
+  optional bool shared = 2;
+  optional ViewType view_type = 3;
+  optional uint32 view_offset = 4;
+  optional uint32 view_length = 5;
+  optional bool transfer = 6;
+}
+
+message Bar {
+  message Baz {
+    message Moo {
+      optional string boo = 1;
+    }
+  }
+}
+
+message CStorePageFilter {
+  message SalePageFilter {
+    optional uint32 sale_tagid = 1;
+  }
+  message ContentHubFilter {
+    message OptInInfo {
+      optional string name = 1;
+      optional uint32 optin_tagid = 2;
+      optional uint32 prune_tagid = 3;
+      optional bool optin_only = 4;
+    }
+    optional string hub_type = 1;
+    optional string hub_category = 2;
+    optional uint32 hub_tagid = 3;
+    optional EContentHubDiscountFilterType discount_filter = 4;
+    optional OptInInfo optin = 5;
+  }
+  message StoreFilter {
+    optional string filter_json = 1;
+    optional string cache_key = 2;
+  }
+  optional SalePageFilter sale_filter = 1;
+  optional ContentHubFilter content_hub_filter = 2;
+  repeated StoreFilter store_filters = 3;
+}
+
+message CancelSparseIO {
+  required uint64 entry_id = 1;
+}
+
+message ChromeOSAppListLaunchEventProto {
+  enum LaunchType {
+    LAUNCH_TYPE_UNSPECIFIED = 0;
+    APP_TILES = 1;
+    RESULTS_LIST = 2;
+  }
+  enum SearchProviderType {
+    PROVIDER_UNSPECIFIED = 0;
+    OMNIBOX = 1;
+    ZERO_STATE_FILE = 2;
+    DRIVE_QUICK_ACCESS = 3;
+  }
+  optional fixed64 recurrence_ranker_user_id = 1;
+  optional LaunchType launch_type = 2;
+  optional int32 hour = 3;
+  optional int32 search_query_length = 4;
+  optional fixed64 hashed_target = 5;
+  optional fixed64 hashed_query = 6;
+  optional fixed64 hashed_domain = 7;
+  optional fixed64 hashed_app = 8;
+  optional SearchProviderType search_provider_type = 9;
+}
+
+message CloseEntry {
+  required uint64 entry_id = 1;
+}
+
+message CreateEntry {
+  required uint64 key_id = 1;
+  required uint64 entry_id = 2;
+  required RequestPriority pri = 3;
+  required bool async = 4;
+  required bool is_sparse = 5;
+}
+
+message CreateIterator {
+  required uint64 it_id = 1;
+}
+
+message DOMRectInit {
+  optional double x = 1;
+  optional double y = 2;
+  optional double width = 3;
+  optional double height = 4;
+}
+
+message DestructBackend {
+  required bool actually_destruct1 = 1;
+  required bool actually_destruct2 = 2;
+}
+
+message DoomAllEntries {
+  required bool async = 1;
+}
+
+message DoomEntriesBetween {
+  required uint64 time_id1 = 1;
+  required uint64 time_id2 = 2;
+  required bool async = 3;
+}
+
+message DoomEntriesSince {
+  required uint64 time_id = 1;
+  required bool async = 2;
+}
+
+message DoomEntry {
+  required uint64 entry_id = 1;
+}
+
+message DoomKey {
+  required uint64 key_id = 1;
+  required RequestPriority pri = 2;
+  required bool async = 3;
+}
+
+message EncodeVideo {
+  message EncodeOptionsForAv1 {
+    optional uint32 quantizer = 1;
+  }
+  message EncodeOptionsForVp9 {
+    optional uint32 quantizer = 1;
+  }
+  message EncodeOptions {
+    optional bool key_frame = 1;
+    optional EncodeOptionsForAv1 av1 = 2;
+    optional EncodeOptionsForVp9 vp9 = 3;
+  }
+  optional EncodeOptions options = 2;
+  oneof Frames {
+    VideoFrameBitmapInit frame = 1;
+    VideoFrameBufferInitInvocation frame_from_buffer = 3;
+  }
+}
+
+message Event {
+  message Count {
+    optional uint32 day = 1;
+    optional uint32 count = 2;
+    optional uint32 snooze_count = 3;
+  }
+  optional string name = 1;
+  repeated Count events = 2;
+  optional int64 last_snooze_time_us = 3;
+  optional bool snooze_dismissed = 4;
+}
+
+message ExampleExtensibleMessage {
+  extensions 10 to 20;
+}
+
+message Extendable {
+  extensions 1 to max;
+}
+
+message FastForwardBy {
+  required uint32 capped_num_millis = 1;
+  required uint64 time_id = 2;
+}
+
+message FileOptions {
+  enum OptimizeMode {
+    SPEED = 1;
+    CODE_SIZE = 2;
+    LITE_RUNTIME = 3;
+  }
+  reserved 38;
+  extensions 1000 to max;
+  optional string java_package = 1;
+  optional string java_outer_classname = 8;
+  optional bool java_multiple_files = 10;
+  optional bool java_generate_equals_and_hash = 20 [deprecated = true];
+  optional bool java_string_check_utf8 = 27;
+  optional OptimizeMode optimize_for = 9;
+  optional string go_package = 11;
+  optional bool cc_generic_services = 16;
+  optional bool java_generic_services = 17;
+  optional bool py_generic_services = 18;
+  optional bool php_generic_services = 42;
+  optional bool deprecated = 23;
+  optional bool cc_enable_arenas = 31;
+  optional string objc_class_prefix = 36;
+  optional string csharp_namespace = 37;
+  optional string swift_prefix = 39;
+  optional string php_class_prefix = 40;
+  optional string php_namespace = 41;
+  optional string php_metadata_namespace = 44;
+  optional string ruby_package = 45;
+  repeated UninterpretedOption uninterpreted_option = 999;
+}
+
+message FlushQueueForTest {
+}
+
+message ForeignMessage {
+  optional int32 c = 1;
+}
+
+message ForeignMessageProto2 {
+  optional int32 c = 1;
+}
+
+message FuzzCommand {
+  reserved 87;
+  oneof fuzz_command_oneof {
+    CreateEntry create_entry = 1;
+    OpenEntry open_entry = 2;
+    OpenOrCreateEntry open_or_create_entry = 345;
+    CloseEntry close_entry = 3;
+    DoomEntry doom_entry = 4;
+    WriteData write_data = 5;
+    WriteSparseData write_sparse_data = 6;
+    DoomAllEntries doom_all_entries = 7;
+    FlushQueueForTest flush_queue_for_test = 8;
+    CreateIterator create_iterator = 10;
+    IteratorOpenNextEntry iterator_open_next_entry = 63;
+    FastForwardBy fast_forward_by = 11;
+    ReadData read_data = 12;
+    ReadSparseData read_sparse_data = 456;
+    DoomEntriesSince doom_entries_since = 13;
+    DoomEntriesBetween doom_entries_between = 14;
+    OnExternalCacheHit on_external_cache_hit = 16;
+    TrimForTest trim_for_test = 17;
+    TrimDeletedListForTest trim_deleted_list_for_test = 18;
+    GetAvailableRange get_available_range = 19;
+    CancelSparseIO cancel_sparse_io = 20;
+    DoomKey doom_key = 21;
+    DestructBackend destruct_backend = 22;
+    AddRealDelay add_real_delay = 23;
+    SetMaxSize recreate_with_size = 24;
+  }
+}
+
+message FuzzCommands {
+  enum CacheBackend {
+    SIMPLE = 0;
+    IN_MEMORY = 1;
+    BLOCK = 2;
+    SQL = 3;
+  }
+  enum CacheType {
+    APP_CACHE = 1;
+    REMOVED_MEDIA_CACHE = 2;
+    SHADER_CACHE = 3;
+    GENERATED_BYTE_CODE_CACHE = 5;
+    DISK_CACHE = 6;
+    GENERATED_NATIVE_CODE_CACHE = 7;
+  }
+  required CacheBackend cache_backend = 5;
+  required CacheType cache_type = 4;
+  optional bool set_mask = 2;
+  optional SetMaxSize set_max_size = 3;
+  repeated FuzzCommand fuzz_commands = 1;
+  required bool simple_cache_wait_for_index = 6;
+}
+
+message GetAvailableRange {
+  required uint64 entry_id = 1;
+  required uint32 offset = 2;
+  required uint32 len = 3;
+  required bool async = 4;
+}
+
+message InnerMessage {
+  required string host = 1;
+  optional int32 port = 2;
+  optional bool connected = 3;
+}
+
+message IteratorOpenNextEntry {
+  required uint64 it_id = 1;
+  required uint64 entry_id = 2;
+  required bool async = 3;
+}
+
+message Message {
+  extensions 4 to max;
+}
+
+message Message2 {
+  enum Enum {
+    FOO = 0;
+    BAR = 1;
+    BAZ = 2;
+    EXTRA_2 = 20;
+  }
+  optional int32 optional_int32 = 1;
+  optional int64 optional_int64 = 2;
+  optional uint32 optional_uint32 = 3;
+  optional uint64 optional_uint64 = 4;
+  optional sint32 optional_sint32 = 5;
+  optional sint64 optional_sint64 = 6;
+  optional fixed32 optional_fixed32 = 7;
+  optional fixed64 optional_fixed64 = 8;
+  optional sfixed32 optional_sfixed32 = 9;
+  optional sfixed64 optional_sfixed64 = 10;
+  optional float optional_float = 11;
+  optional double optional_double = 12;
+  optional bool optional_bool = 13;
+  optional string optional_string = 14;
+  optional bytes optional_bytes = 15;
+  optional group OptionalGroup = 16 {
+    // group fields omitted for brevity
+  }
+  optional Message2 optional_message = 18;
+  optional Enum optional_enum = 19;
+  repeated int32 repeated_int32 = 31;
+  repeated int64 repeated_int64 = 32;
+  repeated uint32 repeated_uint32 = 33;
+  repeated uint64 repeated_uint64 = 34;
+  repeated sint32 repeated_sint32 = 35;
+  repeated sint64 repeated_sint64 = 36;
+  repeated fixed32 repeated_fixed32 = 37;
+  repeated fixed64 repeated_fixed64 = 38;
+  repeated sfixed32 repeated_sfixed32 = 39;
+  repeated sfixed64 repeated_sfixed64 = 40;
+  repeated float repeated_float = 41;
+  repeated double repeated_double = 42;
+  repeated bool repeated_bool = 43;
+  repeated string repeated_string = 44;
+  repeated bytes repeated_bytes = 45;
+  repeated group RepeatedGroup = 46 {
+    // group fields omitted for brevity
+  }
+  repeated Message2 repeated_message = 48;
+  repeated Enum repeated_enum = 49;
+  map<int32, int32> map_int32_int32 = 70;
+  map<int64, int64> map_int64_int64 = 71;
+  map<uint32, uint32> map_uint32_uint32 = 72;
+  map<uint64, uint64> map_uint64_uint64 = 73;
+  map<sint32, sint32> map_sint32_sint32 = 74;
+  map<sint64, sint64> map_sint64_sint64 = 75;
+  map<fixed32, fixed32> map_fixed32_fixed32 = 76;
+  map<fixed64, fixed64> map_fixed64_fixed64 = 77;
+  map<sfixed32, sfixed32> map_sfixed32_sfixed32 = 78;
+  map<sfixed64, sfixed64> map_sfixed64_sfixed64 = 79;
+  map<int32, float> map_int32_float = 80;
+  map<int32, double> map_int32_double = 81;
+  map<bool, bool> map_bool_bool = 82;
+  map<string, string> map_string_string = 83;
+  map<string, bytes> map_string_bytes = 84;
+  map<string, Message2> map_string_message = 85;
+  map<int32, bytes> map_int32_bytes = 86;
+  map<int32, Enum> map_int32_enum = 87;
+  map<int32, Message2> map_int32_message = 88;
+  oneof o {
+    int32 oneof_int32 = 51;
+    int64 oneof_int64 = 52;
+    uint32 oneof_uint32 = 53;
+    uint64 oneof_uint64 = 54;
+    sint32 oneof_sint32 = 55;
+    sint64 oneof_sint64 = 56;
+    fixed32 oneof_fixed32 = 57;
+    fixed64 oneof_fixed64 = 58;
+    sfixed32 oneof_sfixed32 = 59;
+    sfixed64 oneof_sfixed64 = 60;
+    float oneof_float = 61;
+    double oneof_double = 62;
+    bool oneof_bool = 63;
+    string oneof_string = 64;
+    bytes oneof_bytes = 65;
+    group OneofGroup = 66 {
+      // group fields omitted for brevity
+    }
+    Message2 oneof_message = 68;
+    Enum oneof_enum = 69;
+  }
+}
+
+message MyMessage {
+  enum Color {
+    RED = 0;
+    GREEN = 1;
+    BLUE = 2;
+  }
+  extensions 100 to max;
+  required int32 count = 1;
+  optional string name = 2;
+  optional string quote = 3;
+  repeated string pet = 4;
+  optional InnerMessage inner = 5;
+  repeated OtherMessage others = 6;
+  optional RequiredInnerMessage we_must_go_deeper = 13;
+  repeated InnerMessage rep_inner = 12;
+  optional Color bikeshed = 7;
+  optional group SomeGroup = 8 {
+    // group fields omitted for brevity
+  }
+  repeated bytes rep_bytes = 10;
+  optional double bigfloat = 11;
+}
+
+message OnExternalCacheHit {
+  required uint64 key_id = 1;
+}
+
+message OpenEntry {
+  required uint64 key_id = 1;
+  required uint64 entry_id = 2;
+  required RequestPriority pri = 3;
+  required bool async = 4;
+}
+
+message OpenOrCreateEntry {
+  required uint64 key_id = 1;
+  required uint64 entry_id = 2;
+  required bool create_new = 3;
+  required RequestPriority pri = 4;
+  required bool async = 5;
+  required bool is_sparse = 6;
+}
+
+message OtherMessage {
+  extensions 100 to max;
+  optional int64 key = 1;
+  optional bytes value = 2;
+  optional float weight = 3;
+  optional InnerMessage inner = 4;
+}
+
+message PlaneLayout {
+  optional uint32 offset = 1;
+  optional uint32 stride = 2;
+}
+
+message RawMessageSet {
+  repeated group Item = 1 {
+    // group fields omitted for brevity
+  }
+}
+
+message ReadData {
+  required uint64 entry_id = 1;
+  required uint32 size = 2;
+  required uint32 index = 3;
+  required uint32 offset = 4;
+  required bool async = 5;
+}
+
+message ReadSparseData {
+  required uint64 entry_id = 1;
+  required uint32 size = 2;
+  required uint64 offset = 4;
+  required bool async = 5;
+  required bool cap_offset = 6;
+}
+
+message RegionSpecifier {
+  enum RegionSpecifierType {
+    REGION_NAME = 1;
+    ENCODED_REGION_NAME = 2;
+  }
+  required RegionSpecifierType type = 1;
+  required bytes value = 2;
+}
+
+message RequiredInnerMessage {
+  required InnerMessage leo_finally_won_an_oscar = 1;
+}
+
+message RunOnOsLogin {
+  enum Mode {
+    MODE_UNSPECIFIED = 0;
+    MODE_NOT_RUN = 1;
+    MODE_WINDOWED = 2;
+    MODE_MINIMIZED = 3;
+  }
+  optional Mode run_on_os_login_mode = 1;
+}
+
+message ServerExperimentData {
+  message NamespacedExperimentInfo {
+    optional string namespace = 1;
+    repeated int32 experiment_id = 2 [packed = true];
+  }
+  repeated NamespacedExperimentInfo namespaced_experiment_info = 1;
+}
+
+message ServiceWorkerNavigationPreloadState {
+  required bool enabled = 1;
+  optional string header = 2;
+}
+
+message ServiceWorkerOriginTrialFeature {
+  required string name = 1;
+  repeated string tokens = 2;
+}
+
+message ServiceWorkerOriginTrialInfo {
+  repeated ServiceWorkerOriginTrialFeature features = 1;
+}
+
+message SetMaxSize {
+  required uint32 size = 1;
+}
+
+message ShoppingPageTypes {
+  enum ShoppingPageType {
+    TYPE_UNSPECIFIED = 0;
+    SHOPPING_PAGE = 1;
+    MERCHANT_DOMAIN_PAGE = 2;
+    MULTI_PRODUCT_PAGE = 3;
+    SINGLE_PRODUCT_PAGE = 4;
+    PRODUCT_REVIEW_PAGE = 5;
+    PRODUCT_COMPARISON_PAGE = 6;
+    PRODUCT_TOP_N_PAGE = 7;
+    SOLD_OUT_PAGE = 8;
+    BUYING_GUIDE_PAGE = 9;
+  }
+  repeated ShoppingPageType shopping_page_types = 1;
+}
+
+message SomeMessage {
+  message NestedMessage {
+    optional int32 a = 1;
+  }
+  optional int32 opt_int32 = 1;
+}
+
+message TActivity {
+  enum EType {
+    OTHER = 0;
+    ACTOR_SYSTEM = 1;
+    ACTORLIB_COMMON = 2;
+    ACTORLIB_STATS = 3;
+    LOG_ACTOR = 4;
+    ACTORLIB_LONG_TIMER = 5;
+    TX_REQ_PROXY = 6;
+    VDISK_COMPACTION = 7;
+    TX_PROXY_ACTOR = 8;
+    TX_ALLOCATOR_ACTOR = 9;
+    TX_COORDINATOR_ACTOR = 10;
+    TX_MEDIATOR_ACTOR = 11;
+    INTERCONNECT_PROXY_TCP = 12;
+    INTERCONNECT_SESSION_TCP = 13;
+    BS_PROXY_PUT_ACTOR = 14;
+    TX_DATASHARD_ACTOR = 15;
+    TABLET_PIPE_CLIENT = 16;
+    TABLET_PIPE_SERVER = 17;
+    MSGBUS_PROXY_ACTOR = 18;
+    VDISK_SKELETON = 19;
+    PROXY_SCHEME_CACHE = 20;
+    PDISK_ACTOR = 21;
+    BS_PROXY_GET_ACTOR = 22;
+    BS_PROXY_ACTOR = 23;
+    BS_HULLCOMP_SELECTOR = 24;
+    TABLET_REQ_WRITE_LOG = 25;
+    BS_HULL_HUGE_BLOB_WRITER = 26;
+    BS_HULL_HUGE_BLOB_CHUNKALLOC = 27;
+    BS_HULL_HUGE_BLOB_CHUNKDESTROY = 28;
+    BS_HULL_HUGE_BLOB_ENTRYPOINTSAVER = 29;
+    BS_HULL_HUGE_KEEPER = 30;
+    BS_HULL_SYNC_FULL = 31;
+    BS_DB_LOCAL_RECOVERY = 32;
+    BS_RECOVERY_LOG_CUTTER = 33;
+    BS_RECOVERY_LOG_WRITER = 34;
+    BS_MON_ERROR = 35;
+    BS_MON_HIST_UPDATER = 36;
+    BS_MON_MAIN_PAGE = 37;
+    BS_MON_SF_LOGOBLOBS = 38;
+    BS_MON_SF_BARRIERS = 39;
+    BS_MON_SF_LBSTAT = 40;
+    BS_MON_SF_MAIN_PAGE = 41;
+    BS_ASYNC_LSN_COMMITTER = 42;
+    BS_ASYNC_FRESH_COMMITTER = 43;
+    BS_ASYNC_LEVEL_COMMITTER = 44;
+    BS_ASYNC_LEVEL_INDEX = 45;
+    BS_LEVEL_SEGMENT_LOADER = 46;
+    BS_ORD_LEVEL_SEGMENT_LOADER = 47;
+    BS_UNORD_LEVEL_SEGMENT_LOADER = 48;
+    BS_LEVEL_INDEX_LOADER = 49;
+    BS_VDISK = 50;
+    BS_SYNCLOG_COMMITTER = 51;
+    BS_SYNCLOG_KEEPER = 52;
+    BS_LEVEL_INDEX_BARRIER = 53;
+    BS_HULLQUERY_RANGE_INDEX_ONLY = 54;
+    BS_HULLQUERY_RANGE_DATA = 55;
+    BS_READ_BATCHER = 56;
+    BS_LEVEL_INDEX_STAT_QUERY = 57;
+    BS_HULL_REPL_JOB = 58;
+    BS_PDISK_ACTOR = 59;
+    BS_GROUP_BLOCK = 60;
+    BS_GROUP_COLLECT_GARBAGE = 61;
+    BS_GROUP_DISCOVER = 62;
+    BS_GROUP_RANGE = 63;
+    BS_GROUP_PROXY_MON = 64;
+    BS_REPL_SCHEDULER = 65;
+    BS_HANDOFF_SYNCLOG_PROXY = 66;
+    BS_VDISK_REPL_PROXY = 67;
+    BS_SYNC_FULL_HANDLER = 68;
+    BS_SKELETON_BACK = 69;
+    BS_SKELETON_FRONT = 70;
+    BS_STATUS_REQUEST_HANDLER = 71;
+    BS_SYNCER_JOB = 72;
+    BS_SYNCER_COMMITTER = 73;
+    BS_SYNCER_SCHEDULER = 74;
+    BS_SYNCLOG_LOCAL_STATUS = 75;
+    BS_SYNCLOG_HTTPINFO = 76;
+    BS_SYNCLOG_READER = 77;
+    BS_SYNCLOG_ACTOR = 78;
+    BS_HANDOFF_PROXY = 79;
+    BS_HANDOFF_MON_REQUEST = 80;
+    BS_HANDOFF_MON = 81;
+    BS_HULL_LOG_CUTTER_NOTIFY = 82;
+    SS_REPLICA_GUARDIAN = 83;
+    SS_TABLET_GUARDIAN = 84;
+    SS_MON = 85;
+    SS_PROXY_REQUEST = 86;
+    SS_PROXY = 87;
+    SS_PROXY_STUB = 88;
+    SS_REPLICA = 89;
+    TX_COORDINATOR_MEDIATORQ_ACTOR = 90;
+    TABLET_EXECUTOR_ACTOR = 91;
+    TX_PROXY_SCHEMEREQ = 92;
+    TX_PROXY_SCHEMECACHE = 93;
+    TABLET_FORWARDING_ACTOR = 94;
+    TABLET_MONITORING_PROXY = 95;
+    TABLET_RESOLVER_ACTOR = 96;
+    TABLET_REQ_REBUILD_GRAPH = 97;
+    TABLET_REQ_FIND_LATEST = 98;
+    TABLET_REQ_BLOCK_BS = 99;
+    TABLET_COUNTERS_AGGREGATOR = 100;
+    TABLET_ACTOR = 101;
+    TABLET_LOCGR_LOADER = 102;
+    TABLET_GC = 103;
+    TABLET_COMPACTION_BROKER = 104;
+    TABLET_GET_THROTTLING = 105;
+    TX_PROXY_NAVIGATE = 106;
+    TABLET_OPS_HOST_A = 107;
+    OPS_COMPACT_A = 108;
+    OPS_BACKUP_A = 109;
+    TABLET_INMEM_STATE_CLEANUP = 110;
+    MINIKQL_COMPILE_SERVICE = 111;
+    MINIKQL_COMPILE_ACTOR = 112;
+    CLIENT_SCHEME_CACHE_LOOKUP = 113;
+    CLIENT_SCHEME_CACHE_LOOKUP_BATCH = 114;
+    CLIENT_SCHEME_CACHE_LOOKUP_TREE = 115;
+    CLIENT_SCHEME_CACHE_ONLINE = 116;
+    KEYVALUE_ACTOR = 117;
+    MSGBUS_TRACER_ACTOR = 118;
+    NODE_WHITEBOARD_SERVICE = 119;
+    CMS_SERVICE = 120;
+    CMS_SERVICE_PROXY = 121;
+    NODE_BROKER_ACTOR = 122;
+    RTMR_CACHE_SERVICE = 123;
+    RTMR_CACHE_SERVICE_READ_QUEUE = 124;
+    RTMR_CACHE_SERVICE_TABLET_QUEUE = 125;
+    RTMR_CACHE_SERVICE_WRITER = 126;
+    RTMR_CACHE_SERVICE_WRITE_QUEUE = 127;
+    RTMR_COMPACTION_SERVICE = 128;
+    RTMR_MONITORING_SERVICE = 129;
+    RTMR_TABLET = 130;
+    RTMR_TABLET_BOOTSTRAPPER = 131;
+    RTMR_TABLET_EXECUTOR = 132;
+    RTMR_TABLET_EXECUTOR_CLEANUP = 133;
+    RTMR_TABLET_EXECUTOR_COMPACTION = 134;
+    RTMR_TABLET_EXECUTOR_FLUSH = 135;
+    RTMR_TABLET_EXECUTOR_INIT = 136;
+    RTMR_TABLET_EXECUTOR_READ = 137;
+    RTMR_TABLET_EXECUTOR_READBLOCKS = 138;
+    RTMR_TABLET_EXECUTOR_READSTATS = 139;
+    RTMR_TABLET_EXECUTOR_RECOVERY = 140;
+    RTMR_TABLET_EXECUTOR_FOLLOWERREAD = 141;
+    RTMR_TABLET_EXECUTOR_FOLLOWERUPDATE = 142;
+    RTMR_TABLET_EXECUTOR_SNAPSHOT = 143;
+    RTMR_TABLET_EXECUTOR_UPDATE = 144;
+    RTMR_TABLET_EXECUTOR_UPDATESTATS = 145;
+    RTMR_TABLET_EXECUTOR_WRITEBLOB = 146;
+    RTMR_TABLET_PROXY = 147;
+    RTMR_TABLET_SERVICE = 148;
+    BS_QUEUE_ACTOR = 149;
+    BS_ASYNC_REPLSST_COMMITTER = 150;
+    FLAT_SCHEMESHARD_ACTOR = 151;
+    BS_HULL_REPL_PLANNER = 152;
+    PROXY_GATEWAY = 153;
+    BS_PROXY_MULTIGET_ACTOR = 154;
+    PERSQUEUE_ACTOR = 155;
+    PERSQUEUE_PARTITION_ACTOR = 156;
+    PERSQUEUE_CACHE_ACTOR = 157;
+    PERSQUEUE_MON_ACTOR = 158;
+    PERSQUEUE_ANS_ACTOR = 159;
+    OBJ_DELETER = 160;
+    BS_LOAD_ACTOR = 161;
+    HIVE_ACTOR = 162;
+    HIVE_BALANCER_ACTOR = 163;
+    BS_DISK_SPACE_TRACKER = 164;
+    FLAT_EXECUTOR = 165;
+    BS_PROXY_MULTICOLLECT_ACTOR = 166;
+    PERSQUEUE_METACACHE = 167;
+    BS_PROXY_INDEXRESTOREGET_ACTOR = 168;
+    BS_HULLQUERY_EXTREME_INDEX_ONLY = 169;
+    BS_HULLQUERY_EXTREME_DATA = 170;
+    INTERCONNECT_COMMON = 171;
+    MSGBUS_COMMON = 172;
+    JOB_COMMON = 173;
+    LABELS_MAINTAINER_ACTOR = 174;
+    HEALTH_ACTOR = 175;
+    HEALTH_MON = 176;
+    BS_SYNC_OBTAIN_VDISK_GUID_PROXY = 177;
+    PERSQUEUE_CACHE_L2_ACTOR = 178;
+    BS_PROXY_STATUS_ACTOR = 179;
+    TABLET_REQ_DELETE_TABLET = 180;
+    BS_SYNCER_LOCALWRITER = 181;
+    TOKEN_BUILDER_ACTOR = 182;
+    TICKET_PARSER_ACTOR = 183;
+    KQP_PROXY_ACTOR = 184;
+    KQP_WORKER_ACTOR = 185;
+    ASYNC_DESTROYER = 186;
+    BLACKBOX_VALIDATOR_ACTOR = 187;
+    BS_SYNC_VDISK_GUID_RECOVERY = 188;
+    BS_SYNC_VDISK_GUID_FIRST_RUN = 189;
+    BS_SYNC_WRITE_VDISK_GUID_PROXY = 190;
+    BS_SYNCER_MAIN = 191;
+    BS_SYNCER_GUID_PROPAGATOR = 192;
+    BS_SYNCER_RECOVER_LOST_DATA = 193;
+    BS_REPL_BROKER = 194;
+    BS_LOAD_PDISK_WRITE = 195;
+    BS_LOAD_PDISK_READ = 196;
+    BS_SYNCER_COMMITTER_PROXY = 197;
+    BS_DELAYED_HUGE_BLOB_DELETER = 198;
+    BS_BULK_SST_LOADER = 199;
+    BS_INCR_HUGE_KEEPER = 200;
+    BS_INCR_HUGE_KEEPER_RECOVERY_SCAN = 201;
+    BS_INCR_HUGE_KEEPER_RECOVERY_READ_LOG = 202;
+    BS_HULL_OSIRIS = 203;
+    BS_SYNCER_HTTPREQ = 204;
+    BS_FAILURE_INJECTION = 205;
+    BS_GET_ACTOR = 206;
+    SELF_PING_ACTOR = 207;
+    STORE_TO_YT_ACTOR = 208;
+    GRPC_PROXY = 209;
+    NODE_IDENTIFIER = 210;
+    BS_SYNCER_ANUBIS = 211;
+    PERSQUEUE_READ_BALANCER_ACTOR = 212;
+    SAUSAGE_CACHE = 213;
+    FRONT_BSADM_PDISK = 214;
+    FRONT_BSADM_VSLOTS = 215;
+    FRONT_BSADM_GROUP = 216;
+    FRONT_BSADM_RECONF_REPLACE = 217;
+    FRONT_BSADM_RECONF_WIPE = 218;
+    FRONT_BSADM_CONFIG = 219;
+    FRONT_DS_SETCONF = 220;
+    FRONT_KV_REQUEST = 221;
+    FRONT_LOCAL_MQKL = 222;
+    FRONT_LOCAL_TXRQ = 223;
+    FRONT_GETCOUNTERS = 224;
+    FRONT_POISON_TABLET = 225;
+    FRONT_SCHEME_TXSTATUS = 226;
+    FRONT_ENUMERATE_TABLETS = 227;
+    FRONT_MKQL_REQUEST = 228;
+    FRONT_SCHEME_DESCRIBE = 229;
+    FRONT_SCHEME_REQUEST = 230;
+    FRONT_YQL_REQUEST = 231;
+    FRONT_PQ_WRITE = 232;
+    FRONT_PQ_COMMIT = 233;
+    FRONT_PQ_READ = 234;
+    FRONT_PQ_PARTITION = 235;
+    FRONT_GRPC_PROXY_STATUS = 236;
+    FRONT_CHOOSE_RROXY = 237;
+    WHOAMI = 238;
+    BLOCKSTORE_BOOTSTRAPPER = 239;
+    BLOCKSTORE_HIVE_PROXY = 240;
+    BLOCKSTORE_PARTITION = 241;
+    BLOCKSTORE_SCHEDULER = 242;
+    BLOCKSTORE_SERVICE = 243;
+    BLOCKSTORE_SERVICE_PROXY = 244;
+    BLOCKSTORE_SS_PROXY = 245;
+    BLOCKSTORE_VOLUME = 246;
+    SAUSAGE_BIO_A = 247;
+    KQP_EXECUTER_ACTOR = 248;
+    USER_REGISTRY_ACTOR = 249;
+    TVM_SETTINGS_UPDATER_ACTOR = 250;
+    PQ_BASE_REQUEST_PROCESSOR = 251;
+    PQ_META_REQUEST_PROCESSOR = 252;
+    FAKE_ENV_A = 253;
+    VIEWER_HANDLER = 254;
+    DATASHARD_STATS_BUILDER = 255;
+    KESUS_PROXY_ACTOR = 256;
+    KESUS_TABLET_ACTOR = 257;
+    RTMR_IC_BUS_SERVICE = 258;
+    BLOCKSTORE_PARTITION_WORKER = 259;
+    TX_DATASHARD_COMMON = 260;
+    RTMR_TABLET_EXECUTOR_READBLOBS = 261;
+    DS_PROXY_NODE_MON_ACTOR = 262;
+    KQP_COMPUTE_ACTOR = 263;
+    SQS_SERVICE_ACTOR = 264;
+    SQS_ACTOR = 265;
+    SQS_PROXY_ACTOR = 266;
+    CMS_TENANTS_MANAGER = 267;
+    CMS_CONFIGS_MANAGER = 268;
+    CMS_CONFIGS_PROVIDER = 269;
+    CMS_CONFIGS_SUBSCRIBER = 270;
+    CONFIGS_DISPATCHER_ACTOR = 271;
+    BOARD_REPLICA_ACTOR = 272;
+    BOARD_LOOKUP_ACTOR = 273;
+    BOARD_PUBLISH_ACTOR = 274;
+    BOARD_REPLICA_PUBLISH_ACTOR = 275;
+    USER_FETCHER_ACTOR = 276;
+    TABLET_RESPONSIVENESS_PINGER = 277;
+    BS_GROUP_OBSERVER = 278;
+    GRPC_UPDATER = 279;
+    TABLE_SCHEME_RESOLVER = 280;
+    BS_GROUP_REQUEST = 281;
+    TABLET_KILLER = 282;
+    TEST_ACTOR_RUNTIME = 283;
+    INTERCONNECT_HANDSHAKE = 284;
+    INTERCONNECT_POLLER = 285;
+    INTERCONNECT_SESSION_KILLER = 286;
+    IMMEDIATE_CONTROL_BOARD = 287;
+    DS_PROXY_OVERSEER_ACTOR = 288;
+    KQP_REQUEST_HANDLER = 289;
+    KESUS_RESOLVE_ACTOR = 290;
+    HIVE_MON_REQUEST = 291;
+    IAM_SERVICE_ACTOR = 292;
+    IAM_SERVICE_AUTHENTICATE = 293;
+    IAM_SERVICE_AUTHORIZE = 294;
+    DEFERRABLE_RPC = 295;
+    CMS_MON_PDISK = 296;
+    GRPC_REQ_AUTH = 297;
+    GRPC_ENDPOINT_PUBLISH = 298;
+    NODE_BROKER_LEASE_HOLDER = 299;
+    CMS_INFO_COLLECTOR = 300;
+    CMS_WALLE_REQ = 301;
+    KESUS_REQ = 302;
+    GRPC_REQ = 303;
+    BLOCKSTORE_METERING = 304;
+    SQS_CLEANUP_BACKGROUND_ACTOR = 305;
+    SQS_RETENTION_BACKGROUND_ACTOR = 306;
+    SQS_PURGE_ACTOR = 307;
+    SQS_EXECUTOR_ACTOR = 308;
+    KQP_TABLE_PROFILE_LOADER_ACTOR = 309;
+    FOLDER_SERVICE_ACTOR = 310;
+    FOLDER_SERVICE_LIST_FOLDER = 311;
+    ACTOR_SYSTEM_SCHEDULER_ACTOR = 312;
+    SQS_PROXY_SERVICE_ACTOR = 313;
+    SQS_QUEUE_LEADER_ACTOR = 314;
+    TABLET_LOOKUP_ACTOR = 315;
+    TRACE_LOOKUP_ACTOR = 316;
+    TRACE_REQUEST_ACTOR = 317;
+    SIGNAL_BODY_REQUEST_ACTOR = 318;
+    TABLET_INFO = 319;
+    GRPC_STREAM_REQ = 320;
+    TX_READ_TABLE_SCAN = 321;
+    BLOCKSTORE_SCHEMESHARD = 322;
+    GRPC_MON = 323;
+    LOG_SETTINGS_CONFIGURATOR = 324;
+    QUOTER_SERVICE_ACTOR = 325;
+    QUOTER_PROXY_ACTOR = 326;
+    ACCESS_SERVICE_ACTOR = 327;
+    ACCESS_SERVICE_AUTHENTICATE = 328;
+    ACCESS_SERVICE_AUTHORIZE = 329;
+    USER_ACCOUNT_SERVICE_ACTOR = 330;
+    USER_ACCOUNT_SERVICE_GET = 331;
+    RTMR_TABLET_EXECUTOR_SETMETADATAATTRS = 332;
+    BLOCKSTORE_VOLUME_PROXY = 333;
+    SQS_QUEUE_MIGRATION_ACTOR = 334;
+    SQS_PING_ACTOR = 335;
+    SCHEME_BOARD_REPLICA_ACTOR = 336;
+    ACTOR_FUTURE_CALLBACK = 337;
+    SCHEME_BOARD_SUBSCRIBER_ACTOR = 338;
+    SCHEME_BOARD_REPLICA_SUBSCRIBER_ACTOR = 339;
+    SCHEME_BOARD_POPULATOR_ACTOR = 340;
+    SCHEME_BOARD_REPLICA_POPULATOR_ACTOR = 341;
+    SHARED_CACHE_CONFIGURATOR = 342;
+    SQS_METERING_ACTOR = 343;
+    IMMEDITE_CONTROLS_CONFIGURATOR = 344;
+    SQS_USER_SETTINGS_READER_ACTOR = 345;
+    KQP_EXEC_PHYSICAL_REQUEST_HANDLER = 346;
+    TENANT_SLOT_BROKER_ACTOR = 347;
+    GROUP_BALANCER_ACTOR = 348;
+    BS_CONTROLLER_ACTOR = 349;
+    TENANT_POOL_ACTOR = 350;
+    LOCAL_ACTOR = 351;
+    NODE_WARDEN = 352;
+    TABLET_BOOTSTRAPPER = 353;
+    BSC_STAT_PROCESSOR = 354;
+    SQS_QUEUES_LIST_READER_ACTOR = 355;
+    TX_PROXY_EXPORT = 356;
+    KQP_SCAN_COMPUTE_ACTOR = 357;
+    KQP_TABLE_SCAN = 358;
+    CONFIGURED_BOOTSTRAPPER = 359;
+    TX_ALLOCATOR_CLIENT_ACTOR = 360;
+    BLOCKSTORE_AUTH = 361;
+    INTERCONNECT_MONACTOR = 362;
+    BS_MONSTREAM_ACTOR = 363;
+    NODE_WARDEN_STATAGGR_ACTOR = 364;
+    UPLOAD_ROWS_INTERNAL = 365;
+    PERSQUEUE_CLUSTER_TRACKER = 366;
+    NET_CLASSIFIER_ACTOR = 367;
+    KQP_COMPILE_SERVICE = 368;
+    KQP_COMPILE_ACTOR = 369;
+    PERSQUEUE_CLUSTER_DISCOVERY = 370;
+    TX_FILL_INDEX_SCAN = 371;
+    NET_CLASSIFIER_UPDATER = 372;
+    BS_LOAD_PDISK_LOG_WRITE = 373;
+    RTMR_CONFIGURATION_STORAGE = 374;
+    KQP_SYSTEM_VIEW_SCAN = 375;
+    INTERCONNECT_LOAD_ACTOR = 376;
+    INTERCONNECT_LOAD_RESPONDER = 377;
+    INTERCONNECT_DESTRUCT_ACTOR = 378;
+    BS_MIGRATION_ACTOR = 379;
+    SQS_GARBAGE_COLLECTOR_ACTOR = 380;
+    SYSTEM_VIEW_SERVICE = 381;
+    CMS_SENTINEL_ACTOR = 382;
+    CMS_SENTINEL_CONFIG_UPDATER_ACTOR = 383;
+    CMS_SENTINEL_STATE_UPDATER_ACTOR = 384;
+    CMS_SENTINEL_STATUS_CHANGER_ACTOR = 385;
+    TENANT_NODES_ENUMERATION = 386;
+    SCHEME_BOARD_SYNCHRONIZER_ACTOR = 387;
+    SCHEME_BOARD_REPLICA_SYNCHRONIZER_ACTOR = 388;
+    SYSTEM_VIEW_PART_STATS_COLLECTOR = 389;
+    BLOCKSTORE_DISK_AGENT = 390;
+    BLOCKSTORE_DISK_REGISTRY = 391;
+    EXPORT_SCAN_ACTOR = 392;
+    EXPORT_YT_UPLOADER_ACTOR = 393;
+    EXPORT_S3_UPLOADER_ACTOR = 394;
+    YF_SYNC_SERVICE_ACTOR = 395;
+    YF_SYNC_SERVICE_WORKER_ACTOR = 396;
+    YF_DESCRIPTIONS_SERVICE_ACTOR = 397;
+    YF_GW_SERIALIZER_ACTOR = 398;
+    YF_SERVICE_ACTOR = 399;
+    YF_WORKER_ACTOR_SERVICE_ACTOR = 400;
+    YF_RTMR_WORKER_ACTOR_SERVICE_ACTOR = 401;
+    YF_NAMESERVER_WRAPPER_ACTOR = 402;
+    YF_DIRECT_CLIENT_BALANCER_ACTOR = 403;
+    YF_AGENT_ACTOR = 404;
+    YF_ARCHIVE_CACHE_ACTOR = 405;
+    YF_ARTIFACT_CACHE_ACTOR = 406;
+    YF_SKY_GET_COMMAND_ACTOR = 407;
+    YF_UNPACKER_ACTOR = 408;
+    YF_CALL_BALANCER_ACTOR = 409;
+    YF_GATEWAY_ACTOR = 410;
+    YF_GATEWAY_SERVICE_ACTOR = 411;
+    YF_GRPC_SERVICE_COUNTER_UPDATER_ACTOR = 412;
+    YF_INFLIGHT_REQUEST_ACTOR = 413;
+    YF_MON_SERVICE_ACTOR = 414;
+    YF_SKY_FETCHER_ACTOR = 415;
+    YF_LIST_INSTANCES_JOB_CACHE_ACTOR = 416;
+    YF_IC_CLIENT_ACTOR = 417;
+    YF_DIRECT_CLIENT_SENDER_ACTOR = 418;
+    YF_QUEUED_FECTER_ACTOR = 419;
+    YF_GRPC_JOB_SERVICE_ACTOR = 420;
+    YF_HTTP_FETCHER_ACTOR = 421;
+    YF_JOB_SERVICE_LEADER_ACTOR = 422;
+    YF_JOB_SERVICE_PROXY_ACTOR = 423;
+    YF_JOB_SERVICE_SESSION_MONITOR_ACTOR = 424;
+    YF_JOB_SERVICE_WORKER_ACTOR = 425;
+    YF_LOCAL_FS_FETCHER_ACTOR = 426;
+    YF_RUNNER_WORKER_PRIVATE_ACTOR = 427;
+    YF_RUNNER_PRIVATE_ACTOR = 428;
+    YF_REQUEST_REGISTER_FUNCTION_ACTOR = 429;
+    SERVICE_ACCOUNT_SERVICE_ACTOR = 430;
+    BLOCKSTORE_DISK_REGISTRY_PROXY = 431;
+    BSC_SYSTEM_VIEWS_COLLECTOR = 432;
+    KQP_RESOURCE_MANAGER = 433;
+    YF_REQUEST_UNREGISTER_FUNCTION_ACTOR = 434;
+    YF_REQUEST_DESCRIBE_FUNCTION_ACTOR = 435;
+    YF_REQUEST_LIST_FUNCTIONS_ACTOR = 436;
+    YF_REQUEST_LIST_ENDPOINTS_ACTOR = 437;
+    YF_REQUEST_LIST_INSTANCES_ACTOR = 438;
+    YF_REQUEST_GENERATE_UPLOAD_URL_ACTOR = 439;
+    YF_REQUEST_CALL_FUNCTION_ACTOR = 440;
+    SCHEME_BOARD_DB_RESOLVER = 441;
+    YF_LOGGER_ACTOR = 442;
+    CONDITIONAL_ERASE_ROWS_SCAN_ACTOR = 443;
+    BLOCKSTORE_VOLUME_BALANCER = 444;
+    BLOCKSTORE_DISK_REGISTRY_WORKER = 445;
+    BLOCKSTORE_DISK_AGENT_WORKER = 446;
+    SYSTEM_VIEW_PROCESSOR = 447;
+    VDISK_LOCALSYNCDATA_EXTRACTOR = 448;
+    VDISK_FRESH_APPENDIX_COMPACTION = 449;
+    NAMESERVICE = 450;
+    PERSQUEUE_MIRRORER = 451;
+    LONG_TX_SERVICE = 452;
+    LONG_TX_SERVICE_COMMIT = 453;
+    PERSQUEUE_ACCOUNT_READ_QUOTER = 454;
+    LONG_TX_SERVICE_ACQUIRE_SNAPSHOT = 455;
+    BLOCKSTORE_PARTITION_NONREPL = 456;
+    BS_PROXY_PATCH_ACTOR = 457;
+    SCHEME_BOARD_WATCH_CACHE_ACTOR = 458;
+    SEQUENCESHARD_ACTOR = 459;
+    BUILD_INDEX_SCAN_ACTOR = 460;
+    FLAT_EXECUTOR_REASSIGN = 461;
+    DISTRIBUTED_ERASE_ROWS_ACTOR = 462;
+    YT_WRAPPER_ACTOR = 463;
+    YT_TABLE_WRITER_ACTOR = 464;
+    SCHEME_BOARD_SUBSCRIBER_PROXY_ACTOR = 465;
+    S3_WRAPPER_ACTOR = 466;
+    FILESTORE_SCHEMESHARD = 467;
+    FILESTORE_SERVICE = 468;
+    FILESTORE_SERVICE_WORKER = 469;
+    TX_OLAPSHARD_ACTOR = 470;
+    FILESTORE_TABLET = 471;
+    FILESTORE_TABLET_WORKER = 472;
+    FILESTORE_TABLET_PROXY = 473;
+    FILESTORE_SS_PROXY = 474;
+    IMPORT_S3_DOWNLOADER_ACTOR = 475;
+    MEMORY_TRACKER = 476;
+    TX_COLUMNSHARD_ACTOR = 477;
+    TX_COLUMNSHARD_WRITE_ACTOR = 496;
+    TX_COLUMNSHARD_READ_ACTOR = 497;
+    TX_COLUMNSHARD_INDEXING_ACTOR = 498;
+    TX_COLUMNSHARD_COMPACTION_ACTOR = 499;
+    TX_COLUMNSHARD_EVICTION_ACTOR = 505;
+    SCHEME_BOARD_MONITORING_ACTOR = 478;
+    SCHEME_BOARD_INFO_REQUESTER_ACTOR = 479;
+    METERING_WRITER_ACTOR = 480;
+    SEQUENCE_PROXY_SERVICE = 481;
+    KQP_TABLE_SCAN_PROXY = 482;
+    KQP_TABLE_RESOLVER = 483;
+    KQP_RESULT_CHANNEL_PROXY = 484;
+    KQP_SHARDS_RESOLVER = 485;
+    KQP_COMPILE_REQUEST = 486;
+    BS_DEFRAG = 487;
+    BS_DEFRAG_QUANTUM = 488;
+    KQP_LITERAL_EXECUTER_ACTOR = 489;
+    FILESTORE_SERVICE_PROXY = 490;
+    TX_DATASHARD_SOURCE_OFFSETS_SERVER = 491;
+    KQP_OLAP_SCAN = 492;
+    KQP_DATA_EXECUTER_ACTOR = 493;
+    KQP_NODE_SERVICE = 494;
+    TX_DATASHARD_SOURCE_OFFSETS_CLIENT = 500;
+    COORDINATOR_READ_STEP_SUBSCRIPTION_MANAGER = 501;
+    TX_MEDIATOR_TIMECAST_ACTOR = 502;
+    TX_MEDIATOR_EXECUTE_QUEUE_ACTOR = 503;
+    TX_MEDIATOR_TABLET_QUEUE_ACTOR = 504;
+    COORDINATOR_RESTORE_PROCESSING_PARAMS = 506;
+    YQL_PROXY_ACTOR = 510;
+    TEST_SHARD_ACTOR = 511;
+    FRONT_TEST_SHARD_REQUEST = 512;
+    STATE_SERVER_INTERFACE_ACTOR = 513;
+    IAM_TOKEN_SERVICE_ACTOR = 514;
+    YQL_EXECUTE_PLAN_ACTOR = 515;
+    YQL_DB_POOL_ACTOR = 516;
+    YQL_RUN_ACTOR = 517;
+    YQL_GET_HISTORY_REQUEST_ACTOR = 518;
+    YQL_GET_RESULT_DATA_ACTOR = 519;
+    BLOB_CACHE_ACTOR = 520;
+    MONITORING_SERVICE = 521;
+    MONITORING_REQUEST = 522;
+    ACTOR_SERVICE_CACHE = 523;
+    CHANGE_SENDER_ACTOR = 524;
+    CHANGE_SENDER_ASYNC_INDEX_ACTOR_MAIN = 525;
+    CHANGE_SENDER_ASYNC_INDEX_ACTOR_PARTITION = 526;
+    YQL_GET_CONNECTIONS_REQUEST_ACTOR = 527;
+    YQL_MODIFY_CONNECTIONS_REQUEST_ACTOR = 528;
+    YQL_MODIFY_HISTORY_REQUEST_ACTOR = 529;
+    YQL_WRITE_RESULT_DATA_ACTOR = 530;
+    BS_SCRUB_ACTOR = 531;
+    BS_BLOB_RECOVERY_ACTOR = 532;
+    BS_RESTORE_CORRUPTED_BLOB_ACTOR = 533;
+    YQ_CONTROL_PLANE_STORAGE_ACTOR = 534;
+    YQ_CONTROL_PLANE_PROXY_ACTOR = 535;
+    DB_WATCHER_ACTOR = 495;
+    YQL_PENDING_FETCHER_ACTOR = 536;
+    YQL_PINGER_ACTOR = 537;
+    YQL_PRIVATE_PROXY_ACTOR = 538;
+    YQL_PRIVATE_PING_TASK_ACTOR = 539;
+    EXT_COUNTERS_UPDATER_ACTOR = 540;
+    YQL_PRIVATE_GET_TASK_ACTOR = 541;
+    YQL_PRIVATE_WRITE_TASK_ACTOR = 542;
+    YQL_NODES_MANAGER_ACTOR = 543;
+    KESUS_ACCOUNTING_ACTOR = 544;
+    BLOCKSTORE_PARTITION_COMMON = 545;
+    INTERCONNECT_PROXY_WRAPPER = 546;
+    CLOUD_STORAGE_HIVE_PROXY = 547;
+    YQL_PRIVATE_NODES_HEALTH_CHECK_ACTOR = 548;
+    CHANGE_SENDER_CDC_ACTOR_MAIN = 549;
+    KQP_TEST_WORKLOAD = 550;
+    PQ_PARTITION_WRITER_ACTOR = 551;
+    CHANGE_SENDER_CDC_ACTOR_PARTITION = 552;
+    KQP_SESSION_ACTOR = 553;
+    CHANGE_EXCHANGE_SPLIT_ACTOR = 554;
+    BS_DEFRAG_REWRITER = 555;
+    BS_DEFRAG_SCHEDULER = 556;
+    BS_DEFRAG_PLANNER = 557;
+    REPLICATION_CONTROLLER_ACTOR = 558;
+    REPLICATION_CONTROLLER_TARGET_DISCOVERER = 559;
+    REPLICATION_CONTROLLER_STREAM_CREATOR = 561;
+    YQ_TEST_CONNECTION_ACTOR = 560;
+    REPLICATION_CONTROLLER_DST_CREATOR = 562;
+    BLOCKSTORE_STATS_SERVICE = 563;
+    YQ_AUDIT_ACTOR = 564;
+    YQ_AUDIT_EVENT_SENDER_ACTOR = 565;
+    BLOCKSTORE_USER_STATS = 566;
+    TX_COLUMNSHARD_S3_ACTOR = 567;
+    TX_COLUMNSHARD_EXPORT_ACTOR = 568;
+    YQ_HEALTH_ACTOR = 569;
+    BLOB_DEPOT_ACTOR = 570;
+    BLOB_DEPOT_AGENT_ACTOR = 571;
+    KQP_STREAM_LOOKUP_ACTOR = 572;
+    BS_STORAGE_STATS_ACTOR = 573;
+    DS_LOAD_ACTOR = 574;
+    PQ_META_CACHE = 575;
+    BS_GROUP_ASSIMILATE = 576;
+    ACTOR_COROUTINE = 577;
+    LB_CM_ABC_ACTOR = 578;
+    LB_CM_FOLDER_ACTOR = 579;
+    BLOB_DEPOT_ASSIMILATOR_ACTOR = 580;
+    BLOB_DEPOT_BLOCKS_PROCESSOR_ACTOR = 581;
+    TEST_SHARD_LOAD_ACTOR = 582;
+    TEST_SHARD_VALIDATION_ACTOR = 583;
+    TX_TIERING_TIER_CLEANER = 584;
+    TX_TIERING_PATH_CLEANER = 585;
+    METADATA_INITIALIZER = 586;
+    TIERING_OWNER_ENRICH = 587;
+    TIERING_SNAPSHOT_ENRICH = 588;
+    HTTP_MON_LEGACY_ACTOR_REQUEST = 589;
+    HTTP_MON_LEGACY_INDEX_REQUEST = 590;
+    HTTP_MON_LEGACY_ACTOR_SERVICE = 591;
+    HTTP_MON_LEGACY_INDEX_SERVICE = 592;
+    HTTP_MON_SERVICE_NODE_REQUEST = 593;
+    HTTP_MON_SERVICE_MON_REQUEST = 594;
+    HTTP_MON_SERVICE_NODE_PROXY = 595;
+    AUDIT_WRITER_ACTOR = 596;
+    SCHEMESHARD_TABLET_MIGRATOR = 597;
+    SS_FETCHING_ACTOR = 598;
+    METADATA_SCHEME_DESCRIPTION_ACTOR = 599;
+    SCHEMESHARD_BACKGROUND_COMPACTION = 600;
+    SCHEMESHARD_BORROWED_COMPACTION = 601;
+    CDC_STREAM_SCAN_ACTOR = 602;
+    SCHEMESHARD_CDC_STREAM_SCAN_FINALIZER = 603;
+    REPLICATION_CONTROLLER_STREAM_REMOVER = 604;
+    REPLICATION_CONTROLLER_DST_REMOVER = 605;
+    REPLICATION_CONTROLLER_TENANT_RESOLVER = 606;
+    DISCOVERY_ACTOR = 607;
+    DISCOVERY_CACHE_ACTOR = 608;
+    REPLICATION_SERVICE = 609;
+    KQP_SOURCE_READ_ACTOR = 610;
+    FEDERATION_DISCOVERY = 611;
+    GRPC_REQ_SHARD_WRITER = 612;
+    CMS_API_ADAPTER = 613;
+    KQP_SCAN_FETCH_ACTOR = 614;
+    COLUMNSHARD_CONVEYOR = 615;
+    PERSQUEUE_READ_QUOTER = 616;
+    KAFKA_PRODUCE_ACTOR = 617;
+    STAT_SERVICE = 618;
+    KQP_COMPILE_COMPUTATION_PATTERN_SERVICE = 619;
+    NODEWARDEN_DISTRIBUTED_CONFIG = 620;
+    PQ_FETCH_REQUEST = 621;
+    STATISTICS_AGGREGATOR = 622;
+    KAFKA_READ_SESSION_ACTOR = 623;
+    GRAPH_SERVICE = 624;
+    REPLICATION_WORKER = 625;
+    SCHEMESHARD_BACKGROUND_CLEANING = 626;
+    JAEGER_TRACING_CONFIGURATOR = 627;
+    REPLICATION_REMOTE_TOPIC_READER = 628;
+    REPLICATION_LOCAL_TABLE_WRITER = 629;
+    REPLICATION_TABLE_PARTITION_WRITER = 630;
+    PERSQUEUE_ACCOUNT_WRITE_QUOTER = 631;
+    PERSQUEUE_WRITE_QUOTER = 632;
+    REPLICATION_CONTROLLER_TABLE_WORKER_REGISTAR = 633;
+    REPLICATION_S3_WRITER = 634;
+    BACKUP_CONTROLLER_TABLET = 635;
+    REPLICATION_CONTROLLER_SECRET_RESOLVER = 636;
+    REPLICATION_CONTROLLER_DST_ALTERER = 637;
+    VDISK_LOCALSYNCDATA_CUTTER = 638;
+    BACKUP_LOCAL_PARTITION_READER = 639;
+    STAT_SERVICE_HTTP_REQUEST = 640;
+    BACKUP_PQ_OFFLOAD_ACTOR = 641;
+    REPLICATION_CONTROLLER_TARGET_DESCRIBER = 642;
+    SAMPLE_K_SCAN_ACTOR = 643;
+    MEMORY_CONTROLLER = 644;
+    BUILD_COLUMNS_SCAN_ACTOR = 645;
+    SAMPLE_K_UPLOAD_ACTOR = 646;
+    LOCAL_KMEANS_SCAN_ACTOR = 647;
+    INCREMENTAL_RESTORE_SCAN_ACTOR = 648;
+    CHANGE_SENDER_INCR_RESTORE_ACTOR_MAIN = 649;
+    RESHUFFLE_KMEANS_SCAN_ACTOR = 650;
+    FEATURE_FLAGS_CONFIGURATOR = 651;
+    DATASHARD_READ_SCAN = 652;
+    BS_GROUP_GETBLOCK = 653;
+    HTTP_MON_INDEX_SERVICE = 654;
+    HTTP_MON_AUTHORIZED_ACTOR_REQUEST = 655;
+    IMPORT_SCHEME_QUERY_EXECUTOR = 656;
+    REPLICATION_TRANSFER_WRITER = 657;
+    SCHEMESHARD_SHRED = 658;
+    SCHEMESHARD_TENANT_SHRED = 659;
+    BS_SYNC_BROKER = 660;
+    BS_PROXY_CHECKINTEGRITY_ACTOR = 661;
+    CMS_CONFIG_INFO_COLLECTOR = 662;
+    RECOMPUTE_KMEANS_SCAN_ACTOR = 663;
+    BS_HULL_SYNC_FULL_UNORDERED_DATA_PROTOCOL = 664;
+    SCHEMESHARD_SYSVIEWS_ROSTER_UPDATE = 665;
+    TOKEN_MANAGER_ACTOR = 666;
+    SCHEME_BOARD_BACKUP_ACTOR = 667;
+    SCHEME_BOARD_BACKUP_PROXY_ACTOR = 668;
+    SCHEME_BOARD_RESTORE_ACTOR = 669;
+    REPLICATION_CONTROLLER_RESOURCE_ID_RESOLVER = 670;
+    BS_VDISK_METADATA_ACTOR = 671;
+    BUILD_FULLTEXT_INDEX = 672;
+  }
+}
+
+message TBase {
+  extensions 100 to max;
+}
+
+message TCdcHeartbeat {
+}
+
+message TChangeRecord {
+  optional uint64 Order = 1;
+  optional uint64 Group = 2;
+  optional uint64 Step = 3;
+  optional uint64 TxId = 4;
+  optional uint64 PathOwnerId = 5;
+  optional uint64 LocalPathId = 6;
+  oneof Kind {
+    TDataChange AsyncIndex = 7;
+    TDataChange CdcDataChange = 8;
+    TCdcHeartbeat CdcHeartbeat = 9;
+    TDataChange IncrementalRestore = 10;
+    TSchemaChange CdcSchemaChange = 11;
+  }
+}
+
+message TDataChange {
+  message TSerializedCells {
+    repeated uint32 Tags = 1;
+    optional bytes Data = 2;
+  }
+  optional TSerializedCells Key = 1;
+  optional TSerializedCells OldImage = 2;
+  optional TSerializedCells NewImage = 3;
+  oneof RowOperation {
+    TSerializedCells Upsert = 4;
+    google.protobuf.Empty Erase = 5;
+    TSerializedCells Reset = 6;
+  }
+}
+
+message TEvActivateSender {
+  optional uint64 Origin = 1;
+}
+
+message TEvActivateSenderAck {
+  optional uint64 Origin = 1;
+}
+
+message TEvApplyRecords {
+  optional uint64 Origin = 1;
+  optional uint64 Generation = 2;
+  repeated TChangeRecord Records = 3;
+}
+
+message TEvHandshake {
+  optional uint64 Origin = 1;
+  optional uint64 Generation = 2;
+}
+
+message TEvStatus {
+  enum EStatus {
+    STATUS_UNKNOWN = 0;
+    STATUS_OK = 1;
+    STATUS_REJECT = 2;
+  }
+  enum EReason {
+    REASON_NONE = 0;
+    REASON_UNKNOWN_ORIGIN = 1;
+    REASON_STALE_ORIGIN = 2;
+    REASON_ORDER_VIOLATION = 3;
+    REASON_UNEXPECTED_KIND = 4;
+    REASON_UNEXPECTED_ROW_OPERATION = 5;
+    REASON_SCHEME_ERROR = 6;
+    REASON_WRONG_STATE = 7;
+  }
+  message TRecordStatus {
+    optional uint64 Order = 1;
+    optional EStatus Status = 2;
+    optional EReason Reason = 3;
+  }
+  optional EStatus Status = 1;
+  optional EReason Reason = 2;
+  repeated TRecordStatus RecordStatuses = 3;
+  optional uint64 LastRecordOrder = 4;
+}
+
+message TSchemaChange {
+}
+
+message TestAllTypes {
+  optional int32 optional_int32 = 1;
+  optional int64 optional_int64 = 2;
+  optional uint32 optional_uint32 = 3;
+  optional uint64 optional_uint64 = 4;
+  optional sint32 optional_sint32 = 5;
+  optional sint64 optional_sint64 = 6;
+  optional fixed32 optional_fixed32 = 7;
+  optional fixed64 optional_fixed64 = 8;
+  optional sfixed32 optional_sfixed32 = 9;
+  optional sfixed64 optional_sfixed64 = 10;
+  optional float optional_float = 11;
+  optional double optional_double = 12;
+  optional bool optional_bool = 13;
+  optional string optional_string = 14;
+  optional bytes optional_bytes = 15;
+  optional group OptionalGroup = 16 {
+    // group fields omitted for brevity
+  }
+  optional ForeignMessage optional_foreign_message = 19;
+  optional ForeignEnum optional_foreign_enum = 22;
+  repeated int32 repeated_int32 = 31;
+  repeated int64 repeated_int64 = 32;
+  repeated uint32 repeated_uint32 = 33;
+  repeated uint64 repeated_uint64 = 34;
+  repeated sint32 repeated_sint32 = 35;
+  repeated sint64 repeated_sint64 = 36;
+  repeated fixed32 repeated_fixed32 = 37;
+  repeated fixed64 repeated_fixed64 = 38;
+  repeated sfixed32 repeated_sfixed32 = 39;
+  repeated sfixed64 repeated_sfixed64 = 40;
+  repeated float repeated_float = 41;
+  repeated double repeated_double = 42;
+  repeated bool repeated_bool = 43;
+  repeated string repeated_string = 44;
+  repeated bytes repeated_bytes = 45;
+  repeated group RepeatedGroup = 46 {
+    // group fields omitted for brevity
+  }
+  repeated ForeignMessage repeated_foreign_message = 49;
+  repeated ForeignEnum repeated_foreign_enum = 52;
+  repeated int32 packed_repeated_int32 = 61 [packed = true];
+  repeated int64 packed_repeated_int64 = 62 [packed = true];
+  repeated uint32 packed_repeated_uint32 = 63 [packed = true];
+  repeated uint64 packed_repeated_uint64 = 64 [packed = true];
+  repeated sint32 packed_repeated_sint32 = 65 [packed = true];
+  repeated sint64 packed_repeated_sint64 = 66 [packed = true];
+  repeated fixed32 packed_repeated_fixed32 = 67 [packed = true];
+  repeated fixed64 packed_repeated_fixed64 = 68 [packed = true];
+  repeated sfixed32 packed_repeated_sfixed32 = 69 [packed = true];
+  repeated sfixed64 packed_repeated_sfixed64 = 70 [packed = true];
+  repeated float packed_repeated_float = 71 [packed = true];
+  repeated double packed_repeated_double = 72 [packed = true];
+  repeated bool packed_repeated_bool = 73 [packed = true];
+  oneof oneof_field {
+    uint32 oneof_uint32 = 111;
+    ForeignMessage oneof_foreign_message = 112;
+    string oneof_string = 113;
+    bytes oneof_bytes = 114;
+  }
+}
+
+message TestMessageSet {
+  extensions 4 to max;
+}
+
+message TextModelType {
+  enum ModelType {
+    UNSPECIFIED_MODEL = 0;
+    BERT_MODEL = 1;
+    REGEX_MODEL = 2;
+    STRING_MODEL = 3;
+    USE_MODEL = 4;
+  }
+}
+
+message TrimDeletedListForTest {
+  required bool empty = 1;
+}
+
+message TrimForTest {
+  required bool empty = 1;
+}
+
+message UninterpretedOption {
+  message NamePart {
+    optional string name_part = 1;
+    optional bool is_extension = 2;
+  }
+  repeated NamePart name = 2;
+  optional string identifier_value = 3;
+  optional uint64 positive_int_value = 4;
+  optional int64 negative_int_value = 5;
+  optional double double_value = 6;
+  optional bytes string_value = 7;
+  optional string aggregate_value = 8;
+}
+
+message VideoColorSpaceInit {
+  enum VideoColorPrimaries {
+    VCP_BT709 = 0;
+    VCP_BT470BG = 1;
+    VCP_SMPTE170M = 2;
+    VCP_BT2020 = 3;
+    VCP_SMPTE432 = 4;
+  }
+  enum VideoTransferCharacteristics {
+    VTC_BT709 = 0;
+    VTC_SMPTE170M = 1;
+    VTC_IEC61966_2_1 = 2;
+    VTC_LINEAR = 3;
+    VTC_PQ = 4;
+    VTC_HLG = 5;
+  }
+  enum VideoMatrixCoefficients {
+    VMC_RGB = 0;
+    VMC_BT709 = 1;
+    VMC_BT470BG = 2;
+    VMC_SMPTE170M = 3;
+    VMC_BT2020_NCL = 4;
+  }
+  optional VideoColorPrimaries primaries = 1;
+  optional VideoTransferCharacteristics transfer = 2;
+  optional VideoMatrixCoefficients matrix = 3;
+  optional bool full_range = 4;
+}
+
+message VideoFrameBitmapInit {
+  optional uint64 timestamp = 1;
+  optional uint64 duration = 2;
+  optional uint32 bitmap_width = 3;
+  optional bytes rgb_bitmap = 4;
+}
+
+message VideoFrameBufferInit {
+  enum VideoPixelFormat {
+    I420 = 0;
+    I420A = 1;
+    I444 = 2;
+    NV12 = 3;
+    RGBA = 4;
+    RGBX = 5;
+    BGRA = 6;
+    BGRX = 7;
+  }
+  optional VideoPixelFormat format = 1;
+  repeated PlaneLayout layout = 2;
+  optional int64 timestamp = 3;
+  optional uint64 duration = 4;
+  optional uint32 coded_width = 5;
+  optional uint32 coded_height = 6;
+  optional DOMRectInit visible_rect = 7;
+  optional uint32 display_width = 8;
+  optional uint32 display_height = 9;
+  optional VideoColorSpaceInit color_space = 10;
+}
+
+message VideoFrameBufferInitInvocation {
+  required AllowSharedBufferSource data = 1;
+  required VideoFrameBufferInit init = 2;
+}
+
+message WriteData {
+  required uint64 entry_id = 1;
+  required uint32 size = 2;
+  required uint32 index = 3;
+  required uint32 offset = 4;
+  required bool truncate = 5;
+  required bool async = 6;
+}
+
+message WriteSparseData {
+  required uint64 entry_id = 1;
+  required uint32 size = 2;
+  required uint64 offset = 4;
+  required bool async = 5;
+  required bool cap_offset = 6;
+}

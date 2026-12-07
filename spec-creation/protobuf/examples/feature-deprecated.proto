@@ -1,0 +1,29 @@
+// Feature test: Deprecated field and message options
+// Tests the [deprecated = true] option on fields and messages.
+// Deprecated fields/messages should still compile but may trigger warnings.
+syntax = "proto3";
+
+package feature_deprecated;
+
+message DeprecatedFieldMessage {
+  string name      = 1;
+  string old_name  = 2 [deprecated = true];
+  int32  value     = 3;
+  int32  old_value = 4 [deprecated = true];
+  bytes  data      = 5;
+  bytes  old_data  = 6 [deprecated = true];
+}
+
+// An entire deprecated message
+message DeprecatedMessage {
+  option deprecated = true;
+  string legacy_field = 1;
+  int32  legacy_id    = 2;
+}
+
+// A message that references both deprecated and current types
+message CurrentMessage {
+  DeprecatedFieldMessage current    = 1;
+  DeprecatedMessage      old_record = 2 [deprecated = true];
+  string                 label      = 3;
+}

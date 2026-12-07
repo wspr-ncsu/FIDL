@@ -1,0 +1,10 @@
+SetOfTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SET OF TYPE TESTING
+-- Tests set of functionality
+-- ========================================
+
+TestSetOf ::= SET OF INTEGER
+
+END

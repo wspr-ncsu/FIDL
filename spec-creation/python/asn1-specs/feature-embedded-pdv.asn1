@@ -1,0 +1,11 @@
+EmbeddedPdvTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- EMBEDDED PDV TYPE
+-- Tests EMBEDDED PDV (X.680 36, universal tag 11)
+-- Carries a presentation data value with its context negotiation
+-- ========================================
+
+TestEmbeddedPdv ::= EMBEDDED PDV
+
+END

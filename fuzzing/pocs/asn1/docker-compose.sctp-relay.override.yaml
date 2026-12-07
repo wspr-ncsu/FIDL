@@ -1,0 +1,33 @@
+services:
+  ngap-relay:
+    image: oaisoftwarealliance/oai-gnb:develop
+    container_name: rfsim5g-ngap-relay
+    entrypoint:
+      - /usr/local/bin/oai_ngap_sctp_peer
+    command:
+      - 192.168.71.149
+      - --relay-fill
+      - 192.168.71.132
+      - "${OAI_RELAY_ADDRESS_SIZE:-4096}"
+      - "${OAI_RELAY_ADDRESS_BYTE:-65}"
+    volumes:
+      - /tmp/oai_ngap_sctp_peer:/usr/local/bin/oai_ngap_sctp_peer:ro
+    networks:
+      public_net:
+        ipv4_address: 192.168.71.149
+
+  oai-cucp-0:
+    cap_add:
+      - SYS_PTRACE
+    depends_on:
+      - ngap-relay
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      USE_ADDITIONAL_OPTIONS: >-
+        --telnetsrv
+        --telnetsrv.shrmod ci
+        --telnetsrv.listenaddr 192.168.71.150
+        --gNBs.[0].nr_cellid 0
+        --gNBs.[0].amf_ip_address.[0].ipv4 192.168.71.149
+        --log_config.global_log_options level,nocolor,time

@@ -1,0 +1,10 @@
+UTF8StringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UTF8String WITH SIZE CONSTRAINT COMBINATION
+-- Tests UTF8String with size constraint combination
+-- ========================================
+
+TestUTF8StringWithSize ::= UTF8String (SIZE(1..50))
+
+END

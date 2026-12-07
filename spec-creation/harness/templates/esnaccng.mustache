@@ -1,0 +1,318 @@
+#include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <signal.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+
+// #include "asn-incl.h"
+#include "{{specification_file_name}}.h"
+#include "c-lib/inc/sbuf.h"
+
+// Communication protocol constants
+#define BEGIN_DECODE 0x00
+#define REENCODE_SUCCESS 0x01
+#define DECODE_FAIL 0x02
+#define REENCODE_FAIL 0x03
+#define BEGIN_ORACLE 0x04
+#define ORACLE_CMP_UNKNOWN 0x05
+#define ORACLE_DECODE_FAIL 0x06
+#define ORACLE_CMP_FAIL 0x07
+#define ORACLE_SUCCESS 0x08
+
+#define SHMEM_BUF_LEN 1000000
+
+// Signal handler for timeout
+void timeout_handler(int sig) {
+	exit(1);
+}
+
+int main(int argc, char *argv[])
+{
+	// Check if example mode is requested via CLI argument
+	if (argc > 1 && strcmp(argv[1], "--example") == 0) {
+		// Example encoding mode - create sample message and write to file
+		{{structure_name}} *decoded = calloc(1, sizeof({{structure_name}}));
+		if (!decoded) {
+			fprintf(stderr, "Failed to allocate memory for example message\n");
+			return 1;
+		}
+
+		// Create a simple example message
+		{{#fields}}
+        // decoded->{{name}} = {{&value}};
+        {{/fields}}
+
+		// Encode the example message
+		GenBuf *genBuf = 0;
+		ExpBuf *ebuf = ExpBufAllocBufAndData();
+		ExpBufResetInWriteRvsMode(ebuf);
+		ExpBuftoGenBuf(ebuf, &genBuf);
+
+		AsnLen bytes = BEnc{{structure_name}}Content(genBuf, decoded);
+
+		if ((bytes <= 0) || (BufWriteError(genBuf)))
+		{
+			fprintf(stderr, "Error encoding example message\n");
+			free(decoded);
+			return 1;
+		}
+
+		// Write to file
+		FILE *output_file = fopen("example_message.bin", "wb");
+		if (!output_file) {
+			fprintf(stderr, "Failed to open output file: %s\n", strerror(errno));
+			free(decoded);
+			return 1;
+		}
+
+		// Write the data from SBufDataPtr to file
+		size_t data_len = SBufDataLen(genBuf->spare);
+		unsigned char *data_ptr = (unsigned char *)SBufDataPtr(genBuf->spare);
+		fwrite(data_ptr, data_len, 1, output_file);
+
+		fclose(output_file);
+
+		// Print the encoded payload
+		fprintf(stderr, "Created example message (%zd bytes) in example_message.bin: ", data_len);
+		for (size_t i = 0; i < data_len; i++) {
+			printf("%c", data_ptr[i]);
+		}
+
+		free(decoded);
+		return 0;
+	}
+
+	// Default shared memory mode
+	// Get environment variables set by coordinator
+	char *shmem_fd_str = getenv("IDLDIFF_SHMEM");
+
+	char *notify_fd_str = getenv("IDLDIFF_NOTIFY");
+
+	if (!shmem_fd_str || !notify_fd_str)
+	{
+		fprintf(stderr, "Required environment variables not set\n");
+		return 1;
+	}
+
+	int shmem_fd = atoi(shmem_fd_str);
+	int notify_fd = atoi(notify_fd_str);
+
+	// Map shared memory (8 bytes for length + buffer)
+	void *mm = mmap(NULL, SHMEM_BUF_LEN + 8, PROT_READ | PROT_WRITE, MAP_SHARED, shmem_fd, 0);
+	if (mm == MAP_FAILED)
+	{
+		fprintf(stderr, "mmap failed: %s\n", strerror(errno));
+		return 1;
+	}
+
+	uint64_t *payload_len = (uint64_t *)mm;
+	unsigned char *payload_data = ((unsigned char *)mm) + 8;
+	SBuf *pSBuf = (SBuf *)calloc(1, sizeof(SBuf));
+
+	// FILE *debug_file = fopen("debug.log", "a");
+	// if (debug_file) {
+	//     fprintf(debug_file, "Input payload (%lu bytes): ", *payload_len);
+	//     for (uint64_t i = 0; i < *payload_len; i++) {
+	//         fprintf(debug_file, "%02x ", payload_data[i]);
+	//     }
+	//     fprintf(debug_file, "\n");
+	//     fclose(debug_file);
+	// }
+
+	while (1)
+	{
+		unsigned char notify_val;
+		ssize_t read_ret = read(notify_fd, &notify_val, 1);
+
+		if (read_ret == 0)
+		{
+			// EOF - parent process died
+			break;
+		}
+		if (read_ret < 0)
+		{
+			fprintf(stderr, "read from notify_fd failed: %s\n", strerror(errno));
+			break;
+		}
+
+		switch (notify_val)
+		{
+		case BEGIN_DECODE:
+		{
+			GenBuf *pGenBuf = (GenBuf *)calloc(1, sizeof(GenBuf));
+			ExpBuf *pExpBuf = (ExpBuf *)calloc(1, sizeof(ExpBuf));
+
+			// Initialize pExpBuf with buffer data
+			ExpBufInstallDataInBuf(pExpBuf, (char *)payload_data, *payload_len);
+			ExpBufResetInReadMode(&pExpBuf);
+			PutExpBufInGenBuf(pExpBuf, pGenBuf);
+
+			{{structure_name}} esnacc_struct;
+			AsnLen bytesDecoded = 0;
+			AsnLen taglength = 0;
+			AsnTag tag = 0;
+			AsnLen asnlen = 0;
+			ENV_TYPE env;
+
+			// Decode tag and length
+			int val = 0;
+			if ((val = setjmp(env)) == 0)
+			{
+				tag = BDecTag(pGenBuf, &bytesDecoded, env);
+				taglength = bytesDecoded;
+			}
+			else
+			{
+				exit(0);
+			}
+
+			val = 0;
+			int lenlength = 0;
+			ENV_TYPE env2;
+			if ((val = setjmp(env2)) == 0)
+			{
+				asnlen = BDecLen(pGenBuf, &bytesDecoded, env2);
+				lenlength = bytesDecoded - taglength;
+			}
+			else
+			{
+				exit(0);
+			}
+
+			val = 0;
+
+			ENV_TYPE env3;
+			double time_esnacc = 0.0;
+
+			if ((val = setjmp(env3)) == 0)
+			{
+				// Set up timeout handler and alarm for 1 second
+				signal(SIGALRM, timeout_handler);
+				alarm(1);
+
+				BDec{{structure_name}}Content(pGenBuf, tag, asnlen, &esnacc_struct, &bytesDecoded, env3);
+
+				alarm(0);
+			}
+			else
+			{
+				fprintf(stderr, "Error decoding payload\n");
+				notify_val = DECODE_FAIL;
+				write(notify_fd, &notify_val, 1);
+				free(pGenBuf);
+				free(pExpBuf);
+				break;
+			}
+
+
+
+			AsnLen bytes = 0;
+			GenBuf *genOutputBuf = 0;
+
+			SBufInit(pSBuf, payload_data, SHMEM_BUF_LEN);
+			SBufResetInWriteRvsMode(pSBuf);
+			SBuftoGenBuf(pSBuf, &genOutputBuf);
+
+			bytes = BEnc{{structure_name}}Content(genOutputBuf, &esnacc_struct);
+
+			if ((bytes <= 0) || (SBufWriteError(&pSBuf)))
+			{
+				fprintf(stderr, "failed encoding: 0x%x\n",
+						SBufWriteError(&pSBuf));
+				notify_val = REENCODE_FAIL;
+				write(notify_fd, &notify_val, 1);
+				free(pGenBuf);
+				free(pExpBuf);
+				break;
+			}
+
+			*payload_len = bytes;
+
+			SBufResetInReadMode(&pSBuf);
+
+			// Copy the tag bytes (from most significant to least significant)
+			for (int i = 0; i < taglength; i++) {
+				payload_data[i] = (tag >> (8 * (sizeof(AsnTag) - 1 - i))) & 0xFF;
+			}
+
+			// Copy the length bytes
+			for (int i = 0; i < lenlength; i++) {
+				payload_data[taglength + i] = (asnlen >> (8 * (lenlength - 1 - i))) & 0xFF;
+			}
+
+			memcpy(payload_data + taglength + lenlength, SBufDataPtr(pSBuf), bytes);
+			*payload_len = bytes + taglength + lenlength;
+
+			// fprintf(stderr, "Encoded payload (%zd bytes): ", bytes);
+			// for (ssize_t i = 0; i < bytes; i++)
+			// {
+			// 	fprintf(stderr, "%02x ", payload_data[i]);
+			// }
+			// fprintf(stderr, "\n");
+
+			notify_val = REENCODE_SUCCESS;
+			write(notify_fd, &notify_val, 1);
+
+			break;
+		}
+
+		// case BEGIN_ORACLE:
+		// {
+		// 	if (!decoded)
+		// 	{
+		// 		notify_val = ORACLE_CMP_UNKNOWN;
+		// 		write(notify_fd, &notify_val, 1);
+		// 		continue;
+		// 	}
+
+		// 	// Decode the new payload for comparison
+		// 	Message_t *new_decoded = NULL;
+		// 	asn_dec_rval_t decode_ret = uper_decode(0, &asn_DEF_Message, (void **)&new_decoded,
+		// 											payload_data, *payload_len, 0, 0);
+
+		// 	if (decode_ret.code != RC_OK)
+		// 	{
+		// 		fprintf(stderr, "Error decoding payload for oracle\n");
+		// 		notify_val = ORACLE_DECODE_FAIL;
+		// 		write(notify_fd, &notify_val, 1);
+		// 		continue;
+		// 	}
+
+		// 	// Compare the two decoded messages
+		// 	// Note: This is a simplified comparison - a real implementation might need
+		// 	// more sophisticated comparison logic depending on the ASN.1 structure
+		// 	asn_enc_rval_t old_encode = uper_encode_to_buffer(&asn_DEF_Message, NULL, decoded, NULL, 0);
+		// 	asn_enc_rval_t new_encode = uper_encode_to_buffer(&asn_DEF_Message, NULL, new_decoded, NULL, 0);
+
+		// 	if (old_encode.encoded == new_encode.encoded)
+		// 	{
+		// 		// For a more thorough comparison, we'd need to actually encode both and compare
+		// 		notify_val = ORACLE_SUCCESS;
+		// 	}
+		// 	else
+		// 	{
+		// 		notify_val = ORACLE_CMP_FAIL;
+		// 	}
+
+		// 	ASN_STRUCT_FREE(asn_DEF_Message, new_decoded);
+		// 	write(notify_fd, &notify_val, 1);
+		// 	break;
+		// }
+
+		default:
+			fprintf(stderr, "Unrecognized notification value: %d\n", notify_val);
+			goto cleanup;
+		}
+	}
+
+cleanup:
+
+	munmap(mm, SHMEM_BUF_LEN + 8);
+	return 0;
+}

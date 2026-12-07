@@ -1,0 +1,10 @@
+BitStringSizeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BIT STRING WITH SIZE CONSTRAINTS
+-- Tests bit string with fixed size
+-- ========================================
+
+TestBitStringSize ::= BIT STRING (SIZE(8))
+
+END

@@ -1,0 +1,12 @@
+UserDefinedConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- USER-DEFINED CONSTRAINT: CONSTRAINED BY
+-- Tests CONSTRAINED BY, whose contents are not machine-checkable
+-- (X.682 clause 9). Compilers are expected to parse and ignore it
+-- ========================================
+
+TestUserDefinedConstraint ::= OCTET STRING (CONSTRAINED BY {-- shall contain a DER-encoded certificate --})
+TestUserDefinedTypeParam  ::= BIT STRING (CONSTRAINED BY {INTEGER})
+
+END

@@ -1,0 +1,11 @@
+GraphicStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GRAPHICSTRING TYPE
+-- Tests unconstrained GraphicString (X.680 41.4, universal tag 25)
+-- Baseline for combo-graphicstring-size / combo-graphicstring-value
+-- ========================================
+
+TestGraphicString ::= GraphicString
+
+END

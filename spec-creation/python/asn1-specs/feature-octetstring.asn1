@@ -1,0 +1,10 @@
+OctetStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OCTET STRING TYPE TESTING
+-- Tests basic octet string functionality
+-- ========================================
+
+TestOctetString ::= OCTET STRING
+
+END

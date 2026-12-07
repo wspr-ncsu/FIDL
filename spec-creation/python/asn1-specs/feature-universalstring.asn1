@@ -1,0 +1,10 @@
+UniversalStringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- UniversalString TYPE TESTING
+-- Tests universal string functionality
+-- ========================================
+
+TestUniversalString ::= UniversalString
+
+END

@@ -1,0 +1,10 @@
+NumericStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- NumericString WITH SIZE CONSTRAINT COMBINATION
+-- Tests NumericString with size constraint combination
+-- ========================================
+
+TestNumericStringWithSize ::= NumericString (SIZE(1..32))
+
+END

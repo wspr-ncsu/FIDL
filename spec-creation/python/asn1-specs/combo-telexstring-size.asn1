@@ -1,0 +1,10 @@
+TelexStringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- TelexString WITH SIZE CONSTRAINT COMBINATION
+-- Tests TelexString with size constraint combination
+-- ========================================
+
+TestTelexStringWithSize ::= TelexString (SIZE(1..32))
+
+END

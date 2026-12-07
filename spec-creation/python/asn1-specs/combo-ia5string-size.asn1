@@ -1,0 +1,10 @@
+IA5StringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- IA5String WITH SIZE CONSTRAINT COMBINATION
+-- Tests IA5String with size constraint combination
+-- ========================================
+
+TestIA5StringWithSize ::= IA5String (SIZE(1..128))
+
+END

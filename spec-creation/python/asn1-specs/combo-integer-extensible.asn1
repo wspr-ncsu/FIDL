@@ -1,0 +1,10 @@
+IntegerExtensibleComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH EXTENSIBLE CONSTRAINT COMBINATION
+-- Tests INTEGER with extensible range constraints
+-- ========================================
+
+TestIntegerExtensible ::= INTEGER (0..100, ...)
+
+END

@@ -1,0 +1,10 @@
+ValueConstraintTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- VALUE CONSTRAINT TESTING
+-- Tests value constraint functionality
+-- ========================================
+
+TestValueConstraint ::= INTEGER (0..255)
+
+END

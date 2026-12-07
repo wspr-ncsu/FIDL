@@ -1,0 +1,15 @@
+EnumeratedDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DEFAULT VALUE OF ENUMERATED TYPE
+-- Tests a DEFAULT naming an enumeration item
+-- ========================================
+
+Colour ::= ENUMERATED { red(0), green(1), blue(2) }
+
+TestEnumeratedDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    enumField       Colour DEFAULT green
+}
+
+END

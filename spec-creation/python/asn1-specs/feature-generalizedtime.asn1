@@ -1,0 +1,10 @@
+GeneralizedTimeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- GeneralizedTime TYPE TESTING
+-- Tests generalized time functionality
+-- ========================================
+
+TestGeneralizedTime ::= GeneralizedTime
+
+END

@@ -1,0 +1,10 @@
+IA5StringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- IA5String TYPE TESTING
+-- Tests IA5 string (ASCII subset) functionality
+-- ========================================
+
+TestIA5String ::= IA5String
+
+END

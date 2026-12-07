@@ -1,0 +1,53 @@
+// Proto3 schema covering every field shape the mutation layers target:
+// narrow/wide integers, fixed-width integers, floats, bytes, repeated, map,
+// nested message, enum, and the well-known types. Used by the string, float,
+// well-known and map-wire mutator tests.
+//
+// Regenerate tests/fixtures/wkt_schema.desc with:
+//   protoc --descriptor_set_out=tests/fixtures/wkt_schema.desc --include_imports \
+//          -I tests/protobuf_test_data -I /usr/include \
+//          tests/protobuf_test_data/wkt_schema.proto
+syntax = "proto3";
+
+package wkt;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+
+enum Shade {
+  SHADE_UNSPECIFIED = 0;
+  SHADE_LIGHT = 1;
+  SHADE_DARK = 2;
+}
+
+message Nested {
+  int32 value = 1;
+  double ratio = 2;
+  string label = 3;
+}
+
+message WktMessage {
+  int32 id = 1;
+  int64 big = 2;
+  uint32 count = 3;
+  fixed32 fixed_val = 4;
+  float ratio32 = 5;
+  double ratio64 = 6;
+  bool flag = 7;
+  string name = 8;
+  bytes blob = 9;
+  Shade shade = 10;
+  repeated int32 scores = 11;
+  map<string, int32> counts = 12;
+  Nested nested = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Duration ttl = 15;
+  google.protobuf.FieldMask mask = 16;
+  google.protobuf.Any payload = 17;
+  oneof choice {
+    string text_choice = 18;
+    int64 num_choice = 19;
+  }
+}

@@ -1,0 +1,14 @@
+ExplicitInImplicitModuleComboTestModule DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+-- ========================================
+-- EXPLICIT TAG INSIDE AN IMPLICIT TAGS MODULE
+-- Tests per-component tag mode overrides against the module default
+-- ========================================
+
+TestExplicitInImplicitModule ::= SEQUENCE {
+    implicitField  [0] INTEGER,
+    explicitField  [1] EXPLICIT INTEGER,
+    taggedString   [2] IMPLICIT UTF8String
+}
+
+END

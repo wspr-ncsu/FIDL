@@ -1,0 +1,19 @@
+ExtensionExceptionComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- EXCEPTION SPECIFICATION ON AN EXTENSION MARKER
+-- Tests ExtensionAndException, the ! marker following ... inside an
+-- extensible SEQUENCE or CHOICE (X.680 clause 25.1 / 29.1)
+-- ========================================
+
+TestSequenceExtensionException ::= SEQUENCE {
+    a  INTEGER,
+    ... ! 7
+}
+
+TestChoiceExtensionException ::= CHOICE {
+    number  INTEGER,
+    ... ! 8
+}
+
+END

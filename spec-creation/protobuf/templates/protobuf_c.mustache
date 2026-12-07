@@ -1,0 +1,243 @@
+#include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+
+#include <protobuf-c/protobuf-c.h>
+#include "{{specification_file_name}}.pb-c.h"
+
+// Communication protocol constants
+#define BEGIN_DECODE 0x00
+#define REENCODE_SUCCESS 0x01
+#define DECODE_FAIL 0x02
+#define REENCODE_FAIL 0x03
+
+#define SHMEM_BUF_LEN 1000000
+
+// Returns 1 if the status byte was written successfully. On failure logs
+// and returns 0; the caller should break the main loop because the parent
+// harness is no longer responding.
+static int write_status(int notify_fd, unsigned char status) {
+    ssize_t n = write(notify_fd, &status, 1);
+    if (n != 1) {
+        fprintf(stderr, "[c] socket write failed (status=0x%02x): %s; harness gone, exiting\n",
+                status, strerror(errno));
+        return 0;
+    }
+    return 1;
+}
+
+int main(int argc, char *argv[]) {
+
+    // Check if example mode is requested via CLI argument
+    if (argc > 1 && strcmp(argv[1], "--example") == 0) {
+        // Example encoding mode - create sample message and write to file
+        {{protobuf_c_type_name}} *decoded = malloc(sizeof({{protobuf_c_type_name}}));
+        if (!decoded) {
+            fprintf(stderr, "Failed to allocate memory for example message\n");
+            return 1;
+        }
+
+        // Initialize message with default values
+        {{protobuf_c_func_prefix}}__init(decoded);
+
+        {{#fields}}
+        // decoded->{{name}} = {{&value}};
+        {{/fields}}
+
+        // Encode the example message
+        unsigned char payload_data[SHMEM_BUF_LEN];
+        size_t encoded_len = {{&decoding_function}};
+
+        if (encoded_len == 0) {
+            fprintf(stderr, "Error encoding example message\n");
+            free(decoded);
+            return 1;
+        }
+
+        // Write to file
+        FILE *output_file = fopen("example_message.bin", "wb");
+        if (!output_file) {
+            fprintf(stderr, "Failed to open output file: %s\n", strerror(errno));
+            free(decoded);
+            return 1;
+        }
+
+        size_t written = fwrite(payload_data, 1, encoded_len, output_file);
+        fclose(output_file);
+
+        if (written != encoded_len) {
+            fprintf(stderr, "Failed to write complete message to file\n");
+            free(decoded);
+            return 1;
+        }
+
+        // Print the encoded payload
+        fprintf(stderr, "Created example message (%zu bytes) in example_message.bin: ", encoded_len);
+        for (size_t i = 0; i < encoded_len; i++) {
+            fprintf(stderr, "%02x ", payload_data[i]);
+        }
+        fprintf(stderr, "\n");
+
+        {{&oracle_encode}};
+        return 0;
+    }
+
+    // Default shared memory mode
+    int debug = getenv("IDLDIFF_C_DEBUG") != NULL;
+
+    char *shmem_fd_str = getenv("IDLDIFF_SHMEM");
+    char *notify_fd_str = getenv("IDLDIFF_NOTIFY");
+
+    if (debug) {
+        fprintf(stderr, "shmem_fd_str: %s\n", shmem_fd_str ? shmem_fd_str : "(null)");
+        fprintf(stderr, "notify_fd_str: %s\n", notify_fd_str ? notify_fd_str : "(null)");
+    }
+
+    if (!shmem_fd_str || !notify_fd_str) {
+        fprintf(stderr, "[c] required env vars IDLDIFF_SHMEM/IDLDIFF_NOTIFY not set; cannot start\n");
+        return 1;
+    }
+
+    int shmem_fd = atoi(shmem_fd_str);
+    int notify_fd = atoi(notify_fd_str);
+
+    // Map shared memory (8 bytes for length + buffer)
+    void *mm = mmap(NULL, SHMEM_BUF_LEN + 8, PROT_READ | PROT_WRITE, MAP_SHARED, shmem_fd, 0);
+    if (mm == MAP_FAILED) {
+        fprintf(stderr, "[c] mmap failed: %s; cannot start\n", strerror(errno));
+        return 1;
+    }
+
+    uint64_t *payload_len = (uint64_t *)mm;
+    unsigned char *payload_data = ((unsigned char *)mm) + 8;
+
+    // Main communication loop
+    while (1) {
+        unsigned char notify_val;
+        ssize_t read_ret = read(notify_fd, &notify_val, 1);
+
+        if (read_ret == 0) {
+            // EOF: parent harness is no longer responding, exit cleanly.
+            fprintf(stderr, "[c] notify socket EOF; harness gone, exiting\n");
+            goto cleanup;
+        }
+        if (read_ret < 0) {
+            fprintf(stderr, "[c] socket read failed: %s; harness gone, exiting\n", strerror(errno));
+            goto cleanup;
+        }
+
+        switch (notify_val) {
+            case BEGIN_DECODE: {
+                uint64_t raw_len = *payload_len;
+                if (raw_len > SHMEM_BUF_LEN) {
+                    fprintf(stderr, "[c] BEGIN_DECODE: payload_len %lu > SHMEM_BUF_LEN (%d), reporting DECODE_FAIL\n",
+                            (unsigned long)raw_len, SHMEM_BUF_LEN);
+                    if (!write_status(notify_fd, DECODE_FAIL)) goto cleanup;
+                    break;
+                }
+
+                // Decode the protobuf message
+                {{protobuf_c_type_name}} *decoded = {{&encoding_function}};
+
+                if (!decoded) {
+                    if (debug) {
+                        fprintf(stderr, "[c] decode error\n");
+                    }
+                    if (!write_status(notify_fd, DECODE_FAIL)) goto cleanup;
+                    break;
+                }
+
+                // Re-encode the message
+                size_t encoded_len = {{&decoding_function}};
+
+                if (encoded_len == 0 || encoded_len > SHMEM_BUF_LEN) {
+                    if (debug) {
+                        fprintf(stderr, "[c] re-encode error (len=%zu)\n", encoded_len);
+                    }
+                    {{&oracle_encode}};
+                    if (!write_status(notify_fd, REENCODE_FAIL)) goto cleanup;
+                    break;
+                }
+
+                // Update payload length
+                *payload_len = encoded_len;
+
+                {{&oracle_encode}};
+
+                if (!write_status(notify_fd, REENCODE_SUCCESS)) goto cleanup;
+                break;
+            }
+
+            default:
+                // Unknown command: log and wait for the next byte.
+                fprintf(stderr, "[c] unrecognized notification value: 0x%02x; ignoring\n", notify_val);
+                break;
+        }
+    }
+
+cleanup:
+    munmap(mm, SHMEM_BUF_LEN + 8);
+    return 0;
+}
+
+// Standalone LLVMFuzzerTestOneInput for direct AFL++ fuzzing without coordinator
+
+int LLVMFuzzerInitialize(int *argc, char ***argv) {
+    return 0;
+}
+
+int LLVMFuzzerTestOneInput(const unsigned char *data, size_t size) {
+    // Skip empty or oversized inputs
+    if (size == 0 || size > SHMEM_BUF_LEN) {
+        return 0;
+    }
+
+    {{protobuf_c_type_name}} *decoded = {{protobuf_c_func_prefix}}__unpack(NULL, size, data);
+    if (!decoded) {
+        return 0; // Decode failed - this is expected for many fuzzing inputs
+    }
+
+    // Successfully decoded, now try to re-encode to detect inconsistencies
+    unsigned char encode_buffer[SHMEM_BUF_LEN];
+    size_t encoded_len = {{protobuf_c_func_prefix}}__pack(decoded, encode_buffer);
+
+    if (encoded_len == 0) {
+        // Re-encode failed - this might indicate an issue worth investigating
+        fprintf(stderr, "Re-encode failed for valid input (size: %zu)\n", size);
+        {{&oracle_encode}};
+        abort(); // Crash to signal interesting case to AFL++
+    }
+
+    // Optional: Compare original input with re-encoded output for round-trip consistency
+    if (encoded_len != size || memcmp(data, encode_buffer, size) != 0) {
+        // Round-trip failed - potentially interesting
+        fprintf(stderr, "Round-trip mismatch: original %zu bytes, re-encoded %zu bytes\n", size, encoded_len);
+
+        #ifdef DEBUG_OUTPUT
+        fprintf(stderr, "Original: ");
+        for (size_t i = 0; i < size; i++) {
+            fprintf(stderr, "%02x", data[i]);
+        }
+        fprintf(stderr, "\nRe-encoded: ");
+        for (size_t i = 0; i < encoded_len; i++) {
+            fprintf(stderr, "%02x", encode_buffer[i]);
+        }
+        fprintf(stderr, "\n");
+        #endif
+
+        // Clean up
+        {{&oracle_encode}};
+        abort(); // Signal interesting case to AFL++
+    }
+
+    // Clean up
+    {{&oracle_encode}};
+    return 0;
+}

@@ -1,0 +1,12 @@
+IntegerNegativeRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH NEGATIVE RANGE CONSTRAINT
+-- Tests signed range endpoints. Every other INTEGER range spec in this
+-- folder is non-negative and bounded by 255
+-- ========================================
+
+TestIntegerNegativeRange ::= INTEGER (-128..127)
+TestIntegerAllNegative   ::= INTEGER (-1000..-1)
+
+END

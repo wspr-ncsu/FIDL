@@ -1,0 +1,14 @@
+ChoiceTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CHOICE TYPE TESTING
+-- Tests basic choice functionality
+-- ========================================
+
+TestChoice ::= CHOICE {
+    integerChoice INTEGER,
+    booleanChoice BOOLEAN,
+    stringChoice UTF8String
+}
+
+END

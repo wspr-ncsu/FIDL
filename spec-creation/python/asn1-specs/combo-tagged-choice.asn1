@@ -1,0 +1,17 @@
+TaggedChoiceComboTestModule DEFINITIONS EXPLICIT TAGS ::= BEGIN
+
+-- ========================================
+-- TAGGED CHOICE COMBINATION
+-- Tests tagging a CHOICE, which X.680 requires to be explicit because an
+-- untagged CHOICE has no tag of its own to replace
+-- ========================================
+
+InnerChoice ::= CHOICE {
+    a  INTEGER,
+    b  BOOLEAN
+}
+
+TestTaggedChoice            ::= [0] EXPLICIT InnerChoice
+TestTaggedChoiceApplication ::= [APPLICATION 5] EXPLICIT InnerChoice
+
+END

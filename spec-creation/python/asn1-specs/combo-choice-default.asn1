@@ -1,0 +1,15 @@
+ChoiceDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DEFAULT VALUE OF CHOICE TYPE
+-- Tests a DEFAULT whose value uses CHOICE alternative notation
+-- ========================================
+
+Selector ::= CHOICE { num INTEGER, flag BOOLEAN }
+
+TestChoiceDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    choiceField     Selector DEFAULT num : 0
+}
+
+END

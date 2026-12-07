@@ -1,0 +1,12 @@
+OidIriTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OID-IRI TYPE
+-- Tests OID-IRI (X.680 34, universal tag 35)
+-- Internationalized Resource Identifier form of an object identifier
+-- ========================================
+
+TestOidIri ::= OID-IRI
+testOidIri OID-IRI ::= "/ISO/Registration-Authority/19785.CBEFF"
+
+END

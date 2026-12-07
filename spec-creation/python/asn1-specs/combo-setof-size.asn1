@@ -1,0 +1,10 @@
+SetOfSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SET OF WITH SIZE CONSTRAINT COMBINATION
+-- Tests SET OF with size constraints
+-- ========================================
+
+TestSetOfSize ::= SET (SIZE(1..5)) OF PrintableString
+
+END

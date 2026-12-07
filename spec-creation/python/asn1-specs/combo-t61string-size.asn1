@@ -1,0 +1,10 @@
+T61StringSizeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- T61String WITH SIZE CONSTRAINT COMBINATION
+-- Tests T61String with size constraint combination
+-- ========================================
+
+TestT61StringWithSize ::= T61String (SIZE(1..64))
+
+END

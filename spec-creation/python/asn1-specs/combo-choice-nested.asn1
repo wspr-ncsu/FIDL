@@ -1,0 +1,14 @@
+ChoiceNestedComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CHOICE WITH NESTED CONSTRAINTS COMBINATION
+-- Tests CHOICE with complex nested type constraints
+-- ========================================
+
+TestChoiceNested ::= CHOICE {
+    numbers   SEQUENCE OF INTEGER (0..100),
+    strings   SET OF UTF8String (SIZE(1..20)),
+    flag      BOOLEAN
+}
+
+END

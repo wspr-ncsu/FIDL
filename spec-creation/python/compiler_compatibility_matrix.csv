@@ -1,0 +1,476 @@
+ASN.1 Library,Type of Feature,ASN.1 primitive,ASN.1 Specification File,Supported,Compatible Encoding Types
+asn1c,Type,ANY-DEFINED-BY,feature-any-defined-by.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,ANY-DEFINED-BY,feature-any-defined-by.asn1,False,N/A
+esnacc,Type,ANY-DEFINED-BY,feature-any-defined-by.asn1,True,BER
+rasn,Type,ANY-DEFINED-BY,feature-any-defined-by.asn1,False,N/A
+asn1tools,Type,ANY-DEFINED-BY,feature-any-defined-by.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,ANY,feature-any.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,ANY,feature-any.asn1,False,N/A
+esnacc,Type,ANY,feature-any.asn1,True,BER
+rasn,Type,ANY,feature-any.asn1,False,N/A
+asn1tools,Type,ANY,feature-any.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Tag,APPLICATION,feature-application-tag.asn1,True,UPER/BER/APER/OER
+asn1scc,Tag,APPLICATION,feature-application-tag.asn1,True,UPER
+esnacc,Tag,APPLICATION,feature-application-tag.asn1,True,BER
+rasn,Tag,APPLICATION,feature-application-tag.asn1,True,UPER/BER/APER/OER
+asn1tools,Tag,APPLICATION,feature-application-tag.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,BIT STRING,feature-bitstring-named.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,BIT STRING,feature-bitstring-named.asn1,False,N/A
+esnacc,Type,BIT STRING,feature-bitstring-named.asn1,True,BER
+rasn,Type,BIT STRING,feature-bitstring-named.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,BIT STRING,feature-bitstring-named.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,BIT STRING,feature-bitstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,BIT STRING,feature-bitstring-size.asn1,True,UPER
+esnacc,Constraint,BIT STRING,feature-bitstring-size.asn1,True,BER
+rasn,Constraint,BIT STRING,feature-bitstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,BIT STRING,feature-bitstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,BIT STRING,feature-bitstring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,BIT STRING,feature-bitstring.asn1,False,N/A
+esnacc,Type,BIT STRING,feature-bitstring.asn1,True,BER
+rasn,Type,BIT STRING,feature-bitstring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,BIT STRING,feature-bitstring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,BMPString,feature-bmpstring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,BMPString,feature-bmpstring.asn1,False,N/A
+esnacc,Type,BMPString,feature-bmpstring.asn1,True,BER
+rasn,Type,BMPString,feature-bmpstring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,BMPString,feature-bmpstring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,BOOLEAN,feature-boolean.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,BOOLEAN,feature-boolean.asn1,True,UPER
+esnacc,Type,BOOLEAN,feature-boolean.asn1,True,BER
+rasn,Type,BOOLEAN,feature-boolean.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,BOOLEAN,feature-boolean.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,CHOICE,feature-choice.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,CHOICE,feature-choice.asn1,False,N/A
+esnacc,Type,CHOICE,feature-choice.asn1,True,BER
+rasn,Type,CHOICE,feature-choice.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,CHOICE,feature-choice.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,CONTENT,feature-content-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,CONTENT,feature-content-constraint.asn1,False,N/A
+esnacc,Constraint,CONTENT,feature-content-constraint.asn1,True,BER
+rasn,Constraint,CONTENT,feature-content-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,CONTENT,feature-content-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,DEFAULT,feature-default.asn1,False,N/A
+asn1scc,Type,DEFAULT,feature-default.asn1,False,N/A
+esnacc,Type,DEFAULT,feature-default.asn1,False,N/A
+rasn,Type,DEFAULT,feature-default.asn1,False,N/A
+asn1tools,Type,DEFAULT,feature-default.asn1,False,N/A
+asn1c,Type,ENUMERATED,feature-enumerated.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,ENUMERATED,feature-enumerated.asn1,True,UPER
+esnacc,Type,ENUMERATED,feature-enumerated.asn1,True,BER
+rasn,Type,ENUMERATED,feature-enumerated.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,ENUMERATED,feature-enumerated.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Tag,EXPLICIT,feature-explicit-tag.asn1,True,UPER/BER/APER/OER
+asn1scc,Tag,EXPLICIT,feature-explicit-tag.asn1,True,UPER
+esnacc,Tag,EXPLICIT,feature-explicit-tag.asn1,True,BER
+rasn,Tag,EXPLICIT,feature-explicit-tag.asn1,True,UPER/BER/APER/OER
+asn1tools,Tag,EXPLICIT,feature-explicit-tag.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,EXTENSIBLE-CONSTRAINT,feature-extensible-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,EXTENSIBLE-CONSTRAINT,feature-extensible-constraint.asn1,False,N/A
+esnacc,Type,EXTENSIBLE-CONSTRAINT,feature-extensible-constraint.asn1,False,N/A
+rasn,Type,EXTENSIBLE-CONSTRAINT,feature-extensible-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,EXTENSIBLE-CONSTRAINT,feature-extensible-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,GeneralizedTime,feature-generalizedtime.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,GeneralizedTime,feature-generalizedtime.asn1,False,N/A
+esnacc,Type,GeneralizedTime,feature-generalizedtime.asn1,False,N/A
+rasn,Type,GeneralizedTime,feature-generalizedtime.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,GeneralizedTime,feature-generalizedtime.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,GeneralString,feature-generalstring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,GeneralString,feature-generalstring.asn1,False,N/A
+esnacc,Type,GeneralString,feature-generalstring.asn1,False,N/A
+rasn,Type,GeneralString,feature-generalstring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,GeneralString,feature-generalstring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,IA5String,feature-ia5string.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,IA5String,feature-ia5string.asn1,False,N/A
+esnacc,Type,IA5String,feature-ia5string.asn1,True,BER
+rasn,Type,IA5String,feature-ia5string.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,IA5String,feature-ia5string.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,IMPLICIT-INTEGER-SEQUENCE,feature-implicit-integer-sequence.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,IMPLICIT-INTEGER-SEQUENCE,feature-implicit-integer-sequence.asn1,True,UPER
+esnacc,Type,IMPLICIT-INTEGER-SEQUENCE,feature-implicit-integer-sequence.asn1,True,BER
+rasn,Type,IMPLICIT-INTEGER-SEQUENCE,feature-implicit-integer-sequence.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,IMPLICIT-INTEGER-SEQUENCE,feature-implicit-integer-sequence.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Tag,IMPLICIT,feature-implicit-tag.asn1,True,UPER/BER/APER/OER
+asn1scc,Tag,IMPLICIT,feature-implicit-tag.asn1,True,UPER
+esnacc,Tag,IMPLICIT,feature-implicit-tag.asn1,True,BER
+rasn,Tag,IMPLICIT,feature-implicit-tag.asn1,True,UPER/BER/APER/OER
+asn1tools,Tag,IMPLICIT,feature-implicit-tag.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Advanced,INFORMATION OBJECT,feature-information-object-sets.asn1,True,UPER/BER/APER/OER
+asn1scc,Advanced,INFORMATION OBJECT,feature-information-object-sets.asn1,False,N/A
+esnacc,Advanced,INFORMATION OBJECT,feature-information-object-sets.asn1,False,N/A
+rasn,Advanced,INFORMATION OBJECT,feature-information-object-sets.asn1,True,UPER/BER/APER/OER
+asn1tools,Advanced,INFORMATION OBJECT,feature-information-object-sets.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,INTEGER,feature-integer-named.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,INTEGER,feature-integer-named.asn1,True,UPER
+esnacc,Type,INTEGER,feature-integer-named.asn1,True,BER
+rasn,Type,INTEGER,feature-integer-named.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,INTEGER,feature-integer-named.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,INTEGER,feature-integer-range.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,INTEGER,feature-integer-range.asn1,True,UPER
+esnacc,Constraint,INTEGER,feature-integer-range.asn1,True,BER
+rasn,Constraint,INTEGER,feature-integer-range.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,INTEGER,feature-integer-range.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,INTEGER,feature-integer.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,INTEGER,feature-integer.asn1,True,UPER
+esnacc,Type,INTEGER,feature-integer.asn1,True,BER
+rasn,Type,INTEGER,feature-integer.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,INTEGER,feature-integer.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,NULL,feature-null.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,NULL,feature-null.asn1,True,UPER
+esnacc,Type,NULL,feature-null.asn1,True,BER
+rasn,Type,NULL,feature-null.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,NULL,feature-null.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,NumericString,feature-numericstring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,NumericString,feature-numericstring.asn1,False,N/A
+esnacc,Type,NumericString,feature-numericstring.asn1,True,BER
+rasn,Type,NumericString,feature-numericstring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,NumericString,feature-numericstring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,OBJECT-IDENTIFIER,feature-object-identifier.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,OBJECT-IDENTIFIER,feature-object-identifier.asn1,False,N/A
+esnacc,Type,OBJECT-IDENTIFIER,feature-object-identifier.asn1,False,N/A
+rasn,Type,OBJECT-IDENTIFIER,feature-object-identifier.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,OBJECT-IDENTIFIER,feature-object-identifier.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,OCTET STRING,feature-octetstring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,OCTET STRING,feature-octetstring.asn1,False,N/A
+esnacc,Type,OCTET STRING,feature-octetstring.asn1,True,BER
+rasn,Type,OCTET STRING,feature-octetstring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,OCTET STRING,feature-octetstring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,PrintableString,feature-printablestring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,PrintableString,feature-printablestring.asn1,False,N/A
+esnacc,Type,PrintableString,feature-printablestring.asn1,True,BER
+rasn,Type,PrintableString,feature-printablestring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,PrintableString,feature-printablestring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Tag,PRIVATE,feature-private-tag.asn1,True,UPER/BER/APER/OER
+asn1scc,Tag,PRIVATE,feature-private-tag.asn1,True,UPER
+esnacc,Tag,PRIVATE,feature-private-tag.asn1,True,BER
+rasn,Tag,PRIVATE,feature-private-tag.asn1,True,UPER/BER/APER/OER
+asn1tools,Tag,PRIVATE,feature-private-tag.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,REAL,feature-real-range.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,REAL,feature-real-range.asn1,True,UPER
+esnacc,Constraint,REAL,feature-real-range.asn1,False,N/A
+rasn,Constraint,REAL,feature-real-range.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,REAL,feature-real-range.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,REAL,feature-real.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,REAL,feature-real.asn1,True,UPER
+esnacc,Type,REAL,feature-real.asn1,True,BER
+rasn,Type,REAL,feature-real.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,REAL,feature-real.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SEQUENCE-OF,feature-sequence-of.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SEQUENCE-OF,feature-sequence-of.asn1,False,N/A
+esnacc,Type,SEQUENCE-OF,feature-sequence-of.asn1,False,N/A
+rasn,Type,SEQUENCE-OF,feature-sequence-of.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SEQUENCE-OF,feature-sequence-of.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SEQUENCE,feature-sequence.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SEQUENCE,feature-sequence.asn1,False,N/A
+esnacc,Type,SEQUENCE,feature-sequence.asn1,True,BER
+rasn,Type,SEQUENCE,feature-sequence.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SEQUENCE,feature-sequence.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SET-OF,feature-set-of.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SET-OF,feature-set-of.asn1,False,N/A
+esnacc,Type,SET-OF,feature-set-of.asn1,True,BER
+rasn,Type,SET-OF,feature-set-of.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SET-OF,feature-set-of.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SET,feature-set.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SET,feature-set.asn1,False,N/A
+esnacc,Type,SET,feature-set.asn1,True,BER
+rasn,Type,SET,feature-set.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SET,feature-set.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,SIZE,feature-size-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,SIZE,feature-size-constraint.asn1,True,UPER
+esnacc,Constraint,SIZE,feature-size-constraint.asn1,True,BER
+rasn,Constraint,SIZE,feature-size-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,SIZE,feature-size-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,T61String,feature-t61string.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,T61String,feature-t61string.asn1,False,N/A
+esnacc,Type,T61String,feature-t61string.asn1,True,BER
+rasn,Type,T61String,feature-t61string.asn1,False,N/A
+asn1tools,Type,T61String,feature-t61string.asn1,False,N/A
+asn1c,Type,TeletexString,feature-telexstring.asn1,False,N/A
+asn1scc,Type,TeletexString,feature-telexstring.asn1,False,N/A
+esnacc,Type,TeletexString,feature-telexstring.asn1,False,N/A
+rasn,Type,TeletexString,feature-telexstring.asn1,False,N/A
+asn1tools,Type,TeletexString,feature-telexstring.asn1,False,N/A
+asn1c,Type,TYPE-PARAMETER,feature-type-parameter.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,TYPE-PARAMETER,feature-type-parameter.asn1,True,UPER
+esnacc,Type,TYPE-PARAMETER,feature-type-parameter.asn1,False,N/A
+rasn,Type,TYPE-PARAMETER,feature-type-parameter.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,TYPE-PARAMETER,feature-type-parameter.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,UniversalString,feature-universalstring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,UniversalString,feature-universalstring.asn1,False,N/A
+esnacc,Type,UniversalString,feature-universalstring.asn1,True,BER
+rasn,Type,UniversalString,feature-universalstring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,UniversalString,feature-universalstring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,UTCTime,feature-utctime.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,UTCTime,feature-utctime.asn1,False,N/A
+esnacc,Type,UTCTime,feature-utctime.asn1,False,N/A
+rasn,Type,UTCTime,feature-utctime.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,UTCTime,feature-utctime.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,UTF8String,feature-utf8string.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,UTF8String,feature-utf8string.asn1,False,N/A
+esnacc,Type,UTF8String,feature-utf8string.asn1,True,BER
+rasn,Type,UTF8String,feature-utf8string.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,UTF8String,feature-utf8string.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,VALUE,feature-value-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,VALUE,feature-value-constraint.asn1,True,UPER
+esnacc,Constraint,VALUE,feature-value-constraint.asn1,True,BER
+rasn,Constraint,VALUE,feature-value-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,VALUE,feature-value-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,VisibleString,feature-visiblestring.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,VisibleString,feature-visiblestring.asn1,False,N/A
+esnacc,Type,VisibleString,feature-visiblestring.asn1,True,BER
+rasn,Type,VisibleString,feature-visiblestring.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,VisibleString,feature-visiblestring.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,BIT STRING,combo-bitstring-named.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,BIT STRING,combo-bitstring-named.asn1,False,N/A
+esnacc,Type,BIT STRING,combo-bitstring-named.asn1,True,BER
+rasn,Type,BIT STRING,combo-bitstring-named.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,BIT STRING,combo-bitstring-named.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,BIT STRING,combo-bitstring-size-named.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,BIT STRING,combo-bitstring-size-named.asn1,True,UPER
+esnacc,Constraint,BIT STRING,combo-bitstring-size-named.asn1,True,BER
+rasn,Constraint,BIT STRING,combo-bitstring-size-named.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,BIT STRING,combo-bitstring-size-named.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,BIT STRING,combo-bitstring-sizerange.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,BIT STRING,combo-bitstring-sizerange.asn1,True,UPER
+esnacc,Constraint,BIT STRING,combo-bitstring-sizerange.asn1,True,BER
+rasn,Constraint,BIT STRING,combo-bitstring-sizerange.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,BIT STRING,combo-bitstring-sizerange.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,BMPString,combo-bmpstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,BMPString,combo-bmpstring-size.asn1,False,N/A
+esnacc,Constraint,BMPString,combo-bmpstring-size.asn1,True,BER
+rasn,Constraint,BMPString,combo-bmpstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,BMPString,combo-bmpstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,BMPString,combo-bmpstring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,BMPString,combo-bmpstring-value.asn1,False,N/A
+esnacc,Constraint,BMPString,combo-bmpstring-value.asn1,True,BER
+rasn,Constraint,BMPString,combo-bmpstring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,BMPString,combo-bmpstring-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,CHOICE,combo-choice-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,CHOICE,combo-choice-constraint.asn1,False,N/A
+esnacc,Constraint,CHOICE,combo-choice-constraint.asn1,False,N/A
+rasn,Constraint,CHOICE,combo-choice-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,CHOICE,combo-choice-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,CHOICE,combo-choice-nested.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,CHOICE,combo-choice-nested.asn1,False,N/A
+esnacc,Constraint,CHOICE,combo-choice-nested.asn1,True,BER
+rasn,Constraint,CHOICE,combo-choice-nested.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,CHOICE,combo-choice-nested.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,ENUMERATED,combo-enumerated-additional.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,ENUMERATED,combo-enumerated-additional.asn1,True,UPER
+esnacc,Constraint,ENUMERATED,combo-enumerated-additional.asn1,True,BER
+rasn,Constraint,ENUMERATED,combo-enumerated-additional.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,ENUMERATED,combo-enumerated-additional.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,ENUMERATED,combo-enumerated-extensible.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,ENUMERATED,combo-enumerated-extensible.asn1,True,UPER
+esnacc,Constraint,ENUMERATED,combo-enumerated-extensible.asn1,True,BER
+rasn,Constraint,ENUMERATED,combo-enumerated-extensible.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,ENUMERATED,combo-enumerated-extensible.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,GeneralString,combo-generalstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,GeneralString,combo-generalstring-size.asn1,False,N/A
+esnacc,Constraint,GeneralString,combo-generalstring-size.asn1,False,N/A
+rasn,Constraint,GeneralString,combo-generalstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,GeneralString,combo-generalstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,GeneralString,combo-generalstring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,GeneralString,combo-generalstring-value.asn1,False,N/A
+esnacc,Constraint,GeneralString,combo-generalstring-value.asn1,False,N/A
+rasn,Constraint,GeneralString,combo-generalstring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,GeneralString,combo-generalstring-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,GraphicString,combo-graphicstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,GraphicString,combo-graphicstring-size.asn1,False,N/A
+esnacc,Constraint,GraphicString,combo-graphicstring-size.asn1,False,N/A
+rasn,Constraint,GraphicString,combo-graphicstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,GraphicString,combo-graphicstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,GraphicString,combo-graphicstring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,GraphicString,combo-graphicstring-value.asn1,False,N/A
+esnacc,Constraint,GraphicString,combo-graphicstring-value.asn1,False,N/A
+rasn,Constraint,GraphicString,combo-graphicstring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,GraphicString,combo-graphicstring-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,IA5String,combo-ia5string-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,IA5String,combo-ia5string-size.asn1,True,UPER
+esnacc,Constraint,IA5String,combo-ia5string-size.asn1,True,BER
+rasn,Constraint,IA5String,combo-ia5string-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,IA5String,combo-ia5string-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,IA5String,combo-ia5string-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,IA5String,combo-ia5string-value.asn1,False,N/A
+esnacc,Constraint,IA5String,combo-ia5string-value.asn1,True,BER
+rasn,Constraint,IA5String,combo-ia5string-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,IA5String,combo-ia5string-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,INTEGER-EXTENSIBLE,combo-integer-extensible.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,INTEGER-EXTENSIBLE,combo-integer-extensible.asn1,True,UPER
+esnacc,Type,INTEGER-EXTENSIBLE,combo-integer-extensible.asn1,False,N/A
+rasn,Type,INTEGER-EXTENSIBLE,combo-integer-extensible.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,INTEGER-EXTENSIBLE,combo-integer-extensible.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,INTEGER,combo-integer-multinamed.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,INTEGER,combo-integer-multinamed.asn1,True,UPER
+esnacc,Type,INTEGER,combo-integer-multinamed.asn1,True,BER
+rasn,Type,INTEGER,combo-integer-multinamed.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,INTEGER,combo-integer-multinamed.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,INTEGER,combo-integer-multirange.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,INTEGER,combo-integer-multirange.asn1,True,UPER
+esnacc,Constraint,INTEGER,combo-integer-multirange.asn1,True,BER
+rasn,Constraint,INTEGER,combo-integer-multirange.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,INTEGER,combo-integer-multirange.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,INTEGER,combo-integer-named-range.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,INTEGER,combo-integer-named-range.asn1,True,UPER
+esnacc,Constraint,INTEGER,combo-integer-named-range.asn1,True,BER
+rasn,Constraint,INTEGER,combo-integer-named-range.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,INTEGER,combo-integer-named-range.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,NUMERICSTRING-SIZE,combo-numericstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,NUMERICSTRING-SIZE,combo-numericstring-size.asn1,True,UPER
+esnacc,Type,NUMERICSTRING-SIZE,combo-numericstring-size.asn1,True,BER
+rasn,Type,NUMERICSTRING-SIZE,combo-numericstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,NUMERICSTRING-SIZE,combo-numericstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,NUMERICSTRING-VALUE,combo-numericstring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,NUMERICSTRING-VALUE,combo-numericstring-value.asn1,False,N/A
+esnacc,Type,NUMERICSTRING-VALUE,combo-numericstring-value.asn1,True,BER
+rasn,Type,NUMERICSTRING-VALUE,combo-numericstring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,NUMERICSTRING-VALUE,combo-numericstring-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,OCTET STRING,combo-octetstring-content-size.asn1,False,N/A
+asn1scc,Constraint,OCTET STRING,combo-octetstring-content-size.asn1,False,N/A
+esnacc,Constraint,OCTET STRING,combo-octetstring-content-size.asn1,False,N/A
+rasn,Constraint,OCTET STRING,combo-octetstring-content-size.asn1,False,N/A
+asn1tools,Constraint,OCTET STRING,combo-octetstring-content-size.asn1,False,N/A
+asn1c,Type,OCTETSTRING-CONTENT,combo-octetstring-content.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,OCTETSTRING-CONTENT,combo-octetstring-content.asn1,False,N/A
+esnacc,Type,OCTETSTRING-CONTENT,combo-octetstring-content.asn1,True,BER
+rasn,Type,OCTETSTRING-CONTENT,combo-octetstring-content.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,OCTETSTRING-CONTENT,combo-octetstring-content.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,OCTETSTRING-ENCODEDBY,combo-octetstring-encodedby.asn1,False,N/A
+asn1scc,Type,OCTETSTRING-ENCODEDBY,combo-octetstring-encodedby.asn1,False,N/A
+esnacc,Type,OCTETSTRING-ENCODEDBY,combo-octetstring-encodedby.asn1,False,N/A
+rasn,Type,OCTETSTRING-ENCODEDBY,combo-octetstring-encodedby.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,OCTETSTRING-ENCODEDBY,combo-octetstring-encodedby.asn1,False,N/A
+asn1c,Constraint,OCTET STRING,combo-octetstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,OCTET STRING,combo-octetstring-size.asn1,True,UPER
+esnacc,Constraint,OCTET STRING,combo-octetstring-size.asn1,True,BER
+rasn,Constraint,OCTET STRING,combo-octetstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,OCTET STRING,combo-octetstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,OCTET STRING,combo-octetstring-sizerange.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,OCTET STRING,combo-octetstring-sizerange.asn1,True,UPER
+esnacc,Constraint,OCTET STRING,combo-octetstring-sizerange.asn1,True,BER
+rasn,Constraint,OCTET STRING,combo-octetstring-sizerange.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,OCTET STRING,combo-octetstring-sizerange.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,PrintableString,combo-printablestring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,PrintableString,combo-printablestring-size.asn1,False,N/A
+esnacc,Constraint,PrintableString,combo-printablestring-size.asn1,True,BER
+rasn,Constraint,PrintableString,combo-printablestring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,PrintableString,combo-printablestring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,PrintableString,combo-printablestring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,PrintableString,combo-printablestring-value.asn1,False,N/A
+esnacc,Constraint,PrintableString,combo-printablestring-value.asn1,True,BER
+rasn,Constraint,PrintableString,combo-printablestring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,PrintableString,combo-printablestring-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,REAL,combo-real-multirange.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,REAL,combo-real-multirange.asn1,True,UPER
+esnacc,Constraint,REAL,combo-real-multirange.asn1,False,N/A
+rasn,Constraint,REAL,combo-real-multirange.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,REAL,combo-real-multirange.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,REAL,combo-real-range.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,REAL,combo-real-range.asn1,True,UPER
+esnacc,Constraint,REAL,combo-real-range.asn1,False,N/A
+rasn,Constraint,REAL,combo-real-range.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,REAL,combo-real-range.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SEQUENCE-DEFAULT,combo-sequence-default.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SEQUENCE-DEFAULT,combo-sequence-default.asn1,False,N/A
+esnacc,Type,SEQUENCE-DEFAULT,combo-sequence-default.asn1,True,BER
+rasn,Type,SEQUENCE-DEFAULT,combo-sequence-default.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SEQUENCE-DEFAULT,combo-sequence-default.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SEQUENCE-EXTENSIBLE,combo-sequence-extensible.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SEQUENCE-EXTENSIBLE,combo-sequence-extensible.asn1,False,N/A
+esnacc,Type,SEQUENCE-EXTENSIBLE,combo-sequence-extensible.asn1,False,N/A
+rasn,Type,SEQUENCE-EXTENSIBLE,combo-sequence-extensible.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SEQUENCE-EXTENSIBLE,combo-sequence-extensible.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SEQUENCE-OPTIONAL-CONSTRAINT,combo-sequence-optional-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SEQUENCE-OPTIONAL-CONSTRAINT,combo-sequence-optional-constraint.asn1,False,N/A
+esnacc,Type,SEQUENCE-OPTIONAL-CONSTRAINT,combo-sequence-optional-constraint.asn1,True,BER
+rasn,Type,SEQUENCE-OPTIONAL-CONSTRAINT,combo-sequence-optional-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SEQUENCE-OPTIONAL-CONSTRAINT,combo-sequence-optional-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SEQUENCEOF-SIZE,combo-sequenceof-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SEQUENCEOF-SIZE,combo-sequenceof-size.asn1,True,UPER
+esnacc,Type,SEQUENCEOF-SIZE,combo-sequenceof-size.asn1,True,BER
+rasn,Type,SEQUENCEOF-SIZE,combo-sequenceof-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SEQUENCEOF-SIZE,combo-sequenceof-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SET-DEFAULT,combo-set-default.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SET-DEFAULT,combo-set-default.asn1,False,N/A
+esnacc,Type,SET-DEFAULT,combo-set-default.asn1,True,BER
+rasn,Type,SET-DEFAULT,combo-set-default.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SET-DEFAULT,combo-set-default.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SET-WITHCOMPONENT,combo-set-withcomponent.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SET-WITHCOMPONENT,combo-set-withcomponent.asn1,False,N/A
+esnacc,Type,SET-WITHCOMPONENT,combo-set-withcomponent.asn1,True,BER
+rasn,Type,SET-WITHCOMPONENT,combo-set-withcomponent.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SET-WITHCOMPONENT,combo-set-withcomponent.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,SETOF-SIZE,combo-setof-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,SETOF-SIZE,combo-setof-size.asn1,False,N/A
+esnacc,Type,SETOF-SIZE,combo-setof-size.asn1,True,BER
+rasn,Type,SETOF-SIZE,combo-setof-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,SETOF-SIZE,combo-setof-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,STRING-SIZE-VALUE,combo-string-size-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,STRING-SIZE-VALUE,combo-string-size-value.asn1,False,N/A
+esnacc,Type,STRING-SIZE-VALUE,combo-string-size-value.asn1,False,N/A
+rasn,Type,STRING-SIZE-VALUE,combo-string-size-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,STRING-SIZE-VALUE,combo-string-size-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,T61STRING-SIZE,combo-t61string-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,T61STRING-SIZE,combo-t61string-size.asn1,False,N/A
+esnacc,Type,T61STRING-SIZE,combo-t61string-size.asn1,True,BER
+rasn,Type,T61STRING-SIZE,combo-t61string-size.asn1,False,N/A
+asn1tools,Type,T61STRING-SIZE,combo-t61string-size.asn1,False,N/A
+asn1c,Type,T61STRING-VALUE,combo-t61string-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,T61STRING-VALUE,combo-t61string-value.asn1,False,N/A
+esnacc,Type,T61STRING-VALUE,combo-t61string-value.asn1,True,BER
+rasn,Type,T61STRING-VALUE,combo-t61string-value.asn1,False,N/A
+asn1tools,Type,T61STRING-VALUE,combo-t61string-value.asn1,False,N/A
+asn1c,Type,TAGGED-CONSTRAINT,combo-tagged-constraint.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,TAGGED-CONSTRAINT,combo-tagged-constraint.asn1,True,UPER
+esnacc,Type,TAGGED-CONSTRAINT,combo-tagged-constraint.asn1,True,BER
+rasn,Type,TAGGED-CONSTRAINT,combo-tagged-constraint.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,TAGGED-CONSTRAINT,combo-tagged-constraint.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,TELEXSTRING-SIZE,combo-telexstring-size.asn1,False,N/A
+asn1scc,Type,TELEXSTRING-SIZE,combo-telexstring-size.asn1,False,N/A
+esnacc,Type,TELEXSTRING-SIZE,combo-telexstring-size.asn1,False,N/A
+rasn,Type,TELEXSTRING-SIZE,combo-telexstring-size.asn1,False,N/A
+asn1tools,Type,TELEXSTRING-SIZE,combo-telexstring-size.asn1,False,N/A
+asn1c,Type,TELEXSTRING-VALUE,combo-telexstring-value.asn1,False,N/A
+asn1scc,Type,TELEXSTRING-VALUE,combo-telexstring-value.asn1,False,N/A
+esnacc,Type,TELEXSTRING-VALUE,combo-telexstring-value.asn1,False,N/A
+rasn,Type,TELEXSTRING-VALUE,combo-telexstring-value.asn1,False,N/A
+asn1tools,Type,TELEXSTRING-VALUE,combo-telexstring-value.asn1,False,N/A
+asn1c,Constraint,UniversalString,combo-universalstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,UniversalString,combo-universalstring-size.asn1,False,N/A
+esnacc,Constraint,UniversalString,combo-universalstring-size.asn1,True,BER
+rasn,Constraint,UniversalString,combo-universalstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,UniversalString,combo-universalstring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,UniversalString,combo-universalstring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,UniversalString,combo-universalstring-value.asn1,False,N/A
+esnacc,Constraint,UniversalString,combo-universalstring-value.asn1,True,BER
+rasn,Constraint,UniversalString,combo-universalstring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,UniversalString,combo-universalstring-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,UTF8String,combo-utf8string-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,UTF8String,combo-utf8string-size.asn1,False,N/A
+esnacc,Constraint,UTF8String,combo-utf8string-size.asn1,True,BER
+rasn,Constraint,UTF8String,combo-utf8string-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,UTF8String,combo-utf8string-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,UTF8String,combo-utf8string-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,UTF8String,combo-utf8string-value.asn1,False,N/A
+esnacc,Constraint,UTF8String,combo-utf8string-value.asn1,True,BER
+rasn,Constraint,UTF8String,combo-utf8string-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,UTF8String,combo-utf8string-value.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Type,VIDEOTEXSTRING-SIZE,combo-videotexstring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,VIDEOTEXSTRING-SIZE,combo-videotexstring-size.asn1,False,N/A
+esnacc,Type,VIDEOTEXSTRING-SIZE,combo-videotexstring-size.asn1,False,N/A
+rasn,Type,VIDEOTEXSTRING-SIZE,combo-videotexstring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,VIDEOTEXSTRING-SIZE,combo-videotexstring-size.asn1,False,N/A
+asn1c,Type,VIDEOTEXSTRING-VALUE,combo-videotexstring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Type,VIDEOTEXSTRING-VALUE,combo-videotexstring-value.asn1,False,N/A
+esnacc,Type,VIDEOTEXSTRING-VALUE,combo-videotexstring-value.asn1,False,N/A
+rasn,Type,VIDEOTEXSTRING-VALUE,combo-videotexstring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Type,VIDEOTEXSTRING-VALUE,combo-videotexstring-value.asn1,False,N/A
+asn1c,Constraint,VisibleString,combo-visiblestring-size.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,VisibleString,combo-visiblestring-size.asn1,False,N/A
+esnacc,Constraint,VisibleString,combo-visiblestring-size.asn1,True,BER
+rasn,Constraint,VisibleString,combo-visiblestring-size.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,VisibleString,combo-visiblestring-size.asn1,True,UPER/BER/XER/APER/OER/JER
+asn1c,Constraint,VisibleString,combo-visiblestring-value.asn1,True,UPER/BER/APER/OER
+asn1scc,Constraint,VisibleString,combo-visiblestring-value.asn1,False,N/A
+esnacc,Constraint,VisibleString,combo-visiblestring-value.asn1,True,BER
+rasn,Constraint,VisibleString,combo-visiblestring-value.asn1,True,UPER/BER/APER/OER
+asn1tools,Constraint,VisibleString,combo-visiblestring-value.asn1,True,UPER/BER/XER/APER/OER/JER

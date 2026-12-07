@@ -1,0 +1,10 @@
+DurationTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DURATION TYPE
+-- Tests DURATION (X.680:2015 clause 38, useful time type, universal tag 34)
+-- ========================================
+
+TestDuration ::= DURATION
+
+END

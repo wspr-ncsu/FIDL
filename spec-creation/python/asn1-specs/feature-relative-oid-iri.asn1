@@ -1,0 +1,12 @@
+RelativeOidIriTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- RELATIVE-OID-IRI TYPE
+-- Tests RELATIVE-OID-IRI (X.680 35, universal tag 36)
+-- Relative form of the IRI object identifier notation
+-- ========================================
+
+TestRelativeOidIri ::= RELATIVE-OID-IRI
+testRelativeOidIri RELATIVE-OID-IRI ::= "Registration-Authority/19785.CBEFF"
+
+END

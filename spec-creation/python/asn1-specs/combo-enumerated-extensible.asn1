@@ -1,0 +1,15 @@
+EnumeratedExtensibleComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- ENUMERATED WITH EXTENSIBLE CONSTRAINT COMBINATION
+-- Tests ENUMERATED with extensible syntax for future additions
+-- ========================================
+
+TestEnumeratedExtensible ::= ENUMERATED { 
+    red(0), 
+    green(1), 
+    blue(2),
+    ...
+}
+
+END

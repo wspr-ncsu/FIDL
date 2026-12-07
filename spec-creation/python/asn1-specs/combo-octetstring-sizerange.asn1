@@ -1,0 +1,10 @@
+OctetStringSizeRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OCTET STRING WITH SIZE RANGE CONSTRAINT COMBINATION
+-- Tests OCTET STRING with flexible size range constraint
+-- ========================================
+
+TestOctetStringSizeRange ::= OCTET STRING (SIZE(1..32))
+
+END

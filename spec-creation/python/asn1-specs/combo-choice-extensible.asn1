@@ -1,0 +1,15 @@
+ChoiceExtensibleComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- CHOICE WITH EXTENSION MARKER COMBINATION
+-- Tests an extensible CHOICE. The generated combo-choice-extensible.c/.h
+-- were checked in without this source file
+-- ========================================
+
+TestChoiceExtensible ::= CHOICE {
+    number  INTEGER,
+    flag    BOOLEAN,
+    ...
+}
+
+END

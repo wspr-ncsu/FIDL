@@ -1,0 +1,11 @@
+InstanceOfTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INSTANCE OF TYPE
+-- Tests INSTANCE OF (X.681 Annex C) over the TYPE-IDENTIFIER useful class
+-- Expands to a SEQUENCE of an OBJECT IDENTIFIER and an open type
+-- ========================================
+
+TestInstanceOf ::= INSTANCE OF TYPE-IDENTIFIER
+
+END

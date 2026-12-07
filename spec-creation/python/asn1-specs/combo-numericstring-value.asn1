@@ -1,0 +1,10 @@
+NumericStringValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- NumericString WITH VALUE CONSTRAINT COMBINATION
+-- Tests NumericString with numeric character value constraint combination
+-- ========================================
+
+TestNumericStringWithValue ::= NumericString (FROM("0".."9" | " "))
+
+END

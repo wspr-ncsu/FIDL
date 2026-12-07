@@ -1,0 +1,1231 @@
+{
+  "metadata": {
+    "compilers": [
+      "protobuf_c",
+      "protobuf_cpp",
+      "protobuf_python",
+      "protobuf_prost",
+      "protobuf_go"
+    ],
+    "date": "2026-04-11T15:45:52.594366",
+    "encoding": "protobuf",
+    "total_specs": 35
+  },
+  "results": {
+    "feature-bytes.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-bytes"
+    },
+    "feature-deprecated.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-deprecated"
+    },
+    "feature-empty-message.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-empty-message"
+    },
+    "feature-enum-alias.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-enum-alias"
+    },
+    "feature-enum-negative.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-enum-negative"
+    },
+    "feature-enum.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-enum"
+    },
+    "feature-fixed.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-fixed"
+    },
+    "feature-import-base.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-import-base"
+    },
+    "feature-import-public.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": "ninja build failed: [code=1] CMakeFiles/build_go_PublicReexportContainer /data/git/idl-diff/protobuf/output/feature-import-public/build/CMakeFiles/build_go_PublicReexportContainer; [code=1] CMakeFiles/build_go_PublicReexportMessage /data/git/idl-diff/protobuf/output/feature-import-public/build/CMakeFiles/build_go_PublicReexportMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_prost": {
+          "error": "ninja build failed: [code=101] CMakeFiles/build_prost_PublicReexportMessage /data/git/idl-diff/protobuf/output/feature-import-public/build/CMakeFiles/build_prost_PublicReexportMessage; [code=101] CMakeFiles/build_prost_PublicReexportContainer /data/git/idl-diff/protobuf/output/feature-import-public/build/CMakeFiles/build_prost_PublicReexportContainer",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-import-public"
+    },
+    "feature-import.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": "ninja build failed: [code=1] CMakeFiles/build_go_ImportContainer /data/git/idl-diff/protobuf/output/feature-import/build/CMakeFiles/build_go_ImportContainer; [code=1] CMakeFiles/build_go_ImportMessage /data/git/idl-diff/protobuf/output/feature-import/build/CMakeFiles/build_go_ImportMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_prost": {
+          "error": "ninja build failed: [code=101] CMakeFiles/build_prost_ImportContainer /data/git/idl-diff/protobuf/output/feature-import/build/CMakeFiles/build_prost_ImportContainer; [code=101] CMakeFiles/build_prost_ImportMessage /data/git/idl-diff/protobuf/output/feature-import/build/CMakeFiles/build_prost_ImportMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-import"
+    },
+    "feature-json-name.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-json-name"
+    },
+    "feature-large-fieldnum.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-large-fieldnum"
+    },
+    "feature-map.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-map"
+    },
+    "feature-multi-message.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-multi-message"
+    },
+    "feature-mutual-recursive.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-mutual-recursive"
+    },
+    "feature-nested-enum.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "ninja build failed: [code=1] CMakeFiles/protobuf_c_derecode_InnerMessage.dir/protobuf_c/protobuf_c_InnerMessage.c.o",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-nested-enum"
+    },
+    "feature-nested.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "ninja build failed: [code=1] CMakeFiles/protobuf_c_derecode_DeepNested.dir/protobuf_c/protobuf_c_DeepNested.c.o",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-nested"
+    },
+    "feature-oneof.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-oneof"
+    },
+    "feature-optional.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "protoc generation failed",
+          "stage": "protoc",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-optional"
+    },
+    "feature-packed.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-packed"
+    },
+    "feature-proto2-extensions.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "ninja build failed: [code=1] CMakeFiles/protobuf_c_derecode_ExtendableMessage.dir/generated/feature-proto2-extensions.pb-c.c.o; [code=1] CMakeFiles/protobuf_c_derecode_ExtensionHolder.dir/generated/feature-proto2-extensions.pb-c.c.o; [code=1] CMakeFiles/protobuf_c_derecode_ContainerMessage.dir/generated/feature-proto2-extensions.pb-c.c.o",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-proto2-extensions"
+    },
+    "feature-proto2-group.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "protoc generation failed",
+          "stage": "protoc",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-proto2-group"
+    },
+    "feature-proto2-required.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-proto2-required"
+    },
+    "feature-recursive.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-recursive"
+    },
+    "feature-repeated.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-repeated"
+    },
+    "feature-reserved.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-reserved"
+    },
+    "feature-service.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-service"
+    },
+    "feature-string.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-string"
+    },
+    "feature-varint.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-varint"
+    },
+    "feature-wkt-any.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": "ninja build failed: [code=101] CMakeFiles/build_prost_AnyMessage /data/git/idl-diff/protobuf/output/feature-wkt-any/build/CMakeFiles/build_prost_AnyMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-wkt-any"
+    },
+    "feature-wkt-empty.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "ninja build failed: [code=1] CMakeFiles/protobuf_c_derecode_EmptyUser.dir/generated/feature-wkt-empty.pb-c.c.o; [code=1] CMakeFiles/protobuf_c_derecode_EmptyUser.dir/protobuf_c/protobuf_c_EmptyUser.c.o",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-wkt-empty"
+    },
+    "feature-wkt-fieldmask.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": "ninja build failed: [code=101] CMakeFiles/build_prost_FieldMaskMessage /data/git/idl-diff/protobuf/output/feature-wkt-fieldmask/build/CMakeFiles/build_prost_FieldMaskMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-wkt-fieldmask"
+    },
+    "feature-wkt-struct.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": "ninja build failed: [code=101] CMakeFiles/build_prost_StructMessage /data/git/idl-diff/protobuf/output/feature-wkt-struct/build/CMakeFiles/build_prost_StructMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-wkt-struct"
+    },
+    "feature-wkt-timestamp.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": "ninja build failed: [code=101] CMakeFiles/build_prost_TimestampMessage /data/git/idl-diff/protobuf/output/feature-wkt-timestamp/build/CMakeFiles/build_prost_TimestampMessage",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-wkt-timestamp"
+    },
+    "feature-wkt-wrappers.proto": {
+      "build_script_returncode": 0,
+      "compiler_results": {
+        "protobuf_c": {
+          "error": "ninja build failed: [code=1] CMakeFiles/protobuf_c_derecode_WrappersMessage.dir/generated/feature-wkt-wrappers.pb-c.c.o; [code=1] CMakeFiles/protobuf_c_derecode_WrappersMessage.dir/protobuf_c/protobuf_c_WrappersMessage.c.o",
+          "stage": "build",
+          "success": false
+        },
+        "protobuf_cpp": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_go": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_prost": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        },
+        "protobuf_python": {
+          "error": null,
+          "stage": "protoc",
+          "success": true
+        }
+      },
+      "output_dir": "/data/git/idl-diff/protobuf/output/feature-wkt-wrappers"
+    }
+  },
+  "summary": {
+    "failed_specs": [
+      {
+        "failed_compilers": [
+          "protobuf_prost",
+          "protobuf_go"
+        ],
+        "spec": "feature-import-public.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_prost",
+          "protobuf_go"
+        ],
+        "spec": "feature-import.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-nested-enum.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-nested.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-optional.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-proto2-extensions.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-proto2-group.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_prost"
+        ],
+        "spec": "feature-wkt-any.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-wkt-empty.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_prost"
+        ],
+        "spec": "feature-wkt-fieldmask.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_prost"
+        ],
+        "spec": "feature-wkt-struct.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_prost"
+        ],
+        "spec": "feature-wkt-timestamp.proto"
+      },
+      {
+        "failed_compilers": [
+          "protobuf_c"
+        ],
+        "spec": "feature-wkt-wrappers.proto"
+      }
+    ],
+    "per_compiler": {
+      "protobuf_c": {
+        "failed_specs": [
+          "feature-nested-enum.proto",
+          "feature-nested.proto",
+          "feature-optional.proto",
+          "feature-proto2-extensions.proto",
+          "feature-proto2-group.proto",
+          "feature-wkt-empty.proto",
+          "feature-wkt-wrappers.proto"
+        ],
+        "success_count": 28,
+        "total": 35
+      },
+      "protobuf_cpp": {
+        "failed_specs": [],
+        "success_count": 35,
+        "total": 35
+      },
+      "protobuf_go": {
+        "failed_specs": [
+          "feature-import-public.proto",
+          "feature-import.proto"
+        ],
+        "success_count": 33,
+        "total": 35
+      },
+      "protobuf_prost": {
+        "failed_specs": [
+          "feature-import-public.proto",
+          "feature-import.proto",
+          "feature-wkt-any.proto",
+          "feature-wkt-fieldmask.proto",
+          "feature-wkt-struct.proto",
+          "feature-wkt-timestamp.proto"
+        ],
+        "success_count": 29,
+        "total": 35
+      },
+      "protobuf_python": {
+        "failed_specs": [],
+        "success_count": 35,
+        "total": 35
+      }
+    },
+    "total_specs": 35
+  }
+}

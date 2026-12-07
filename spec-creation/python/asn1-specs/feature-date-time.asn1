@@ -1,0 +1,10 @@
+DateTimeTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DATE-TIME TYPE
+-- Tests DATE-TIME (X.680:2015 clause 38, useful time type, universal tag 33)
+-- ========================================
+
+TestDateTime ::= DATE-TIME
+
+END

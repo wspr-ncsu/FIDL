@@ -1,0 +1,10 @@
+// Feature test: Bytes type
+// Tests protobuf bytes fields (length-delimited, arbitrary binary data).
+syntax = "proto3";
+
+package feature_bytes;
+
+message BytesMessage {
+  bytes single_bytes = 1;
+  repeated bytes bytes_list = 2;
+}

@@ -1,0 +1,14 @@
+SetTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SET TYPE TESTING
+-- Tests basic set functionality
+-- ========================================
+
+TestSet ::= SET {
+    field1 INTEGER,
+    field2 BOOLEAN,
+    field3 UTF8String
+}
+
+END

@@ -1,0 +1,19 @@
+// Feature test: Cross-file import
+// Tests that compilers correctly resolve types defined in another .proto file
+// via a regular (non-public) import statement.
+syntax = "proto3";
+
+package feature_import;
+
+import "feature-import-base.proto";
+
+message ImportMessage {
+  feature_import_base.BaseMessage base        = 1;
+  string                          local_field = 2;
+  int32                           count       = 3;
+}
+
+message ImportContainer {
+  repeated ImportMessage            items    = 1;
+  feature_import_base.BaseResponse  response = 2;
+}

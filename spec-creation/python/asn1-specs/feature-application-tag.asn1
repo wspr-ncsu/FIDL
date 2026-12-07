@@ -1,0 +1,10 @@
+ApplicationTagTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- APPLICATION TAG TESTING
+-- Tests application-specific tagging
+-- ========================================
+
+TestApplicationTag ::= [APPLICATION 1] INTEGER
+
+END

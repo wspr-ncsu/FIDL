@@ -1,0 +1,15 @@
+SetDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SET WITH DEFAULT VALUES COMBINATION
+-- Tests SET with default value assignments
+-- ========================================
+
+TestSetDefault ::= SET {
+    mandatoryField  INTEGER,
+    defaultField    INTEGER DEFAULT 100,
+    anotherDefault  BOOLEAN DEFAULT FALSE,
+    stringDefault   UTF8String DEFAULT "default"
+}
+
+END

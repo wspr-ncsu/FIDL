@@ -1,0 +1,11 @@
+ObjectIdentifierTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OBJECT IDENTIFIER TYPE TESTING
+-- Tests basic object identifier functionality
+-- ========================================
+
+subtest OBJECT IDENTIFIER ::= { 20 }
+testOID OBJECT IDENTIFIER ::= { 1 2 subtest 30 }
+
+END

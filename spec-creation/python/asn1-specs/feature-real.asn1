@@ -1,0 +1,10 @@
+RealTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- REAL TYPE TESTING
+-- Tests basic real (floating point) functionality
+-- ========================================
+
+TestReal ::= REAL
+
+END

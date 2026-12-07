@@ -1,0 +1,16 @@
+[package]
+name = "secondary_prost"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+prost = "0.14"
+prost-types = "0.14"
+libc = "0.2"
+afl = "0.18"
+
+[features]
+debug_print = []
+
+[build-dependencies]
+prost-build = "0.14"

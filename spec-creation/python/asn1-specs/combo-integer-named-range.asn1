@@ -1,0 +1,14 @@
+IntegerNamedConstraintComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH NAMED VALUE AND RANGE CONSTRAINTS COMBINATION
+-- Tests INTEGER with both named values and range constraints
+-- ========================================
+
+TestIntegerNamedConstraint ::= INTEGER {
+    low(0),
+    medium(50),
+    high(100)
+} (0..100)
+
+END

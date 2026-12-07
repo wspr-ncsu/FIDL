@@ -1,0 +1,80 @@
+# Harness Automation Configuration
+# This is an example configuration file for the differential fuzzing harness automation tool
+# Copy this file to 'harness_config.toml' and customize for your setup
+
+[fuzzing]
+# Maximum executions without new feedback before stopping
+# Default: 500000
+max_executions = 500000
+
+# Maximum number of times to restart a crashed secondary process
+# Default: 5
+max_restart_attempts = 3
+
+# Maximum wall-clock time per job in seconds
+# Default: 129600 (1.5 days)
+max_time_secs = 129600
+
+# Disable structure-aware custom mutator (use havoc-only mutations for baseline comparison)
+# Default: false
+disable_custom_mutator = false
+
+# Disable differential result feedback as a fuzzer interestingness signal
+# Default: false
+disable_differential_feedback = false
+
+fuzzer_path = "/data/git/differential_harness/forkserver/target/release/differential_harness"
+
+# Directory containing ASN.1 specification files
+# Used to resolve the {asn1_file} placeholder by searching for "TypeName ::=" in .asn1 files
+asn1_specs_dir = "/data/git/idl-diff/python/simplified_specs"
+
+# Path to seeds directory for initial corpus
+# Default: "/data/git/differential_harness/forkserver/seeds"
+seeds_dir = "/data/git/differential_harness/forkserver/seeds"
+
+# Path to Python executable for asn1tools validation
+# Used to verify that asn1tools can load ASN.1 spec files before including them in jobs
+python_path = "/data/git/idl-diff/harness/venv/bin/python"
+
+# Define secondary implementations
+# ASN.1 types are auto-discovered from the inventory - no need to list them!
+# The {type}, {encoding}, and {asn1_file} placeholders will be replaced at runtime
+# Example: "/path/to/asn1c_{type}_{encoding}" becomes "/path/to/asn1c_WLANName_uper"
+#
+# IMPORTANT: Each secondary must declare which encoding rules it supports.
+# Only type+encoding combinations with 2+ available secondaries will be fuzzed.
+#
+# Encoding rules:
+# - uper: Unaligned Packed Encoding Rules (PER)
+# - ber:  Basic Encoding Rules
+# - der:  Distinguished Encoding Rules
+# - aper: Aligned Packed Encoding Rules (PER)
+#
+# Placeholders:
+# - {type}:     The ASN.1 type name (e.g., "WLANName")
+# - {encoding}: The encoding rule (e.g., "uper", "ber")
+# - {asn1_file}: The full path to the .asn1 file containing the type definition
+#                (resolved by searching asn1_specs_dir for "TypeName ::=")
+
+[[secondaries]]
+name = "asn1c"
+path = "/data/git/idl-diff/harness/build/asn1c_derecode_{type}_{encoding}"
+encodings = ["uper", "ber", "oer", "aper", "xer", "jer"]
+
+[[secondaries]]
+name = "rasn"
+path = "/data/git/idl-diff/harness/rasn/target/release/rasn_{type}_{encoding}"
+encodings = ["uper", "ber", "oer", "aper", "xer", "jer"]
+
+[[secondaries]]
+name = "asn1scc"
+path = "/data/git/idl-diff/harness/build/asn1scc_derecode_{type}_{encoding}"
+# asn1scc only supports PER encodings (UPER and APER)
+encodings = ["uper"]
+
+[[secondaries]]
+name = "asn1tools"
+path = "python /data/git/idl-diff/harness/asn1tools/secondary_asn1tools.py {asn1_file} {encoding} {type}"
+# Python asn1tools supports UPER and BER
+encodings = ["uper", "ber", "oer", "xer", "jer"]

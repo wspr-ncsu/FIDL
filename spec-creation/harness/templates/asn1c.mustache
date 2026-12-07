@@ -1,0 +1,403 @@
+#include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+
+#include <asn_application.h>
+#include "{{original_structure_name}}.h"
+{{#is_xer}}
+#include <xer_encoder.h>
+{{/is_xer}}
+{{#is_jer}}
+#include <jer_encoder.h>
+{{/is_jer}}
+
+{{#is_xer}}
+/* XER encode-to-buffer wrapper using callback */
+struct xer_buffer_s {
+    char *buffer;
+    size_t buffer_size;
+    size_t offset;
+};
+
+static int xer_buffer_cb(const void *data, size_t size, void *app_key) {
+    struct xer_buffer_s *xb = (struct xer_buffer_s *)app_key;
+    if (xb->offset + size > xb->buffer_size) return -1;
+    memcpy(xb->buffer + xb->offset, data, size);
+    xb->offset += size;
+    return 0;
+}
+
+static asn_enc_rval_t xer_encode_to_buffer_wrapper(asn_TYPE_descriptor_t *td,
+    void *sptr, void *buffer, size_t buffer_size) {
+    struct xer_buffer_s xb = { buffer, buffer_size, 0 };
+    asn_enc_rval_t er = xer_encode(td, sptr, XER_F_BASIC, xer_buffer_cb, &xb);
+    if (er.encoded >= 0) er.encoded = xb.offset;
+    return er;
+}
+{{/is_xer}}
+
+{{#is_jer}}
+/* JER encode-to-buffer wrapper using callback */
+struct jer_buffer_s {
+    char *buffer;
+    size_t buffer_size;
+    size_t offset;
+};
+
+static int jer_buffer_cb(const void *data, size_t size, void *app_key) {
+    struct jer_buffer_s *jb = (struct jer_buffer_s *)app_key;
+    if (jb->offset + size > jb->buffer_size) return -1;
+    memcpy(jb->buffer + jb->offset, data, size);
+    jb->offset += size;
+    return 0;
+}
+
+static asn_enc_rval_t jer_encode_to_buffer_wrapper(asn_TYPE_descriptor_t *td,
+    void *sptr, void *buffer, size_t buffer_size) {
+    struct jer_buffer_s jb = { buffer, buffer_size, 0 };
+    asn_enc_rval_t er = jer_encode(td, sptr, 2, jer_buffer_cb, &jb);
+    if (er.encoded >= 0) er.encoded = jb.offset;
+    return er;
+}
+{{/is_jer}}
+
+// Communication protocol constants
+#define BEGIN_DECODE 0x00
+#define REENCODE_SUCCESS 0x01
+#define DECODE_FAIL 0x02
+#define REENCODE_FAIL 0x03
+#define BEGIN_ORACLE 0x04
+#define ORACLE_CMP_UNKNOWN 0x05
+#define ORACLE_DECODE_FAIL 0x06
+#define ORACLE_CMP_FAIL 0x07
+#define ORACLE_SUCCESS 0x08
+
+#define SHMEM_BUF_LEN 1000000
+
+#define DEBUG 0
+
+int main(int argc, char *argv[]) {
+
+    // Check if example mode is requested via CLI argument
+    if (argc > 1 && strcmp(argv[1], "--example") == 0) {
+        // Example encoding mode - create sample message and write to file
+        {{structure_name}}_t *decoded = calloc(1, sizeof({{structure_name}}_t));
+        if (!decoded) {
+            fprintf(stderr, "Failed to allocate memory for example message\n");
+            return 1;
+        }
+
+        {{#fields}}
+        // decoded{{name}} = {{&value}};
+        {{/fields}}
+
+        // Encode the example message
+        unsigned char payload_data[SHMEM_BUF_LEN];
+        asn_enc_rval_t encode_ret = {{&encoding_function}}
+
+        if (encode_ret.encoded < 0) {
+#if DEBUG == 1
+            fprintf(stderr, "Error encoding example message: %ld\n", encode_ret.encoded);
+#endif
+            free(decoded);
+            return 1;
+        }
+
+        // Convert bits to bytes
+        ssize_t encoded_bytes = (encode_ret.encoded{{&bit_to_byte}}
+
+        // Write to file
+        FILE *output_file = fopen("example_message.bin", "wb");
+        if (!output_file) {
+#if DEBUG == 1
+            fprintf(stderr, "Failed to open output file: %s\n", strerror(errno));
+#endif
+            free(decoded);
+            return 1;
+        }
+
+        size_t written = fwrite(payload_data, 1, encoded_bytes, output_file);
+        fclose(output_file);
+
+        if (written != (size_t)encoded_bytes) {
+#if DEBUG == 1
+            fprintf(stderr, "Failed to write complete message to file\n");
+#endif
+            free(decoded);
+            return 1;
+        }
+
+        // Print the encoded payload
+#if DEBUG == 1
+        fprintf(stderr, "Created example message (%zd bytes) in example_message.bin: ", encoded_bytes);
+        for (ssize_t i = 0; i < encoded_bytes; i++) {
+            fprintf(stderr, "%02x ", payload_data[i]);
+        }
+        fprintf(stderr, "\n");
+#endif
+
+        free(decoded);
+        return 0;
+    }
+
+    // Default shared memory mode
+    // Get environment variables set by coordinator
+    char *shmem_fd_str = getenv("IDLDIFF_SHMEM");
+    char *notify_fd_str = getenv("IDLDIFF_NOTIFY");
+
+#if DEBUG == 1
+    fprintf(stderr, "shmem_fd_str: %s\n", shmem_fd_str);
+    fprintf(stderr, "notify_fd_str: %s\n", notify_fd_str);
+#endif
+
+    if (!shmem_fd_str || !notify_fd_str) {
+#if DEBUG == 1
+        fprintf(stderr, "Required environment variables not set\n");
+#endif
+        return 1;
+    }
+
+    int shmem_fd = atoi(shmem_fd_str);
+    int notify_fd = atoi(notify_fd_str);
+
+    // Map shared memory (8 bytes for length + buffer)
+    void *mm = mmap(NULL, SHMEM_BUF_LEN + 8, PROT_READ | PROT_WRITE, MAP_SHARED, shmem_fd, 0);
+    if (mm == MAP_FAILED) {
+#if DEBUG == 1
+        fprintf(stderr, "mmap failed: %s\n", strerror(errno));
+#endif
+        return 1;
+    }
+
+    uint64_t *payload_len = (uint64_t *)mm;
+    unsigned char *payload_data = ((unsigned char *)mm) + 8;
+
+    {{structure_name}}_t *decoded = NULL;
+
+    // Main communication loop
+    while (1) {
+        unsigned char notify_val;
+        ssize_t read_ret = read(notify_fd, &notify_val, 1);
+
+        if (read_ret == 0) {
+            // EOF - parent process died
+            break;
+        }
+        if (read_ret < 0) {
+#if DEBUG == 1
+            fprintf(stderr, "read from notify_fd failed: %s\n", strerror(errno));
+#endif
+            break;
+        }
+
+        switch (notify_val) {
+            case BEGIN_DECODE: {
+
+                // Free any previous decoded structure and allocate a fresh one
+                decoded = calloc(1, sizeof({{structure_name}}_t));
+                if (!decoded) {
+#if DEBUG == 1
+                    fprintf(stderr, "Memory allocation failed\n");
+#endif
+                    notify_val = DECODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                // Print each byte of the payload for debugging
+                // FILE *debug_file = fopen("debug.log", "a");
+                // if (debug_file) {
+                //     fprintf(debug_file, "Input payload (%lu bytes): ", *payload_len);
+                //     for (uint64_t i = 0; i < *payload_len; i++) {
+                //         fprintf(debug_file, "%02x ", payload_data[i]);
+                //     }
+                //     fprintf(debug_file, "\n");
+                //     fclose(debug_file);
+                // }
+
+                asn_dec_rval_t decode_ret = {{&decoding_function}}
+                //asn_dec_rval_t decode_ret = ber_decode(0, &asn_DEF_Message, (void **)&decoded,
+                //                                       payload_data, *payload_len);
+
+                if (decode_ret.code != RC_OK) {
+#if DEBUG == 1
+                    fprintf(stderr, "Error decoding payload, code: %d\n", decode_ret.code);
+#endif
+                    notify_val = DECODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+
+                    break;
+                }
+
+                #if DEBUG == 1
+				asn_fprint(stdout, &asn_DEF_{{structure_name}}, decoded);
+				#endif
+
+                // Re-encode the message
+                asn_enc_rval_t encode_ret = {{&encoding_function}}
+
+                if (encode_ret.encoded < 0) {
+#if DEBUG == 1
+                    fprintf(stderr, "Error re-encoding payload\n");
+#endif
+                    notify_val = REENCODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                // Convert bits to bytes
+                ssize_t encoded_bytes = (encode_ret.encoded{{&bit_to_byte}}
+
+                // Update payload length
+                *payload_len = encoded_bytes;
+
+                // Print the encoded payload
+#if DEBUG == 1
+                fprintf(stderr, "Encoded payload (%zd bytes): ", encoded_bytes);
+                for (ssize_t i = 0; i < encoded_bytes; i++) {
+                    fprintf(stderr, "%02x ", payload_data[i]);
+                }
+                fprintf(stderr, "\n");
+#endif
+
+                notify_val = REENCODE_SUCCESS;
+                write(notify_fd, &notify_val, 1);
+                break;
+            }
+
+            case BEGIN_ORACLE: {
+                if (!decoded) {
+                    notify_val = ORACLE_CMP_UNKNOWN;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                // Decode the new payload for comparison
+                {{structure_name}}_t *new_decoded = calloc(1, sizeof({{structure_name}}_t));
+
+                asn_dec_rval_t decode_ret = {{&oracle_decode}}
+
+                if (decode_ret.code != RC_OK) {
+#if DEBUG == 1
+                    fprintf(stderr, "Error decoding payload for oracle\n");
+#endif
+                    notify_val = ORACLE_DECODE_FAIL;
+                    write(notify_fd, &notify_val, 1);
+                    break;
+                }
+
+                // Compare the two decoded messages
+                // Note: This is a simplified comparison - a real implementation might need
+                // more sophisticated comparison logic depending on the ASN.1 structure
+                asn_enc_rval_t old_encode = {{&encoding_function}}
+                asn_enc_rval_t new_encode = {{&oracle_encode}}
+
+                if (old_encode.encoded == new_encode.encoded) {
+                    // For a more thorough comparison, we'd need to actually encode both and compare
+                    notify_val = ORACLE_SUCCESS;
+                } else {
+                    notify_val = ORACLE_CMP_FAIL;
+                }
+
+                free(new_decoded);
+                write(notify_fd, &notify_val, 1);
+                break;
+            }
+
+            default:
+#if DEBUG == 1
+                fprintf(stderr, "Unrecognized notification value: %d\n", notify_val);
+#endif
+                goto cleanup;
+        }
+    }
+
+cleanup:
+    if (decoded) {
+        free(decoded);
+    }
+
+    munmap(mm, SHMEM_BUF_LEN + 8);
+    return 0;
+}
+
+// Standalone LLVMFuzzerTestOneInput for direct AFL++ fuzzing without coordinator
+
+int LLVMFuzzerInitialize(int *argc, char ***argv) {
+    return 0;
+}
+
+int LLVMFuzzerTestOneInput(const unsigned char *data, size_t size) {
+    // Skip empty or oversized inputs
+    if (size == 0 || size > SHMEM_BUF_LEN) {
+        return 0;
+    }
+
+    {{structure_name}}_t *decoded = calloc(1, sizeof({{structure_name}}_t));
+    if (!decoded) {
+        return 0; // Memory allocation failed, but don't crash
+    }
+
+    unsigned char *payload_data = malloc(SHMEM_BUF_LEN);
+    memcpy(payload_data, data, size);
+    uint64_t *payload_len = &size;
+
+    // Decode the input data
+    asn_dec_rval_t decode_ret = {{&decoding_function}}
+
+    if (decode_ret.code != RC_OK) {
+        // Decode failed - this is expected for many fuzzing inputs
+        free(decoded);
+        return 0;
+    }
+
+    // Successfully decoded, now try to re-encode to detect inconsistencies
+    unsigned char encode_buffer[SHMEM_BUF_LEN];
+    asn_enc_rval_t encode_ret = {{&encoding_function}}
+
+    if (encode_ret.encoded < 0) {
+        // Re-encode failed - this might indicate an issue worth investigating
+#if DEBUG == 1
+        fprintf(stderr, "Re-encode failed for valid input (size: %zu)\n", size);
+#endif
+        free(decoded);
+        abort(); // Crash to signal interesting case to AFL++
+    }
+
+    // Convert bits to bytes
+    ssize_t encoded_bytes = (encode_ret.encoded{{&bit_to_byte}}
+
+    // Optional: Compare original input with re-encoded output for round-trip consistency
+    // This can help find cases where decode/encode is not symmetric
+    if (encoded_bytes != (ssize_t)size || memcmp(data, encode_buffer, size) != 0) {
+        // Round-trip failed - potentially interesting
+#if DEBUG == 1
+        fprintf(stderr, "Round-trip mismatch: original %zu bytes, re-encoded %zd bytes\n", size, encoded_bytes);
+
+        // Optionally print hex dumps for debugging
+        fprintf(stderr, "Original: ");
+        for (size_t i = 0; i < size; i++) {
+            fprintf(stderr, "%02x", data[i]);
+        }
+        fprintf(stderr, "\nRe-encoded: ");
+        for (ssize_t i = 0; i < encoded_bytes; i++) {
+            fprintf(stderr, "%02x", encode_buffer[i]);
+        }
+        fprintf(stderr, "\n");
+#endif
+
+        free(decoded);
+        abort(); // Signal interesting case to AFL++
+    }
+
+    // Clean up
+    free(decoded);
+    return 0;
+}

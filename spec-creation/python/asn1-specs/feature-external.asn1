@@ -1,0 +1,11 @@
+ExternalTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- EXTERNAL TYPE
+-- Tests EXTERNAL (X.680 37, universal tag 8)
+-- Carries a value of a type identified outside the current module
+-- ========================================
+
+TestExternal ::= EXTERNAL
+
+END

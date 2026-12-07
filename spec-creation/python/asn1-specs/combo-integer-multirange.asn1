@@ -1,0 +1,10 @@
+IntegerMultiRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- INTEGER WITH MULTIPLE RANGE CONSTRAINTS COMBINATION
+-- Tests INTEGER with complex multi-range value constraints
+-- ========================================
+
+TestIntegerMultiRange ::= INTEGER (0..10 | 20..30 | 100..255)
+
+END

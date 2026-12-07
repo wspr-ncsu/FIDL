@@ -1,0 +1,10 @@
+OctetStringEncodedByComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OCTET STRING WITH ENCODED BY CONSTRAINT COMBINATION
+-- Tests OCTET STRING with ENCODED BY constraint
+-- ========================================
+
+TestOctetStringEncodedBy ::= OCTET STRING (ENCODED BY { {NULL} })
+
+END

@@ -1,0 +1,10 @@
+ImplicitTagTestModule DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+-- ========================================
+-- IMPLICIT TAGGING TESTING
+-- Tests implicit tag functionality
+-- ========================================
+
+TestImplicitTag ::= [0] IMPLICIT INTEGER
+
+END

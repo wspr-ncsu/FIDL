@@ -1,0 +1,17 @@
+// Feature test: Well-known types - Struct, Value, ListValue
+// Tests compiler support for the JSON-mapping well-known types:
+// google.protobuf.Struct (object), Value (union of JSON types),
+// ListValue (JSON array), and the NullValue enum.
+syntax = "proto3";
+
+package feature_wkt_struct;
+
+import "google/protobuf/struct.proto";
+
+message StructMessage {
+  google.protobuf.Struct     metadata      = 1;
+  google.protobuf.Value      dynamic_value = 2;
+  google.protobuf.ListValue  items         = 3;
+  google.protobuf.NullValue  null_field    = 4;
+  string                     label         = 5;
+}

@@ -1,0 +1,10 @@
+BitStringSizeRangeComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BIT STRING WITH SIZE RANGE CONSTRAINT COMBINATION
+-- Tests BIT STRING with flexible size range constraint
+-- ========================================
+
+TestBitStringSizeRange ::= BIT STRING (SIZE(1..16))
+
+END

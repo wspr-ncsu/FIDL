@@ -1,0 +1,10 @@
+BooleanSingleValueComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- BOOLEAN WITH SINGLE VALUE CONSTRAINT
+-- Tests a single value constraint applied to BOOLEAN
+-- ========================================
+
+TestBooleanSingleValue ::= BOOLEAN (TRUE)
+
+END

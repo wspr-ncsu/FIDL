@@ -1,0 +1,11 @@
+SequenceOfTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- SEQUENCE OF TYPE TESTING
+-- Tests sequence of functionality
+-- ========================================
+
+TestSequenceOf ::= SEQUENCE OF test INTEGER -- this isn't technically valid ASN.1, but it is an example to be compatible with LDAP: "AttributeSelection ::= SEQUENCE OF selector LDAPString"
+-- TestSequenceOf ::= SEQUENCE OF INTEGER
+
+END

@@ -1,0 +1,267 @@
+use secondary_rasn::generated::{{module_name}}::{{title_case_structure_name}};
+
+use std::{env, process, ptr, slice};
+use std::os::fd::FromRawFd;
+use std::io::{Read, Write};
+use std::os::unix::net::UnixStream;
+
+// Conditional debug macro - only prints if DEBUG_PRINT feature is enabled
+macro_rules! debug_println {
+    ($($arg:tt)*) => {
+        #[cfg(feature = "debug_print")]
+        {
+            println!($($arg)*);
+        }
+    };
+}
+
+const BEGIN_DECODE: u8 = 0x00;
+const REENCODE_SUCCESS: u8 = 0x01;
+const DECODE_FAIL: u8 = 0x02;
+const REENCODE_FAIL: u8 = 0x03;
+const BEGIN_ORACLE: u8 = 0x04;
+const ORACLE_CMP_UNKNOWN: u8 = 0x05;
+const ORACLE_DECODE_FAIL: u8 = 0x06;
+const ORACLE_CMP_FAIL: u8 = 0x07;
+const ORACLE_SUCCESS: u8 = 0x08;
+
+const SHMEM_BUF_LEN: usize = 1000000;
+
+
+fn main() {
+    let shmem_fd: i32 = env::var("IDLDIFF_SHMEM").unwrap().parse().unwrap();
+    let notify_fd: i32 = env::var("IDLDIFF_NOTIFY").unwrap().parse().unwrap();
+
+    let mm = unsafe {
+        libc::mmap(ptr::null_mut(), SHMEM_BUF_LEN + 8, libc::PROT_READ | libc::PROT_WRITE, libc::MAP_SHARED, shmem_fd, 0)
+    };
+
+    assert_ne!(mm, libc::MAP_FAILED);
+
+    let payload_len = mm.cast::<u64>();
+    let payload_data = unsafe { mm.cast::<u8>().add(8) };
+
+    let mut sock = unsafe { UnixStream::from_raw_fd(notify_fd) };
+
+    let mut decoded: Option<{{title_case_structure_name}}> = None;
+
+    loop {
+        let mut notify_val = 0u8;
+        let read = sock.read(slice::from_mut(&mut notify_val)).unwrap();
+        if read == 0 {
+            process::exit(0);
+        }
+        assert_eq!(read, 1);
+
+        match notify_val {
+            BEGIN_DECODE => {
+                decoded = None;
+
+                {
+                    let payload = unsafe {
+                        slice::from_raw_parts(payload_data.cast_const(), *payload_len as usize)
+                    };
+
+                    {{#is_jer}}
+                    // JER uses String/&str types - convert payload bytes to str
+                    let payload_str = match std::str::from_utf8(payload) {
+                        Ok(s) => s,
+                        Err(error_value) => {
+                            #[cfg(not(feature = "debug_print"))]
+                            let _ = error_value;
+
+                            notify_val = DECODE_FAIL;
+                            let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                            assert_eq!(written, 1);
+                            debug_println!("Error converting payload to UTF-8: {}", error_value);
+                            continue
+                        }
+                    };
+                    decoded = match rasn::jer::decode(payload_str) {
+                        Ok(decoded_value) => Some(decoded_value),
+                        Err(error_value) => {
+                            #[cfg(not(feature = "debug_print"))]
+                            let _ = error_value;
+
+                            notify_val = DECODE_FAIL;
+                            let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                            assert_eq!(written, 1);
+                            debug_println!("Error decoding payload: {}", error_value);
+                            continue
+                        }
+                    };
+                    {{/is_jer}}
+                    {{^is_jer}}
+                    decoded = match rasn::{{encoding_type}}::decode(payload) {
+                        Ok(decoded_value) => Some(decoded_value),
+                        Err(error_value) => {
+                            #[cfg(not(feature = "debug_print"))]
+                            let _ = error_value;
+
+                            notify_val = DECODE_FAIL;
+                            let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                            assert_eq!(written, 1);
+                            debug_println!("Error decoding payload: {}", error_value);
+
+                            continue
+                        }
+                    };
+                    {{/is_jer}}
+                }
+
+                let payload = unsafe {
+                    slice::from_raw_parts_mut(payload_data, 1000000)
+                };
+
+                {{#is_jer}}
+                // JER encode returns String - convert to bytes
+                match rasn::jer::encode(decoded.as_ref().unwrap()) {
+                    Ok(encoded_string) => {
+                        let encoded = encoded_string.into_bytes();
+                        if encoded.len() > SHMEM_BUF_LEN {
+                            notify_val = REENCODE_FAIL;
+                            let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                            assert_eq!(written, 1);
+
+                            debug_println!("Error re-encoding payload: payload too big for shared memory");
+                            continue
+                        }
+
+                        let len = encoded.len();
+
+                        // Clear the payload buffer before copying the new encoded data
+                        payload[..len].fill(0);
+
+                        payload[..len].copy_from_slice(&encoded);
+                        unsafe {
+                            *payload_len = len as u64;
+                        }
+
+                        notify_val = REENCODE_SUCCESS;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+                        debug_println!("Re-encoded Payload bytes: {:02x?}", &payload[..len]);
+                    }
+                    Err(error_value) => {
+                        #[cfg(not(feature = "debug_print"))]
+                        let _ = error_value;
+
+                        notify_val = REENCODE_FAIL;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+                        debug_println!("Error re-encoding payload: {}", error_value);
+                    }
+                }
+                {{/is_jer}}
+                {{^is_jer}}
+                match rasn::{{encoding_type}}::encode(decoded.as_ref().unwrap()) {
+                    Ok(encoded) => {
+                        if encoded.len() > SHMEM_BUF_LEN {
+                            notify_val = REENCODE_FAIL;
+                            let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                            assert_eq!(written, 1);
+
+                            debug_println!("Error re-encoding payload: payload too big for shared memory");
+                            continue
+                        }
+
+                        let len = encoded.len();
+
+                        // Clear the payload buffer before copying the new encoded data
+                        payload[..len].fill(0);
+
+                        payload[..len].copy_from_slice(&encoded);
+                        unsafe {
+                            *payload_len = len as u64;
+                        }
+
+                        notify_val = REENCODE_SUCCESS;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+                        debug_println!("Re-encoded Payload bytes: {:02x?}", &payload[..len]);
+                    }
+                    Err(error_value) => {
+                        #[cfg(not(feature = "debug_print"))]
+                        let _ = error_value;
+
+                        notify_val = REENCODE_FAIL;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+                        debug_println!("Error re-encoding payload: {}", error_value);
+                        continue
+                    }
+                }
+                {{/is_jer}}
+            }
+            BEGIN_ORACLE => {
+                let payload = unsafe {
+                    slice::from_raw_parts(payload_data.cast_const(), *payload_len as usize)
+                };
+
+                let Some(old_decoded) = decoded.as_ref() else {
+                    notify_val = ORACLE_CMP_UNKNOWN;
+                    let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                    assert_eq!(written, 1);
+                    continue
+                };
+
+                {{#is_jer}}
+                // JER uses String/&str types - convert payload bytes to str
+                let payload_str = match std::str::from_utf8(payload) {
+                    Ok(s) => s,
+                    Err(error_value) => {
+                        #[cfg(not(feature = "debug_print"))]
+                        let _ = error_value;
+
+                        notify_val = ORACLE_DECODE_FAIL;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+                        debug_println!("Error converting payload to UTF-8: {}", error_value);
+                        continue
+                    }
+                };
+                let new_decoded: {{title_case_structure_name}} = match rasn::jer::decode(payload_str) {
+                    Ok(decoded_value) => decoded_value,
+                    Err(error_value) => {
+                        #[cfg(not(feature = "debug_print"))]
+                        let _ = error_value;
+
+                        notify_val = ORACLE_DECODE_FAIL;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+
+                        debug_println!("Error decoding payload: {}", error_value);
+                        continue
+                    }
+                };
+                {{/is_jer}}
+                {{^is_jer}}
+                let new_decoded: {{title_case_structure_name}} = match rasn::{{encoding_type}}::decode(payload) {
+                    Ok(decoded_value) => decoded_value,
+                    Err(error_value) => {
+                        #[cfg(not(feature = "debug_print"))]
+                        let _ = error_value;
+
+                        notify_val = ORACLE_DECODE_FAIL;
+                        let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                        assert_eq!(written, 1);
+
+                        debug_println!("Error decoding payload: {}", error_value);
+                        continue
+                    }
+                };
+                {{/is_jer}}
+
+                if old_decoded == &new_decoded {
+                    notify_val = ORACLE_SUCCESS;
+                } else {
+                    notify_val = ORACLE_CMP_FAIL;
+                }
+
+                let written = sock.write(slice::from_ref(&notify_val)).unwrap();
+                assert_eq!(written, 1);
+            }
+            _ => panic!("unrecognized notification value {}", notify_val),
+        }
+    }
+}

@@ -1,0 +1,13 @@
+BitStringDefaultComboTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- DEFAULT VALUE OF NAMED BIT STRING
+-- Tests a DEFAULT using named-bit list value notation
+-- ========================================
+
+TestBitStringDefault ::= SEQUENCE {
+    mandatoryField  INTEGER,
+    bitsField       BIT STRING { a(0), b(1), c(2) } DEFAULT { a, c }
+}
+
+END

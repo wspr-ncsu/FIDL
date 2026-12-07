@@ -1,0 +1,10 @@
+T61StringTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- T61String TYPE TESTING
+-- Tests T.61 string functionality
+-- ========================================
+
+TestT61String ::= T61String
+
+END

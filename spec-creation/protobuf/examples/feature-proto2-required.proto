@@ -1,0 +1,22 @@
+// Feature test: Proto2 syntax with required fields and default values
+// Tests proto2-specific features: required field label, optional with
+// explicit defaults, and the general proto2 syntax declaration.
+// Proto2 required fields are rejected by proto3; expect compiler differences.
+syntax = "proto2";
+
+package feature_proto2_required;
+
+message Proto2Message {
+  required string name        = 1;
+  required int32  id          = 2;
+  optional string description = 3 [default = "no description"];
+  optional int32  count       = 4 [default = 0];
+  optional bool   enabled     = 5 [default = true];
+  optional double ratio       = 6 [default = 1.0];
+  repeated string tags        = 7;
+}
+
+message Proto2Nested {
+  required Proto2Message payload = 1;
+  optional string         source  = 2 [default = "unknown"];
+}

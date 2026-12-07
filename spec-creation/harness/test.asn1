@@ -1,0 +1,11 @@
+MY-MODULE DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+Message ::= SEQUENCE {
+    msgId INTEGER (1..1000),
+    myflag INTEGER,
+    value REAL,
+    szDescription OCTET STRING (SIZE(10)),
+    isReady BOOLEAN
+}
+
+END

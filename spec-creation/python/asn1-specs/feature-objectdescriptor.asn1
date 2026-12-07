@@ -1,0 +1,11 @@
+ObjectDescriptorTestModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+-- ========================================
+-- OBJECTDESCRIPTOR TYPE
+-- Tests ObjectDescriptor (X.680 48, universal tag 7)
+-- Defined as a GraphicString carrying a human-readable description
+-- ========================================
+
+TestObjectDescriptor ::= ObjectDescriptor
+
+END

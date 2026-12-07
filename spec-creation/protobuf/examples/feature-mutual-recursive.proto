@@ -1,0 +1,18 @@
+// Feature test: Mutually recursive messages
+// Tests that compilers handle a pair of messages that reference each other.
+// Mutual recursion requires forward-declaration support in the target language.
+syntax = "proto3";
+
+package feature_mutual_recursive;
+
+message NodeA {
+  string label    = 1;
+  int32  id       = 2;
+  NodeB  child    = 3;
+}
+
+message NodeB {
+  int32           id      = 1;
+  string          kind    = 2;
+  repeated NodeA  parents = 3;
+}
