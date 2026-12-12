@@ -10,7 +10,7 @@ The core insight: a *specification* has exactly one correct interpretation, so i
 
 - **Schema-derived corpus.** `spec-creation/` mines a corpus of real-world ASN.1 and Protobuf files, tests which compilers actually support which language features, and synthesizes a handful of *representative specs* (`Group0..GroupXRepresentative`) that concentrate the constructs a given group of compilers all support. This maximizes the number of implementations that can be compared on the same schema.
 
-- **Praser generation.** For each representative spec, `build-specs.sh` / `build-proto-specs.sh` run every available code generator (asn1c, asn1scc, esnaccng, rasn, asn1tools; protobuf-c, protobuf C++, prost, Python, Go), then render Mustache templates into a small *fuzzing harnesses * per type x encoding. Each secondary is a decode -> re-encode loop compiled with AFL++ instrumentation.
+- **Parser generation.** For each representative spec, `build-specs.sh` / `build-proto-specs.sh` run every available code generator (asn1c, asn1scc, esnaccng, rasn, asn1tools; protobuf-c, protobuf C++, prost, Python, Go), then render Mustache templates into a small *fuzzing harnesses * per type x encoding. Each secondary is a decode -> re-encode loop compiled with AFL++ instrumentation.
 
 - **Fork-server IPC.** The Rust fuzzer (`fuzzing/forkserver/`) spawns all secondaries once and keeps them alive. Input travels through a 1 MB POSIX shared-memory region (`IDLDIFF_SHMEM`); a Unix socket (`IDLDIFF_NOTIFY`) carries one-byte commands and status codes. All secondaries write edge coverage into a *single shared* AFL++ map (`__AFL_SHM_ID`), so coverage from every implementation, in every language, merges into one code coverage feedback.
 
